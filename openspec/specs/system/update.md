@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Refreshes distribution package repositories and upgrades all installed system packages to their latest versions across supported distributions (**Debian 13**, **Fedora 44**, **Arch Linux**, and **openSUSE Leap 16.1 / Tumbleweed**).
+Refreshes distribution package repositories and upgrades all installed system packages to their latest versions across supported distributions (**Debian 13**, **Fedora 45**, **Arch Linux**, and **openSUSE Leap 16.1 / Tumbleweed**).
 
 This module runs early in the setup sequence, immediately following the debloat cleanup step, ensuring all subsequent installations occur on an up-to-date system base.
 
@@ -29,7 +29,7 @@ The script SHALL detect the current operating system using `require_supported_di
 
 #### Scenario: Updating system on Fedora
 
-- **GIVEN** Fedora 44
+- **GIVEN** Fedora 45
 - **WHEN** `scripts/system/setup-update.sh` runs
 - **THEN** DNF cache SHALL be refreshed and packages upgraded via `dnf upgrade -y --refresh`
 

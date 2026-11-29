@@ -46,7 +46,7 @@ Este projeto nasceu para unificar e centralizar diversos repositórios isolados 
 | Distribuição                 | Gerenciador de Pacotes | Ambientes Gráficos (DE) | Runner Dedicado                                                              |
 | :--------------------------- | :--------------------- | :---------------------- | :--------------------------------------------------------------------------- |
 | **Debian 13 (Trixie)**       | `apt`                  | GNOME, KDE Plasma       | `runners/debian.sh` (`./main.sh debian`)                                     |
-| **Fedora 44**                | `dnf`                  | GNOME, KDE Plasma       | `runners/fedora.sh` (`./main.sh fedora`)                                     |
+| **Fedora 45**                | `dnf`                  | GNOME, KDE Plasma       | `runners/fedora.sh` (`./main.sh fedora`)                                     |
 | **Arch Linux**               | `pacman`               | GNOME, KDE Plasma       | `runners/arch.sh` (`./main.sh arch`)                                         |
 | **openSUSE Leap/Tumbleweed** | `zypper`               | GNOME, KDE Plasma       | `runners/opensuse.sh` (`./main.sh opensuse`)                                 |
 | **WSL (Debian 13)**          | `apt`                  | CLI / WSLg              | `runners/wsl.sh` (`./main.sh wsl`) — [Guia de Instalação](docs/wsl-pt-br.md) |
@@ -62,7 +62,7 @@ make all # Ou: ./main.sh all / ./main.sh
 
 # Pipelines explícitos por distribuição:
 ./main.sh debian   # Executa o pipeline completo do Debian 13
-./main.sh fedora   # Executa o pipeline completo do Fedora 44
+./main.sh fedora   # Executa o pipeline completo do Fedora 45
 ./main.sh arch     # Executa o pipeline completo do Arch Linux
 ./main.sh opensuse # Executa o pipeline completo do openSUSE (Leap / Tumbleweed)
 ./main.sh wsl      # Executa o pipeline de desenvolvimento para WSL (CLI, Zsh, Docker, Gitflow, gh, Python, Go, NVM, Lazygit, Lazydocker, Neovim)

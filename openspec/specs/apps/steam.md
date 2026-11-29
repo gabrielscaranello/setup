@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Installs and configures Steam and modern gaming enhancement tools (compatibility/Proton manager, MangoHud performance overlay, Gamescope micro-compositor, and GameMode optimization daemon) across supported distributions (**Arch Linux**, **Fedora 44**, and **Debian 13 (Trixie)**).
+Installs and configures Steam and modern gaming enhancement tools (compatibility/Proton manager, MangoHud performance overlay, Gamescope micro-compositor, and GameMode optimization daemon) across supported distributions (**Arch Linux**, **Fedora 45**, and **Debian 13 (Trixie)**).
 
 ---
 
@@ -13,7 +13,7 @@ Installs and configures Steam and modern gaming enhancement tools (compatibility
 The installation SHALL strictly target and support:
 
 - **Arch Linux** (`arch`)
-- **Fedora 44** (`fedora`)
+- **Fedora 45** (`fedora`)
 - **Debian 13 (Trixie)** (`debian`)
 - **openSUSE Tumbleweed** (`opensuse-tumbleweed`)
 - **openSUSE Leap 16.1** (`opensuse-leap`, `opensuse`)
@@ -26,7 +26,7 @@ The installation SHALL strictly target and support:
    - MangoHud and Gamescope for Steam SHALL be installed via their official Flathub Vulkan layer extensions (`org.freedesktop.Platform.VulkanLayer.MangoHud`, `org.freedesktop.Platform.VulkanLayer.gamescope`), matching the Steam runtime branch, and SHALL be kept updated to the latest version.
    - Permissions SHALL be configured for Steam Flatpak to access host GameMode portal and MangoHud configuration.
 
-2. **Fedora 44 (`fedora`)**:
+2. **Fedora 45 (`fedora`)**:
    - SHALL ensure the RPM Fusion Nonfree repository is configured via `add_fedora_rpmfusion_repo` from `scripts/system/fedora/_repositories.sh`.
    - SHALL install native packages via `install_packages`:
      - `steam` (from `rpmfusion-nonfree-steam`)
@@ -118,17 +118,17 @@ _(Note: `gamescope` shares the exact same package name on all supported managers
 - **THEN** it SHALL install `com.valvesoftware.Steam` via `install_flatpak_app`
 - **AND** it SHALL install `net.davidotek.pupgui2` via `install_flatpak_app`
 
-### Scenario: Running on Fedora 44 under GNOME
+### Scenario: Running on Fedora 45 under GNOME
 
-- **GIVEN** a Fedora 44 system running GNOME (`distro="fedora"`, `de="gnome"`)
+- **GIVEN** a Fedora 45 system running GNOME (`distro="fedora"`, `de="gnome"`)
 - **WHEN** `scripts/apps/setup-steam.sh` is executed
 - **THEN** it SHALL call `add_fedora_rpmfusion_repo`
 - **AND** it SHALL install native packages `steam`, `mangohud`, `gamescope`, `gamemode`
 - **AND** it SHALL install `com.vysp3r.ProtonPlus` via `install_flatpak_app`
 
-### Scenario: Running on Fedora 44 under KDE Plasma
+### Scenario: Running on Fedora 45 under KDE Plasma
 
-- **GIVEN** a Fedora 44 system running KDE Plasma (`distro="fedora"`, `de="plasma"`)
+- **GIVEN** a Fedora 45 system running KDE Plasma (`distro="fedora"`, `de="plasma"`)
 - **WHEN** `scripts/apps/setup-steam.sh` is executed
 - **THEN** it SHALL call `add_fedora_rpmfusion_repo`
 - **AND** it SHALL install native packages `steam`, `mangohud`, `gamescope`, `gamemode`

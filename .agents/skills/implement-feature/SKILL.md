@@ -186,7 +186,7 @@ All code paths and conditional branches must be thoroughly tested:
    - Test Desktop Environment conditionals (`gnome`, `plasma`, `unknown`).
    - Mock external utilities and verify flag logic, package manager resolution, and fail-fast/exit-code behavior on errors.
 2. **Integration Tests (`tests/integration/<domain>/<feature>.bats`)**:
-   - Test end-to-end execution inside clean containers across all supported distributions (**Debian 13**, **Fedora 44**, **Arch Linux**, **openSUSE Leap & Tumbleweed**).
+   - Test end-to-end execution inside clean containers across all supported distributions (**Debian 13**, **Fedora 45**, **Arch Linux**, **openSUSE Leap & Tumbleweed**).
    - Validate idempotency: running the script a second time must succeed without errors or redundant modifications.
 
 ---
@@ -222,7 +222,7 @@ Before marking any implementation as finished or reporting completion to the use
    ./tests/run-tests.sh --integration --filter=<feature>
    ```
 
-   _Validate execution inside Debian 13, Fedora 44, Arch Linux, and openSUSE containers. All distro containers must succeed._
+   _Validate execution inside Debian 13, Fedora 45, Arch Linux, and openSUSE containers. All distro containers must succeed._
 
 3. **Full Unit Test Suite (Regression Prevention)** _(safe on host — mocked)_:
 

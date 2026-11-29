@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Detects NVIDIA graphics hardware, configures appropriate distribution repositories (including Debian backports for driver and firmware, and openSUSE Leap NVIDIA repos), installs NVIDIA display drivers, sets up Wayland modesetting and power management systemd services, and configures modern hybrid GPU management via **`switcheroo-control`**, **`prime-run`**, and PCIe Runtime D3 (RTD3) dynamic power management for laptops with dual Intel/AMD + NVIDIA graphics across **Debian 13 (Trixie)**, **Fedora 44**, **Arch Linux**, and **openSUSE (Leap 16.1 & Tumbleweed)**, completely replacing legacy Optimus and archived switching mechanisms.
+Detects NVIDIA graphics hardware, configures appropriate distribution repositories (including Debian backports for driver and firmware, and openSUSE Leap NVIDIA repos), installs NVIDIA display drivers, sets up Wayland modesetting and power management systemd services, and configures modern hybrid GPU management via **`switcheroo-control`**, **`prime-run`**, and PCIe Runtime D3 (RTD3) dynamic power management for laptops with dual Intel/AMD + NVIDIA graphics across **Debian 13 (Trixie)**, **Fedora 45**, **Arch Linux**, and **openSUSE (Leap 16.1 & Tumbleweed)**, completely replacing legacy Optimus and archived switching mechanisms.
 
 > [!NOTE]
 > **Hardware Testing Status**: This implementation has been thoroughly verified via unit tests and containerized integration test environments across Debian, Fedora, Arch Linux, and openSUSE. Real-world bare-metal hardware validation on physical NVIDIA/hybrid hardware is pending and will be conducted soon to identify any machine-specific adjustments.
@@ -29,7 +29,7 @@ When an NVIDIA GPU is confirmed, the script SHALL configure native repositories 
    - Driver, firmware, and headers SHALL be installed targeting backports (`-t "${codename}-backports"`): `nvidia-driver`, `firmware-misc-nonfree`, `linux-headers-amd64`, `nvidia-smi`, `nvidia-settings`.
    - In case backports installation encounters missing packages for a specific codename, SHALL fallback to standard package installation.
 
-2. **Fedora 44 (`fedora`)**:
+2. **Fedora 45 (`fedora`)**:
    - SHALL ensure the RPM Fusion Nonfree repository is configured via `add_fedora_rpmfusion_repo`.
    - Driver package: `akmod-nvidia`, `xorg-x11-drv-nvidia-cuda`.
    - Complementary packages: `xorg-x11-drv-nvidia-power` (for systemd suspend/resume integration).
@@ -98,9 +98,9 @@ To prevent container build failures, host kernel contamination, or kernel panic 
 - **AND** it SHALL install `nvidia-driver` and `firmware-misc-nonfree` from backports
 - **AND** it SHALL configure `nvidia-drm modeset=1` and RTD3 dynamic power management
 
-### Scenario: Running on Fedora 44 with an NVIDIA GPU
+### Scenario: Running on Fedora 45 with an NVIDIA GPU
 
-- **GIVEN** a Fedora 44 system with an NVIDIA GPU detected (`get_distro_id` returns `fedora`)
+- **GIVEN** a Fedora 45 system with an NVIDIA GPU detected (`get_distro_id` returns `fedora`)
 - **WHEN** `scripts/system/setup-nvidia.sh` is executed
 - **THEN** it SHALL call `add_fedora_rpmfusion_repo`
 - **AND** it SHALL install `akmod-nvidia`, `xorg-x11-drv-nvidia-cuda`, and `xorg-x11-drv-nvidia-power`

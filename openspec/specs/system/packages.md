@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Provisions foundational operating system packages, modern command-line productivity tools, hardware and power management daemons, multi-filesystem drivers, XDG directory standards, and language dictionaries across supported distributions (**Debian 13**, **Fedora 44**, **Arch Linux**, and **openSUSE Leap 16.1 / Tumbleweed**). This module is strictly decoupled from any Desktop Environment (GNOME or KDE Plasma).
+Provisions foundational operating system packages, modern command-line productivity tools, hardware and power management daemons, multi-filesystem drivers, XDG directory standards, and language dictionaries across supported distributions (**Debian 13**, **Fedora 45**, **Arch Linux**, and **openSUSE Leap 16.1 / Tumbleweed**). This module is strictly decoupled from any Desktop Environment (GNOME or KDE Plasma).
 
 ---
 
@@ -28,7 +28,7 @@ The script SHALL install modern command-line utilities and shell environments ac
 
 #### Scenario: Installing CLI productivity tools on Fedora
 
-- **GIVEN** Fedora 44
+- **GIVEN** Fedora 45
 - **WHEN** `scripts/system/setup-packages.sh` executes
 - **THEN** `bat`, `btop`, `eza`, `gdu`, `zsh`, `zsh-completions`, `man-db`, and `util-linux-user` SHALL be installed via `install_packages`
 

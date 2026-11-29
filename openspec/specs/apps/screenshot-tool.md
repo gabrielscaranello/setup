@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Installs and configures the appropriate desktop screenshot utility based on the active desktop environment across all supported distributions (**Debian 13**, **Fedora 44**, **Arch Linux**, **openSUSE Leap 16.1 / Tumbleweed**, and **Linux Mint 22.3**):
+Installs and configures the appropriate desktop screenshot utility based on the active desktop environment across all supported distributions (**Debian 13**, **Fedora 45**, **Arch Linux**, **openSUSE Leap 16.1 / Tumbleweed**, and **Linux Mint 22.3**):
 
 - **GNOME**: Installs **Flameshot** (`flameshot`) via `install_packages flameshot`.
 - **Cinnamon**: Installs **Flameshot** (`flameshot`) via `install_packages flameshot`.

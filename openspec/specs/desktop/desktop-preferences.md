@@ -2,12 +2,12 @@
 
 ## Overview
 
-Automate desktop environment preferences and system application configurations across supported distributions (**Debian 13/14 (Trixie/Forky)**, **Fedora 44**, **Arch Linux**, and **openSUSE Leap 16.1 / Tumbleweed**).
+Automate desktop environment preferences and system application configurations across supported distributions (**Debian 13/14 (Trixie/Forky)**, **Fedora 45**, **Arch Linux**, and **openSUSE Leap 16.1 / Tumbleweed**).
 
 Supports both primary desktop environments:
 
 - **GNOME**: Configured via modular `dconf` dumps organized under `config/gnome/` applied idempotently via `_dconf.sh`.
-- **KDE Plasma 6** (Plasma 6.3 on Debian 13, Plasma 6.7 on Arch Linux and Fedora 44, Plasma 6 on openSUSE Leap and Tumbleweed): Configured via granular CLI tools (`kwriteconfig6`, `plasma-apply-colorscheme`) and direct INI configuration merging under `~/.config/` applied idempotently via modular helpers under `scripts/desktop/plasma/` aggregated by the `_plasma.sh` facade.
+- **KDE Plasma 6** (Plasma 6.3 on Debian 13, Plasma 6.7 on Arch Linux, Plasma 6.8 on Fedora 45, Plasma 6 on openSUSE Leap and Tumbleweed): Configured via granular CLI tools (`kwriteconfig6`, `plasma-apply-colorscheme`) and direct INI configuration merging under `~/.config/` applied idempotently via modular helpers under `scripts/desktop/plasma/` aggregated by the `_plasma.sh` facade.
 
 ## Requirements
 
@@ -73,7 +73,7 @@ Supports both primary desktop environments:
 #### Compatibility & Target Platforms
 
 - **Debian 13 (Trixie)**: KDE Plasma 6.3
-- **Fedora 44**: KDE Plasma 6.7
+- **Fedora 45**: KDE Plasma 6.8
 - **Arch Linux**: KDE Plasma 6.7
 - **openSUSE Leap 16.1 / Tumbleweed**: KDE Plasma 6
 

@@ -2,7 +2,7 @@
 
 ## Overview
 
-Automate the downloading, installation, updating, and activation of essential GNOME Shell extensions via the official GNOME Extensions API (`extensions.gnome.org`) and the native `gnome-extensions` CLI across supported distributions (Debian 13, Fedora 44, and Arch Linux).
+Automate the downloading, installation, updating, and activation of essential GNOME Shell extensions via the official GNOME Extensions API (`extensions.gnome.org`) and the native `gnome-extensions` CLI across supported distributions (Debian 13, Fedora 45, and Arch Linux).
 
 ## Requirements
 

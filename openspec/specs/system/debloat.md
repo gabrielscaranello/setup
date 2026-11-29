@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Removes unused default packages, redundant applications, legacy utilities, and distro bloatware on **Debian 13**, **Fedora 44**, **openSUSE Leap 16.1 / Tumbleweed**, and **Linux Mint**, tailored specifically to the active Desktop Environment (**GNOME**, **KDE Plasma**, or **Cinnamon**).
+Removes unused default packages, redundant applications, legacy utilities, and distro bloatware on **Debian 13**, **Fedora 45**, **openSUSE Leap 16.1 / Tumbleweed**, and **Linux Mint**, tailored specifically to the active Desktop Environment (**GNOME**, **KDE Plasma**, or **Cinnamon**).
 
 On **Arch Linux**, this module gracefully bypasses package removal because Arch installations are user-composed and inherently minimal.
 
@@ -161,6 +161,6 @@ The script SHALL:
 
 ### Scenario: Full Debloat on Fedora KDE Plasma
 
-- **GIVEN** Fedora 44 with KDE Plasma
+- **GIVEN** Fedora 45 with KDE Plasma
 - **WHEN** `scripts/system/setup-debloat.sh` runs
 - **THEN** common bloat and KDE Plasma bloatware (including `dragon`, `akregator`, `kmail`, `kontact`, `korganizer`) SHALL be removed via `dnf remove`

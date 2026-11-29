@@ -12,7 +12,7 @@ For script conventions, repository layout, developer contribution guides, and in
 This repository provides automated, modular, and idempotent bash setup scripts for configuring a Linux desktop development environment across supported distributions:
 
 - **Debian 13 (Trixie)** (`apt`)
-- **Fedora 44** (`dnf`)
+- **Fedora 45** (`dnf`)
 - **Arch Linux** (`pacman` / Rolling release)
 - **openSUSE Leap & Tumbleweed** (`zypper`)
 

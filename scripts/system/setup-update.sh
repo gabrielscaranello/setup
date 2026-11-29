@@ -2,7 +2,7 @@
 
 # System Packages & Repositories Update Script
 # Refreshes package manager repositories and performs a full system upgrade
-# across supported distributions (Debian 13, Fedora 44, Arch Linux).
+# across supported distributions (Debian 13, Fedora 45, Arch Linux).
 
 set -euo pipefail
 

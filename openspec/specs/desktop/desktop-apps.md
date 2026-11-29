@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Installs the canonical, native desktop applications corresponding to the active Desktop Environment (**KDE Plasma** or **GNOME**) across supported distributions (**Debian 13**, **Fedora 44**, **Arch Linux**, and **openSUSE Leap 16.1 / Tumbleweed**). The suite provides file management, quick-look previewing, archive management, document/image viewing, text editing, calculator, system diagnostics, and disk management tailored to the visual toolkit of the active session.
+Installs the canonical, native desktop applications corresponding to the active Desktop Environment (**KDE Plasma** or **GNOME**) across supported distributions (**Debian 13**, **Fedora 45**, **Arch Linux**, and **openSUSE Leap 16.1 / Tumbleweed**). The suite provides file management, quick-look previewing, archive management, document/image viewing, text editing, calculator, system diagnostics, and disk management tailored to the visual toolkit of the active session.
 
 ---
 

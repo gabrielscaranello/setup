@@ -46,7 +46,7 @@ This project was created to unify and centralize several standalone distribution
 | Distribution                 | Package Manager | Desktop Environments | Dedicated Runner                                                |
 | :--------------------------- | :-------------- | :------------------- | :-------------------------------------------------------------- |
 | **Debian 13 (Trixie)**       | `apt`           | GNOME, KDE Plasma    | `runners/debian.sh` (`./main.sh debian`)                        |
-| **Fedora 44**                | `dnf`           | GNOME, KDE Plasma    | `runners/fedora.sh` (`./main.sh fedora`)                        |
+| **Fedora 45**                | `dnf`           | GNOME, KDE Plasma    | `runners/fedora.sh` (`./main.sh fedora`)                        |
 | **Arch Linux**               | `pacman`        | GNOME, KDE Plasma    | `runners/arch.sh` (`./main.sh arch`)                            |
 | **openSUSE Leap/Tumbleweed** | `zypper`        | GNOME, KDE Plasma    | `runners/opensuse.sh` (`./main.sh opensuse`)                    |
 | **WSL (Debian 13)**          | `apt`           | CLI / WSLg           | `runners/wsl.sh` (`./main.sh wsl`) — [Setup Guide](docs/wsl.md) |
@@ -62,7 +62,7 @@ make all # Or: ./main.sh all / ./main.sh
 
 # Explicit distribution pipelines:
 ./main.sh debian   # Run full Debian 13 pipeline
-./main.sh fedora   # Run full Fedora 44 pipeline
+./main.sh fedora   # Run full Fedora 45 pipeline
 ./main.sh arch     # Run full Arch Linux pipeline
 ./main.sh opensuse # Run full openSUSE (Leap / Tumbleweed) pipeline
 ./main.sh wsl      # Run WSL development pipeline (CLI, Zsh, Docker, Gitflow, gh, Python, Go, NVM, Lazygit, Lazydocker, Neovim)

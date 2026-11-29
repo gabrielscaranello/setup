@@ -2,7 +2,7 @@
 
 ## Overview
 
-Automate hiding unwanted or cluttering `.desktop` applications from system application menus across all supported distributions (**Debian 13**, **Fedora 44**, and **Arch Linux**).
+Automate hiding unwanted or cluttering `.desktop` applications from system application menus across all supported distributions (**Debian 13**, **Fedora 45**, and **Arch Linux**).
 
 Certain developer tools, command-line terminal applications, internal system utilities, and legacy diagnostic tools create desktop menu entries (`.desktop` files) in `/usr/share/applications` that clutter application launchers and grids (GNOME App Grid, KDE Kickoff / Application Launcher).
 

@@ -99,7 +99,7 @@ fi
 
 - Target distributions:
   - **Debian 13 (Trixie)** (`apt`)
-  - **Fedora 44** (`dnf`)
+  - **Fedora 45** (`dnf`)
   - **Arch Linux** (`pacman` / Rolling)
   - **openSUSE Leap & Tumbleweed** (`zypper`)
 - Branch by distribution ID via `get_distro_id` from `_utils.sh` — do not hard-code.

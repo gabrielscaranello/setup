@@ -2,7 +2,7 @@
 
 ## Overview
 
-Automate the configuration and customization of installed GNOME Shell extensions via modular `dconf` dumps across supported distributions (Debian 13, Fedora 44, and Arch Linux).
+Automate the configuration and customization of installed GNOME Shell extensions via modular `dconf` dumps across supported distributions (Debian 13, Fedora 45, and Arch Linux).
 
 Each extension's settings are isolated into dedicated `.dconf` files under `config/gnome-extensions/`, enabling modular maintainability, clean version control diffs, and idempotent application via `dconf load`.
 
