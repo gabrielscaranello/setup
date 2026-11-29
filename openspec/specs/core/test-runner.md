@@ -14,7 +14,7 @@ The test harness SHALL provide containerized test environments for all supported
 
 - Arch Linux (`tests/docker/archlinux.Dockerfile`)
 - Debian 13 Trixie (`tests/docker/debian.Dockerfile`)
-- Fedora 44 (`tests/docker/fedora.Dockerfile`)
+- Fedora 45 (`tests/docker/fedora.Dockerfile`)
 - openSUSE Leap 16.1 (`tests/docker/opensuse.Dockerfile`)
 - openSUSE Tumbleweed (`tests/docker/tumbleweed.Dockerfile`)
 

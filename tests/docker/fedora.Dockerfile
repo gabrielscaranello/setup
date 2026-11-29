@@ -1,4 +1,4 @@
-FROM fedora:44
+FROM fedora:45
 
 ARG BATS_VERSION=1.11.0
 
