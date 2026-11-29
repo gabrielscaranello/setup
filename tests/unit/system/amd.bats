@@ -89,7 +89,8 @@ setup() {
   [[ "$output" =~ "installed: lib32-mesa lib32-vulkan-radeon" ]]
 }
 
-@test "_install_fedora_amd_packages installs mesa-vulkan and performs freeworld swap" {
+@test "_install_fedora_amd_packages installs mesa-vulkan and freeworld va-api drivers on Fedora 45+" {
+  get_distro_id() { echo "fedora"; }
   _get_package_manager() { echo "dnf"; }
   install_packages() {
     echo "installed: $*"
@@ -101,8 +102,8 @@ setup() {
   run _install_fedora_amd_packages
   [ "$status" -eq 0 ]
   [[ "$output" =~ "installed: mesa-vulkan-drivers vulkan-loader libva-utils vulkan-tools" ]]
-  [[ "$output" =~ "sudo: dnf swap -y mesa-va-drivers mesa-va-drivers-freeworld" ]]
-  [[ "$output" =~ "sudo: dnf swap -y mesa-vdpau-drivers mesa-vdpau-drivers-freeworld" ]]
+  [[ "$output" =~ "installed: mesa-va-drivers-freeworld" ]]
+  [[ ! "$output" =~ "mesa-vdpau-drivers" ]]
 }
 
 @test "_install_debian_amd_packages installs firmware and mesa vulkan packages" {
@@ -143,9 +144,15 @@ setup() {
   [[ "$output" =~ "installed: lib32-mesa lib32-vulkan-radeon" ]]
 }
 
-@test "_swap_fedora_freeworld_drivers swaps restricted drivers for freeworld drivers" {
+@test "_swap_fedora_freeworld_drivers swaps standalone restricted drivers when installed" {
+  get_distro_id() { echo "fedora"; }
   _get_package_manager() { echo "dnf"; }
-  rpm() { return 1; }
+  is_package_installed() {
+    case "$1" in
+      mesa-va-drivers | mesa-vdpau-drivers) return 0 ;;
+      *) return 1 ;;
+    esac
+  }
   sudo() { echo "sudo: $*"; return 0; }
 
   run _swap_fedora_freeworld_drivers
@@ -154,14 +161,36 @@ setup() {
   [[ "$output" =~ "sudo: dnf swap -y mesa-vdpau-drivers mesa-vdpau-drivers-freeworld" ]]
 }
 
-@test "_install_fedora_32bit_packages installs 32-bit drivers when multilib enabled" {
+@test "_install_fedora_32bit_packages installs 32-bit drivers without removing mesa-dri-drivers when standalone va-drivers absent" {
   export FEDORA_ENABLE_MULTILIB=1
+  get_distro_id() { echo "fedora"; }
   _get_package_manager() { echo "dnf"; }
+  is_package_installed() { return 1; }
+  sudo() { echo "sudo: $*"; return 0; }
+
+  run _install_fedora_32bit_packages
+  [ "$status" -eq 0 ]
+  [[ "$output" =~ "sudo: dnf install -y --allowerasing mesa-va-drivers-freeworld.i686" ]]
+  [[ "$output" =~ "sudo: dnf install -y --allowerasing mesa-vulkan-drivers.i686" ]]
+  [[ ! "$output" =~ "mesa-vdpau-drivers.i686" ]]
+}
+
+@test "_install_fedora_32bit_packages swaps standalone 32-bit drivers when installed" {
+  export FEDORA_ENABLE_MULTILIB=1
+  get_distro_id() { echo "fedora"; }
+  _get_package_manager() { echo "dnf"; }
+  is_package_installed() {
+    case "$1" in
+      mesa-va-drivers.i686 | mesa-vdpau-drivers.i686) return 0 ;;
+      *) return 1 ;;
+    esac
+  }
   sudo() { echo "sudo: $*"; return 0; }
 
   run _install_fedora_32bit_packages
   [ "$status" -eq 0 ]
   [[ "$output" =~ "sudo: dnf swap -y mesa-va-drivers.i686 mesa-va-drivers-freeworld.i686" ]]
+  [[ "$output" =~ "sudo: dnf swap -y mesa-vdpau-drivers.i686 mesa-vdpau-drivers-freeworld.i686" ]]
   [[ "$output" =~ "sudo: dnf install -y --allowerasing mesa-vulkan-drivers.i686" ]]
 }
 

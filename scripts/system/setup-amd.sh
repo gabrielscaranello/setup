@@ -23,10 +23,14 @@ _install_arch_amd_packages() {
 _swap_fedora_freeworld_drivers() {
   echo "Swapping restricted Mesa VA-API/VDPAU drivers with RPM Fusion freeworld codecs..."
   if ! is_package_installed mesa-va-drivers-freeworld; then
-    swap_packages mesa-va-drivers mesa-va-drivers-freeworld
+    if is_package_installed mesa-va-drivers; then
+      swap_packages mesa-va-drivers mesa-va-drivers-freeworld
+    else
+      install_packages mesa-va-drivers-freeworld
+    fi
   fi
 
-  if ! is_package_installed mesa-vdpau-drivers-freeworld; then
+  if is_package_installed mesa-vdpau-drivers && ! is_package_installed mesa-vdpau-drivers-freeworld; then
     swap_packages mesa-vdpau-drivers mesa-vdpau-drivers-freeworld
   fi
 }
@@ -34,8 +38,16 @@ _swap_fedora_freeworld_drivers() {
 _install_fedora_32bit_packages() {
   if is_package_installed glibc.i686 || [ "${FEDORA_ENABLE_MULTILIB:-0}" = "1" ]; then
     echo "Ensuring 32-bit freeworld drivers for gaming on Fedora..."
-    swap_packages mesa-va-drivers.i686 mesa-va-drivers-freeworld.i686
-    swap_packages mesa-vdpau-drivers.i686 mesa-vdpau-drivers-freeworld.i686
+    if ! is_package_installed mesa-va-drivers-freeworld.i686; then
+      if is_package_installed mesa-va-drivers.i686; then
+        swap_packages mesa-va-drivers.i686 mesa-va-drivers-freeworld.i686
+      else
+        install_packages mesa-va-drivers-freeworld.i686 2> /dev/null || true
+      fi
+    fi
+    if is_package_installed mesa-vdpau-drivers.i686 && ! is_package_installed mesa-vdpau-drivers-freeworld.i686; then
+      swap_packages mesa-vdpau-drivers.i686 mesa-vdpau-drivers-freeworld.i686
+    fi
     install_packages mesa-vulkan-drivers.i686 2> /dev/null || true
   fi
 }

@@ -1,6 +1,6 @@
 #!/usr/bin/env bats
 
-# Integration tests for setup-amd.sh (runs across Debian 13, Fedora 44, and Arch Linux)
+# Integration tests for setup-amd.sh (runs across Debian 13, Fedora 45, and Arch Linux)
 
 setup_file() {
   source /setup/scripts/_utils.sh 2>/dev/null

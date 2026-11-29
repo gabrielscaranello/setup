@@ -11,9 +11,9 @@ Detects AMD graphics hardware (discrete Radeon GPUs and integrated Ryzen APUs) a
 Unlike NVIDIA (which requires out-of-tree kernel modules), the AMD kernel driver (`amdgpu`) is open-source and built into the Linux kernel. However, user-space components, firmware, and video acceleration differ critically across distributions:
 
 1. **Fedora (Patent/Codec Restriction)**:
-   - Fedora's base `mesa-va-drivers` and `mesa-vdpau-drivers` packages have H.264, H.265/HEVC, and VC-1 hardware video decoding disabled due to Red Hat legal policy.
-   - Without replacing these packages, video playback in browsers and media players forces CPU software decoding, leading to high CPU usage, stuttering, and rapid laptop battery depletion.
-   - **Solution**: Swap to `mesa-va-drivers-freeworld` and `mesa-vdpau-drivers-freeworld` from RPM Fusion Free (both 64-bit and 32-bit `.i686`).
+   - Fedora's default Mesa packages have H.264, H.265/HEVC, and VC-1 hardware video decoding disabled due to Red Hat legal policy.
+   - Without installing RPM Fusion's freeworld VA-API drivers, video playback in browsers and media players forces CPU software decoding, leading to high CPU usage, stuttering, and rapid laptop battery depletion.
+   - **Solution**: Install `mesa-va-drivers-freeworld` from RPM Fusion Free (swapping standalone `mesa-va-drivers` only when installed as a distinct package on Fedora <= 44 so `mesa-dri-drivers` is never removed on Fedora 45+, where `mesa-va-drivers` is a virtual provide of `mesa-dri-drivers`), and swap legacy `mesa-vdpau-drivers` to `mesa-vdpau-drivers-freeworld` only when `mesa-vdpau-drivers` is installed (removed in Mesa 26.2 / Fedora 45).
 
 2. **Debian 13 (Trixie) (Firmware & Vulkan Granularity)**:
    - Modern AMD GPUs (GCN 3+, RDNA 1/2/3/4) strictly require the proprietary microcode firmware package `firmware-amd-graphics` from `non-free-firmware`.
@@ -42,14 +42,14 @@ The script SHALL strictly inspect hardware before attempting driver or codec con
    - SHALL install 64-bit packages: `mesa`, `vulkan-radeon`, `libva-utils`, `vulkan-tools`.
    - SHALL install 32-bit packages for gaming: `lib32-mesa`, `lib32-vulkan-radeon`.
 
-2. **Fedora 44 (`fedora`)**:
+2. **Fedora 45 (`fedora`)**:
    - SHALL ensure RPM Fusion Free is configured.
-   - SHALL perform package swap from restricted Mesa drivers to freeworld drivers with full codecs:
-     - `sudo dnf swap -y mesa-va-drivers mesa-va-drivers-freeworld`
-     - `sudo dnf swap -y mesa-vdpau-drivers mesa-vdpau-drivers-freeworld`
-   - SHALL install 32-bit freeworld drivers for 32-bit/Steam applications:
-     - `sudo dnf swap -y mesa-va-drivers.i686 mesa-va-drivers-freeworld.i686` (or install if missing)
-     - `sudo dnf swap -y mesa-vdpau-drivers.i686 mesa-vdpau-drivers-freeworld.i686`
+   - SHALL ensure `mesa-va-drivers-freeworld` is installed:
+     - Swap `mesa-va-drivers` to `mesa-va-drivers-freeworld` if standalone `mesa-va-drivers` RPM is installed, otherwise install `mesa-va-drivers-freeworld` directly via `install_packages` (preventing removal of `mesa-dri-drivers` on Fedora 45+).
+     - Swap `mesa-vdpau-drivers` to `mesa-vdpau-drivers-freeworld` only if standalone `mesa-vdpau-drivers` is installed.
+   - SHALL ensure 32-bit freeworld drivers when multilib (`glibc.i686` or `FEDORA_ENABLE_MULTILIB=1`) is active:
+     - Swap `mesa-va-drivers.i686` to `mesa-va-drivers-freeworld.i686` if standalone `mesa-va-drivers.i686` is installed, otherwise install `mesa-va-drivers-freeworld.i686` directly.
+     - Swap `mesa-vdpau-drivers.i686` to `mesa-vdpau-drivers-freeworld.i686` only if `mesa-vdpau-drivers.i686` is installed.
    - SHALL ensure `mesa-vulkan-drivers`, `vulkan-loader`, `libva-utils`, and `vulkan-tools` are installed.
 
 3. **Debian 13 (Trixie) (`debian`)**:
@@ -94,7 +94,7 @@ The script SHALL strictly inspect hardware before attempting driver or codec con
 - **GIVEN** a Fedora system with an AMD GPU or APU (`get_distro_id` returns `fedora`)
 - **WHEN** `scripts/system/setup-amd.sh` is executed
 - **THEN** it SHALL ensure RPM Fusion Free is active
-- **AND** it SHALL swap `mesa-va-drivers` to `mesa-va-drivers-freeworld`
+- **AND** it SHALL ensure `mesa-va-drivers-freeworld` is installed (swapping standalone `mesa-va-drivers` when present or installing directly on Fedora 45+ without removing `mesa-dri-drivers`)
 - **AND** it SHALL ensure `mesa-vulkan-drivers` is installed
 
 ### Scenario: Running on Debian with AMD GPU
