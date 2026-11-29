@@ -10,48 +10,48 @@ Provides helper functions to idempotently configure third-party upstream reposit
 
 ### Requirement: Idempotent Docker CE DNF Repository Configuration
 
-The function `add_fedora_docker_repo` SHALL configure the official Docker CE repository via DNF config-manager if `/etc/yum.repos.d/docker-ce.repo` does not exist.
+The function `add_fedora_docker_repo` SHALL configure the official Docker CE repository via DNF config-manager if `docker-ce.repo` does not exist in `/etc/yum.repos.d/` or `/usr/share/dnf5/repos.d/`.
 
 #### Scenario: Docker CE repository already configured
 
-- **GIVEN** `/etc/yum.repos.d/docker-ce.repo` exists
+- **GIVEN** `docker-ce.repo` exists in `/etc/yum.repos.d/` or `/usr/share/dnf5/repos.d/`
 - **WHEN** `add_fedora_docker_repo` is called
 - **THEN** it SHALL skip repository creation and return 0
 
 #### Scenario: Adding Docker CE repository
 
-- **GIVEN** `/etc/yum.repos.d/docker-ce.repo` does not exist
+- **GIVEN** `docker-ce.repo` does not exist in `/etc/yum.repos.d/` or `/usr/share/dnf5/repos.d/`
 - **WHEN** `add_fedora_docker_repo` is called
 - **THEN** it SHALL execute `sudo dnf config-manager addrepo --from-repofile https://download.docker.com/linux/fedora/docker-ce.repo`
 
 ### Requirement: Idempotent VSCodium DNF Repository Configuration
 
-The function `add_fedora_vscodium_repo` SHALL configure the official VSCodium repository at `/etc/yum.repos.d/vscodium.repo` if not present.
+The function `add_fedora_vscodium_repo` SHALL configure the official VSCodium repository at `/etc/yum.repos.d/vscodium.repo` if `vscodium.repo` is not present in `/etc/yum.repos.d/` or `/usr/share/dnf5/repos.d/`.
 
 #### Scenario: VSCodium repository already configured
 
-- **GIVEN** `/etc/yum.repos.d/vscodium.repo` exists
+- **GIVEN** `vscodium.repo` exists in `/etc/yum.repos.d/` or `/usr/share/dnf5/repos.d/`
 - **WHEN** `add_fedora_vscodium_repo` is called
 - **THEN** it SHALL skip repository creation and return 0
 
 #### Scenario: Adding VSCodium repository
 
-- **GIVEN** `/etc/yum.repos.d/vscodium.repo` does not exist
+- **GIVEN** `vscodium.repo` does not exist in `/etc/yum.repos.d/` or `/usr/share/dnf5/repos.d/`
 - **WHEN** `add_fedora_vscodium_repo` is called
 - **THEN** it SHALL write `/etc/yum.repos.d/vscodium.repo` with GPG verification enabled
 
 ### Requirement: Idempotent RPM Fusion Repositories Configuration
 
-The function \`add_fedora_rpmfusion_repo\` SHALL configure RPM Fusion free and non-free repositories if \`/etc/yum.repos.d/rpmfusion-free.repo\` and \`/etc/yum.repos.d/rpmfusion-nonfree.repo\` are not present.
+The function `add_fedora_rpmfusion_repo` SHALL configure RPM Fusion free and non-free repositories if `rpmfusion-free.repo` and `rpmfusion-nonfree.repo` are not present in either `/usr/share/dnf5/repos.d/` (Fedora 45+ relocated RPM repo configs) or `/etc/yum.repos.d/` (Fedora <= 44).
 
 #### Scenario: RPM Fusion repositories already configured
 
-- **GIVEN** \`/etc/yum.repos.d/rpmfusion-free.repo\` and \`/etc/yum.repos.d/rpmfusion-nonfree.repo\` exist
-- **WHEN** \`add_fedora_rpmfusion_repo\` is called
+- **GIVEN** `rpmfusion-free.repo` and `rpmfusion-nonfree.repo` exist in `/usr/share/dnf5/repos.d/` or `/etc/yum.repos.d/`
+- **WHEN** `add_fedora_rpmfusion_repo` is called
 - **THEN** it SHALL skip repository installation and return 0
 
 #### Scenario: Adding RPM Fusion repositories
 
 - **GIVEN** RPM Fusion repositories are not yet configured
-- **WHEN** \`add_fedora_rpmfusion_repo\` is called
+- **WHEN** `add_fedora_rpmfusion_repo` is called
 - **THEN** it SHALL install RPM Fusion free and nonfree release packages for current Fedora version via DNF

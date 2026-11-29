@@ -2,9 +2,15 @@
 
 # Fedora-specific repository helper functions (sourced as utility, not executed directly)
 
+_fedora_repo_exists() {
+  local repo_name="$1"
+  local etc_dir="${FEDORA_ETC_REPOS_DIR:-/etc/yum.repos.d}"
+  local usr_dir="${FEDORA_USR_REPOS_DIR:-/usr/share/dnf5/repos.d}"
+  [ -f "${etc_dir}/${repo_name}" ] || [ -f "${usr_dir}/${repo_name}" ]
+}
+
 add_fedora_docker_repo() {
-  local repo_file="/etc/yum.repos.d/docker-ce.repo"
-  if [ -f "$repo_file" ]; then
+  if _fedora_repo_exists "docker-ce.repo"; then
     echo "Docker CE repository already configured on Fedora, skipping."
     return 0
   fi
@@ -14,9 +20,9 @@ add_fedora_docker_repo() {
 }
 
 add_fedora_vscodium_repo() {
-  local repo_path="/etc/yum.repos.d/vscodium.repo"
+  local repo_path="${FEDORA_ETC_REPOS_DIR:-/etc/yum.repos.d}/vscodium.repo"
 
-  if [ -f "$repo_path" ]; then
+  if _fedora_repo_exists "vscodium.repo"; then
     echo "VSCodium repository already configured on Fedora, skipping."
     return 0
   fi
@@ -35,10 +41,7 @@ EOF_REPO
 }
 
 add_fedora_rpmfusion_repo() {
-  local free_repo="/etc/yum.repos.d/rpmfusion-free.repo"
-  local nonfree_repo="/etc/yum.repos.d/rpmfusion-nonfree.repo"
-
-  if [ -f "$free_repo" ] && [ -f "$nonfree_repo" ]; then
+  if _fedora_repo_exists "rpmfusion-free.repo" && _fedora_repo_exists "rpmfusion-nonfree.repo"; then
     echo "RPM Fusion repositories already configured on Fedora, skipping."
     return 0
   fi

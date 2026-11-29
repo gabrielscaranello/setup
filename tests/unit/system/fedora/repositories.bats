@@ -7,20 +7,24 @@ setup() {
   source /setup/scripts/system/fedora/_repositories.sh
 }
 
-@test "add_fedora_docker_repo skips when repo file exists" {
-  local test_dir="/tmp/test-fedora-docker-repo"
+@test "add_fedora_docker_repo skips when repo file exists in /etc/yum.repos.d" {
+  local test_dir="/tmp/test-fedora-docker-repo-etc"
   mkdir -p "$test_dir"
   touch "$test_dir/docker-ce.repo"
 
-  add_fedora_docker_repo() {
-    local repo_file="$test_dir/docker-ce.repo"
-    if [ -f "$repo_file" ]; then
-      echo "Docker CE repository already configured on Fedora, skipping."
-      return 0
-    fi
-  }
+  FEDORA_ETC_REPOS_DIR="$test_dir" FEDORA_USR_REPOS_DIR="/nonexistent" run add_fedora_docker_repo
+  rm -rf "$test_dir"
+  [ "$status" -eq 0 ]
+  [[ "$output" =~ "already configured" ]]
+}
 
-  run add_fedora_docker_repo
+@test "add_fedora_docker_repo skips when repo file exists in /usr/share/dnf5/repos.d" {
+  local test_dir="/tmp/test-fedora-docker-repo-usr"
+  mkdir -p "$test_dir"
+  touch "$test_dir/docker-ce.repo"
+
+  FEDORA_ETC_REPOS_DIR="/nonexistent" FEDORA_USR_REPOS_DIR="$test_dir" run add_fedora_docker_repo
+  rm -rf "$test_dir"
   [ "$status" -eq 0 ]
   [[ "$output" =~ "already configured" ]]
 }
@@ -30,34 +34,29 @@ setup() {
   mkdir -p "$test_dir"
   touch "$test_dir/vscodium.repo"
 
-  add_fedora_vscodium_repo() {
-    local repo_path="$test_dir/vscodium.repo"
-    if [ -f "$repo_path" ]; then
-      echo "VSCodium repository already configured on Fedora, skipping."
-      return 0
-    fi
-  }
-
-  run add_fedora_vscodium_repo
+  FEDORA_ETC_REPOS_DIR="$test_dir" FEDORA_USR_REPOS_DIR="/nonexistent" run add_fedora_vscodium_repo
+  rm -rf "$test_dir"
   [ "$status" -eq 0 ]
   [[ "$output" =~ "already configured" ]]
 }
 
-@test "add_fedora_rpmfusion_repo skips when repo files exist" {
-  local test_dir="/tmp/test-fedora-rpmfusion-repo"
+@test "add_fedora_rpmfusion_repo skips when repo files exist in /etc/yum.repos.d" {
+  local test_dir="/tmp/test-fedora-rpmfusion-repo-etc"
   mkdir -p "$test_dir"
   touch "$test_dir/rpmfusion-free.repo" "$test_dir/rpmfusion-nonfree.repo"
 
-  add_fedora_rpmfusion_repo() {
-    local free_repo="$test_dir/rpmfusion-free.repo"
-    local nonfree_repo="$test_dir/rpmfusion-nonfree.repo"
-    if [ -f "$free_repo" ] && [ -f "$nonfree_repo" ]; then
-      echo "RPM Fusion repositories already configured on Fedora, skipping."
-      return 0
-    fi
-  }
+  FEDORA_ETC_REPOS_DIR="$test_dir" FEDORA_USR_REPOS_DIR="/nonexistent" run add_fedora_rpmfusion_repo
+  rm -rf "$test_dir"
+  [ "$status" -eq 0 ]
+  [[ "$output" =~ "already configured" ]]
+}
 
-  run add_fedora_rpmfusion_repo
+@test "add_fedora_rpmfusion_repo skips when repo files exist in /usr/share/dnf5/repos.d (Fedora 45+)" {
+  local test_dir="/tmp/test-fedora-rpmfusion-repo-usr"
+  mkdir -p "$test_dir"
+  touch "$test_dir/rpmfusion-free.repo" "$test_dir/rpmfusion-nonfree.repo"
+
+  FEDORA_ETC_REPOS_DIR="/nonexistent" FEDORA_USR_REPOS_DIR="$test_dir" run add_fedora_rpmfusion_repo
   rm -rf "$test_dir"
   [ "$status" -eq 0 ]
   [[ "$output" =~ "already configured" ]]
@@ -68,10 +67,10 @@ setup() {
     return 0
   }
   rpm() {
-    echo "44"
+    echo "45"
   }
 
-  run add_fedora_rpmfusion_repo
+  FEDORA_ETC_REPOS_DIR="/nonexistent" FEDORA_USR_REPOS_DIR="/nonexistent" run add_fedora_rpmfusion_repo
   [ "$status" -eq 0 ]
   [[ "$output" =~ "Configuring RPM Fusion repositories for Fedora" ]]
 }
