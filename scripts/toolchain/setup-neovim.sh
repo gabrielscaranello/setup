@@ -157,7 +157,7 @@ _install_runtime_deps() {
       install_packages luarocks python3 python-venv libicu-dev
       ;;
     fedora)
-      install_packages luarocks cargo lua-5.1
+      install_packages luarocks cargo compat-lua
       ;;
     arch)
       install_packages build-tools luarocks

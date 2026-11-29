@@ -101,7 +101,7 @@
   run _install_runtime_deps "fedora"
   [ "$status" -eq 0 ]
   [[ "$output" =~ "jq ripgrep fd-find clipboard imagemagick sqlite tidy protobuf-compiler unzip" ]]
-  [[ "$output" =~ "luarocks cargo lua-5.1" ]]
+  [[ "$output" =~ "luarocks cargo compat-lua" ]]
 }
 
 @test "_install_runtime_deps installs common and arch specific dependencies on arch" {

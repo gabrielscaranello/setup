@@ -9,14 +9,14 @@ Install multimedia codecs and audio/video plugins across all supported distribut
 ### Supported Distributions
 
 - **Debian 13 (Trixie)**
-- **Fedora 44**
+- **Fedora 45**
 - **Arch Linux**
 - **openSUSE Leap 16.1 & openSUSE Tumbleweed**
 
 ### Packages to Install
 
 - **Debian**: `ffmpeg`, `gstreamer1.0-plugins-base`, `gstreamer1.0-plugins-good`, `gstreamer1.0-plugins-bad`, `gstreamer1.0-plugins-ugly`, `gstreamer1.0-libav`, `libavcodec-extra`
-- **Fedora**: `ffmpeg`, `gstreamer1-plugins-base`, `gstreamer1-plugins-good`, `gstreamer1-plugins-bad-free`, `gstreamer1-plugins-bad-freeworld`, `gstreamer1-plugins-ugly`, `gstreamer1-libav`, `gstreamer1-plugin-openh264`
+- **Fedora**: `ffmpeg`, `gstreamer1-plugins-base`, `gstreamer1-plugins-good`, `gstreamer1-plugins-bad-free`, `gstreamer1-plugins-bad-freeworld`, `gstreamer1-plugins-ugly`, `gstreamer1-plugin-libav`, `gstreamer1-plugin-openh264`
 - **Arch Linux**: `ffmpeg`, `gst-plugins-base`, `gst-plugins-good`, `gst-plugins-bad`, `gst-plugins-ugly`, `gst-libav`
 - **openSUSE**: `ffmpeg`, `gstreamer-plugins-base`, `gstreamer-plugins-good`, `gstreamer-plugins-bad`, `gstreamer-plugins-ugly`, `gstreamer-plugins-libav`, `mozilla-openh264`
 

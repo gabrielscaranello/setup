@@ -28,7 +28,7 @@ The script SHALL install runtime dependencies, language runtimes, package manage
   - `jq`, `ripgrep`, `fd-find`, `clipboard`, `imagemagick`, `sqlite`, `tidy`, `protobuf-compiler`, `unzip`
 - **Distro-specific independent dependencies**:
   - **Debian / Linux Mint (`debian`, `linuxmint`)**: `luarocks`, `python3`, `python-venv` (`python3-venv`), `libicu-dev` (ICU runtime required by the `marksman` Markdown LSP, notably on WSL Debian)
-  - **Fedora (`fedora`)**: `luarocks`, `cargo`, `lua-5.1`
+  - **Fedora (`fedora`)**: `luarocks`, `cargo`, `compat-lua`
   - **Arch Linux (`arch`)**: `build-tools` (`base-devel`), `luarocks` (Rust and `tree-sitter-cli` are provisioned via `_ensure_rust`)
   - **openSUSE (`opensuse-tumbleweed`, `opensuse-leap`, `opensuse`)**: `luarocks` (`lua54-luarocks`), `python3`, `lua54-devel`, `build-tools` (`patterns-devel-base-devel_basis`)
 
@@ -42,7 +42,7 @@ The script SHALL install runtime dependencies, language runtimes, package manage
 
 - **GIVEN** a Fedora system (`get_distro_id` returns `fedora`)
 - **WHEN** `scripts/toolchain/setup-neovim.sh` installs runtime dependencies
-- **THEN** common packages (`jq`, `fd-find`, `xsel`, `ImageMagick`, `sqlite`, `sqlite-devel`, `libtidy`, `protobuf-compiler`, `ripgrep`, `unzip`) and Fedora-specific packages (`luarocks`, `cargo`, `lua-5.1`) SHALL be installed
+- **THEN** common packages (`jq`, `fd-find`, `xsel`, `ImageMagick`, `sqlite`, `sqlite-devel`, `libtidy`, `protobuf-compiler`, `ripgrep`, `unzip`) and Fedora-specific packages (`luarocks`, `cargo`, `compat-lua`) SHALL be installed
 
 #### Scenario: Installing runtime packages on Arch Linux
 
