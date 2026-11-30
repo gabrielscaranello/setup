@@ -79,6 +79,37 @@ teardown() {
   [[ "$output" =~ "Successfully installed Cinnamon spice 'test-spice@domain'" ]]
 }
 
+@test "_install_cinnamon_spice installs unzip automatically when missing" {
+  local unzip_installed=0
+  command() {
+    if [ "${1:-}" = "-v" ] && [ "${2:-}" = "unzip" ]; then
+      [ "$unzip_installed" -eq 1 ]
+      return $?
+    fi
+    if [ "${1:-}" = "-v" ] && [ "${2:-}" = "gsettings" ]; then return 0; fi
+    builtin command "$@"
+  }
+  install_packages() {
+    if [ "${1:-}" = "unzip" ]; then unzip_installed=1; fi
+    return 0
+  }
+  download_file() {
+    mkdir -p "$(dirname "$2")"
+    touch "$2"
+    return 0
+  }
+  unzip() {
+    mkdir -p "$4/test-spice@domain"
+    touch "$4/test-spice@domain/metadata.json"
+    return 0
+  }
+
+  run _install_cinnamon_spice "test-spice@domain" "applets"
+  [ "$status" -eq 0 ]
+  [[ "$output" =~ "unzip not found in PATH, attempting to install..." ]]
+  [[ "$output" =~ "Successfully installed Cinnamon spice 'test-spice@domain'" ]]
+}
+
 @test "_configure_color_picker_settings creates json settings file" {
   run _configure_color_picker_settings
   [ "$status" -eq 0 ]

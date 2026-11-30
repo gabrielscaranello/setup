@@ -34,6 +34,10 @@ _install_cinnamon_spice() {
   mkdir -p "${CINNAMON_DATA_DIR}/${type}"
 
   if download_file "$zip_url" "$zip_file"; then
+    if ! command -v unzip > /dev/null 2>&1; then
+      echo "unzip not found in PATH, attempting to install..."
+      install_packages unzip || true
+    fi
     if command -v unzip > /dev/null 2>&1; then
       unzip -o -q "$zip_file" -d "${CINNAMON_DATA_DIR}/${type}"
       echo "Successfully installed Cinnamon spice '$uuid'."

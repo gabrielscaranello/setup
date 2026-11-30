@@ -181,6 +181,11 @@ _update_cinnamon_pinned_apps_json() {
   shift
   local -a apps=("$@")
 
+  if ! command -v python3 > /dev/null 2>&1; then
+    echo "python3 not found in PATH, attempting to install..."
+    install_packages python3 || true
+  fi
+
   if command -v python3 > /dev/null 2>&1; then
     python3 -c '
 import json, sys

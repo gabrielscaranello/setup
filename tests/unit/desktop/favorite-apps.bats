@@ -224,6 +224,40 @@ EOF
   rm -rf "$mock_home"
 }
 
+@test "_update_cinnamon_pinned_apps_json installs python3 automatically when missing" {
+  local mock_home
+  mock_home="$(mktemp -d)"
+  local json_file="$mock_home/19.json"
+  cat << 'EOF' > "$json_file"
+{
+  "pinned-apps": {
+    "type": "generic",
+    "value": ["old-app.desktop"]
+  }
+}
+EOF
+
+  local py_installed=0
+  command() {
+    if [ "${1:-}" = "-v" ] && [ "${2:-}" = "python3" ]; then
+      [ "$py_installed" -eq 1 ]
+      return $?
+    fi
+    builtin command "$@"
+  }
+  install_packages() {
+    if [ "${1:-}" = "python3" ]; then py_installed=1; fi
+    return 0
+  }
+
+  run _update_cinnamon_pinned_apps_json "$json_file" "nemo.desktop" "kitty.desktop"
+  [ "$status" -eq 0 ]
+  [[ "$output" =~ "python3 not found in PATH, attempting to install..." ]]
+  grep -q "kitty.desktop" "$json_file"
+
+  rm -rf "$mock_home"
+}
+
 @test "get_favorite_apps on linuxmint maintains identical order to gnome and plasma" {
   get_distro_id() { echo "linuxmint"; }
 
