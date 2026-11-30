@@ -23,6 +23,8 @@ This file is the reference for contributors, maintainers, and tools (linters, AI
 │   ├── arch.sh                    # Arch Linux setup pipeline
 │   ├── debian.sh                  # Debian setup pipeline
 │   ├── fedora.sh                  # Fedora setup pipeline
+│   ├── linuxmint.sh               # Linux Mint setup pipeline
+│   ├── lmde.sh                    # LMDE setup pipeline
 │   ├── opensuse.sh                # openSUSE (Leap & Tumbleweed) setup pipeline
 │   ├── wsl.sh                     # WSL (Debian) development setup pipeline
 │   └── main.sh                    # Central CLI dispatcher and module runner
@@ -40,11 +42,12 @@ This file is the reference for contributors, maintainers, and tools (linters, AI
 │   │   ├── arch/                  # Arch-specific setup & repo scripts
 │   │   ├── debian/                # Debian-specific setup & repo scripts
 │   │   ├── fedora/                # Fedora-specific repo scripts
+│   │   ├── linuxmint/             # Linux Mint-specific repo scripts
 │   │   └── opensuse/              # openSUSE-specific setup, repo & Snapper scripts
 │   ├── terminal/                  # Terminal tools & fonts setup scripts
 │   └── toolchain/                 # Dev runtimes & toolchains
 └── tests/                         # Test suite
-    ├── docker/                    # Base Dockerfiles per distro (archlinux, debian, fedora, opensuse, tumbleweed)
+    ├── docker/                    # Base Dockerfiles per distro (archlinux, debian, fedora, linuxmint, lmde, opensuse, tumbleweed)
     ├── integration/               # Integration tests per domain/feature
     ├── unit/                      # Fast Bats unit tests per domain/feature
     └── run-tests.sh               # Master test orchestrator
@@ -73,9 +76,10 @@ source "scripts/_utils.sh" 2> /dev/null || true
   - Shared System Helpers: `scripts/system/_grub_btrfs.sh` (`configure_grub_btrfs`), `scripts/system/_debloat_packages.sh`.
   - Arch Linux (`scripts/system/arch/_repositories.sh`): `add_arch_multilib_repo`.
   - Debian (`scripts/system/debian/_repositories.sh`): `get_debian_codename`, `is_debian_testing`, `add_debian_backports_repo`, `add_debian_vscodium_repo`, `add_debian_mozilla_repo`, `add_debian_nonfree_repo`.
+  - Linux Mint (`scripts/system/linuxmint/_repositories.sh`): `get_linuxmint_base_codename`.
   - Fedora (`scripts/system/fedora/_repositories.sh`): `add_fedora_docker_repo`, `add_fedora_vscodium_repo`, `add_fedora_rpmfusion_repo`.
   - openSUSE (`scripts/system/opensuse/_repositories.sh` & `_snapper.sh`): `get_opensuse_version`, `add_opensuse_packman_repo`, `add_opensuse_nonfree_repo`, `add_opensuse_nvidia_repo`, `add_opensuse_vscodium_repo`, `add_opensuse_mozilla_repo`, `add_opensuse_kernel_backports_repo`, `configure_opensuse_snapper`.
-- **Desktop Environment Handling**: Use `get_desktop_environment` to guard DE-specific steps (GNOME, KDE Plasma). When the DE is not recognized (`unknown`), do nothing for DE-specific tasks.
+- **Desktop Environment Handling**: Use `get_desktop_environment` to guard DE-specific steps (GNOME, KDE Plasma, Cinnamon). When the DE is not recognized (`unknown`), do nothing for DE-specific tasks.
 - **SOLID Design Principles**: All scripts and helpers must adhere to SOLID principles:
   - **S (Single Responsibility)**: Small, cohesive private functions (`_`) where each function has one reason to change (decouple detection, repos, installation, 32-bit compatibility, service management).
   - **O (Open/Closed)**: Open for extension via `packages.conf`, declarative module maps (`runners/_modules.sh`), and clean dispatchers (`case "$(get_distro_id)" in ...`) without modifying core logic.
@@ -99,6 +103,8 @@ fi
 
 - Target distributions:
   - **Debian 13 (Trixie)** (`apt`)
+  - **Linux Mint 22.x** (`apt`)
+  - **LMDE 7 (Gigi)** (`apt`)
   - **Fedora 45** (`dnf`)
   - **Arch Linux** (`pacman` / Rolling)
   - **openSUSE Leap & Tumbleweed** (`zypper`)
@@ -130,13 +136,13 @@ if a script depends on another (e.g., neovim depends on nvm), document or instal
 
 ## 🧪 Integration Tests
 
-Tests live under `tests/` and use [bats-core](https://github.com/bats-core/bats-core). Each test runs inside Docker to guarantee a clean, distro-specific environment across all supported distributions (Arch Linux, Debian, Fedora, openSUSE Leap & Tumbleweed).
+Tests live under `tests/` and use [bats-core](https://github.com/bats-core/bats-core). Each test runs inside Docker to guarantee a clean, distro-specific environment across all supported distributions (Arch Linux, Debian, Linux Mint, LMDE, Fedora, openSUSE Leap & Tumbleweed).
 
 ### Directory structure pattern
 
 ```
 tests/
-├── docker/                        # Generic base Dockerfiles per distro (archlinux, debian, fedora, opensuse, tumbleweed)
+├── docker/                        # Generic base Dockerfiles per distro (archlinux, debian, fedora, linuxmint, lmde, opensuse, tumbleweed)
 │   ├── <distro>.Dockerfile
 │   └── ...
 ├── unit/                          # Fast unit tests (mocked, testing internal functions)
@@ -156,7 +162,7 @@ tests/
   - Run quickly via `make test-unit`.
 - **Integration tests** (`tests/integration/<feature>.bats`):
   - Use `setup_file()` to run the script once per test file in a clean container.
-  - Shared across all supported distributions (Arch Linux, Debian, Fedora, openSUSE Leap & Tumbleweed) to avoid duplication.
+  - Shared across all supported distributions (Arch Linux, Debian, Linux Mint, LMDE, Fedora, openSUSE Leap & Tumbleweed) to avoid duplication.
   - Implement tests (`@test`) verifying that required binaries, packages, configs, or outputs exist.
   - Always include an idempotency check (running the script a second time should exit with status 0).
 - **Running tests**:

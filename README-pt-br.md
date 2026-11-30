@@ -1,6 +1,6 @@
 # 🚀 Desktop Setup
 
-Bem-vindo! Este repositório automatiza a configuração de um ambiente de desenvolvimento desktop Linux, funcionando em várias distribuições (Debian, Fedora, Arch Linux, openSUSE Leap & Tumbleweed).
+Bem-vindo! Este repositório automatiza a configuração de um ambiente de desenvolvimento desktop Linux, funcionando em várias distribuições (Debian, Linux Mint, LMDE, Fedora, Arch Linux, openSUSE Leap & Tumbleweed).
 
 🇺🇸 **English Documentation:** [README.md](README.md)
 
@@ -46,6 +46,8 @@ Este projeto nasceu para unificar e centralizar diversos repositórios isolados 
 | Distribuição                 | Gerenciador de Pacotes | Ambientes Gráficos (DE) | Runner Dedicado                                                              |
 | :--------------------------- | :--------------------- | :---------------------- | :--------------------------------------------------------------------------- |
 | **Debian 13 (Trixie)**       | `apt`                  | GNOME, KDE Plasma       | `runners/debian.sh` (`./main.sh debian`)                                     |
+| **Linux Mint 22.x**          | `apt`                  | Cinnamon                | `runners/linuxmint.sh` (`./main.sh linuxmint`)                               |
+| **LMDE 7 (Gigi)**            | `apt`                  | Cinnamon                | `runners/lmde.sh` (`./main.sh lmde`)                                         |
 | **Fedora 45**                | `dnf`                  | GNOME, KDE Plasma       | `runners/fedora.sh` (`./main.sh fedora`)                                     |
 | **Arch Linux**               | `pacman`               | GNOME, KDE Plasma       | `runners/arch.sh` (`./main.sh arch`)                                         |
 | **openSUSE Leap/Tumbleweed** | `zypper`               | GNOME, KDE Plasma       | `runners/opensuse.sh` (`./main.sh opensuse`)                                 |
@@ -57,15 +59,17 @@ Este projeto nasceu para unificar e centralizar diversos repositórios isolados 
 Execute o setup completo com detecção automática de distribuição, dispare pipelines específicos ou execute módulos isolados:
 
 ```sh
-# Setup completo com autodetecção (Debian, Fedora, Arch, openSUSE Leap/Tumbleweed):
+# Setup completo com autodetecção (Debian, Linux Mint, LMDE, Fedora, Arch, openSUSE Leap/Tumbleweed):
 make all # Ou: ./main.sh all / ./main.sh
 
 # Pipelines explícitos por distribuição:
-./main.sh debian   # Executa o pipeline completo do Debian 13
-./main.sh fedora   # Executa o pipeline completo do Fedora 45
-./main.sh arch     # Executa o pipeline completo do Arch Linux
-./main.sh opensuse # Executa o pipeline completo do openSUSE (Leap / Tumbleweed)
-./main.sh wsl      # Executa o pipeline de desenvolvimento para WSL (CLI, Zsh, Docker, Gitflow, gh, Python, Go, NVM, Lazygit, Lazydocker, Neovim)
+./main.sh debian    # Executa o pipeline completo do Debian 13
+./main.sh linuxmint # Executa o pipeline completo do Linux Mint
+./main.sh lmde      # Executa o pipeline completo do LMDE 7
+./main.sh fedora    # Executa o pipeline completo do Fedora 45
+./main.sh arch      # Executa o pipeline completo do Arch Linux
+./main.sh opensuse  # Executa o pipeline completo do openSUSE (Leap / Tumbleweed)
+./main.sh wsl       # Executa o pipeline de desenvolvimento para WSL (CLI, Zsh, Docker, Gitflow, gh, Python, Go, NVM, Lazygit, Lazydocker, Neovim)
 
 # Módulos ou ferramentas individuais:
 make neovim   # Ou: ./main.sh neovim
@@ -87,7 +91,7 @@ make clean            # Limpa artefatos temporários
 ---------------------------------------
 
 - `main.sh` — Ponto de entrada central que redireciona para `runners/main.sh`
-- `runners/` — Pipelines de instalação específicos por distribuição, registro declarativo de módulos e despachante CLI (`arch.sh`, `debian.sh`, `fedora.sh`, `opensuse.sh`, `wsl.sh`, `main.sh`, `_modules.sh`, `_utils.sh`)
+- `runners/` — Pipelines de instalação específicos por distribuição, registro declarativo de módulos e despachante CLI (`arch.sh`, `debian.sh`, `fedora.sh`, `linuxmint.sh`, `lmde.sh`, `opensuse.sh`, `wsl.sh`, `main.sh`, `_modules.sh`, `_utils.sh`)
 - `Makefile` — Runner e alias de conveniência para `./main.sh`, testes e ferramentas de qualidade de código
 - `scripts/` — Scripts modulares organizados por domínios (`apps/`, `desktop/`, `security/`, `system/`, `terminal/`, `toolchain/`, `utils/`)
 - `scripts/_utils.sh` — Abstrações de sistema e gerenciadores de pacotes (carregadas de `scripts/utils/*.sh`)

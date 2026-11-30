@@ -1,6 +1,6 @@
 # 🚀 Desktop Setup
 
-Welcome! This repository automates provisioning a desktop development environment across multiple Linux distributions (Debian, Fedora, Arch Linux, openSUSE Leap & Tumbleweed).
+Welcome! This repository automates provisioning a desktop development environment across multiple Linux distributions (Debian, Linux Mint, LMDE, Fedora, Arch Linux, openSUSE Leap & Tumbleweed).
 
 🇧🇷 **Documentação em Português (BR):** [README-pt-br.md](README-pt-br.md)
 
@@ -46,6 +46,8 @@ This project was created to unify and centralize several standalone distribution
 | Distribution                 | Package Manager | Desktop Environments | Dedicated Runner                                                |
 | :--------------------------- | :-------------- | :------------------- | :-------------------------------------------------------------- |
 | **Debian 13 (Trixie)**       | `apt`           | GNOME, KDE Plasma    | `runners/debian.sh` (`./main.sh debian`)                        |
+| **Linux Mint 22.x**          | `apt`           | Cinnamon             | `runners/linuxmint.sh` (`./main.sh linuxmint`)                  |
+| **LMDE 7 (Gigi)**            | `apt`           | Cinnamon             | `runners/lmde.sh` (`./main.sh lmde`)                            |
 | **Fedora 45**                | `dnf`           | GNOME, KDE Plasma    | `runners/fedora.sh` (`./main.sh fedora`)                        |
 | **Arch Linux**               | `pacman`        | GNOME, KDE Plasma    | `runners/arch.sh` (`./main.sh arch`)                            |
 | **openSUSE Leap/Tumbleweed** | `zypper`        | GNOME, KDE Plasma    | `runners/opensuse.sh` (`./main.sh opensuse`)                    |
@@ -57,15 +59,17 @@ This project was created to unify and centralize several standalone distribution
 Run full setup with automatic distribution detection, invoke specific distro pipelines, or run individual modules:
 
 ```sh
-# Complete setup with auto-detection (Debian, Fedora, Arch, openSUSE Leap/Tumbleweed):
+# Complete setup with auto-detection (Debian, Linux Mint, LMDE, Fedora, Arch, openSUSE Leap/Tumbleweed):
 make all # Or: ./main.sh all / ./main.sh
 
 # Explicit distribution pipelines:
-./main.sh debian   # Run full Debian 13 pipeline
-./main.sh fedora   # Run full Fedora 45 pipeline
-./main.sh arch     # Run full Arch Linux pipeline
-./main.sh opensuse # Run full openSUSE (Leap / Tumbleweed) pipeline
-./main.sh wsl      # Run WSL development pipeline (CLI, Zsh, Docker, Gitflow, gh, Python, Go, NVM, Lazygit, Lazydocker, Neovim)
+./main.sh debian    # Run full Debian 13 pipeline
+./main.sh linuxmint # Run full Linux Mint pipeline
+./main.sh lmde      # Run full LMDE 7 pipeline
+./main.sh fedora    # Run full Fedora 45 pipeline
+./main.sh arch      # Run full Arch Linux pipeline
+./main.sh opensuse  # Run full openSUSE (Leap / Tumbleweed) pipeline
+./main.sh wsl       # Run WSL development pipeline (CLI, Zsh, Docker, Gitflow, gh, Python, Go, NVM, Lazygit, Lazydocker, Neovim)
 
 # Individual modules:
 make neovim   # Or: ./main.sh neovim
@@ -87,7 +91,7 @@ make clean            # Remove temporary artifacts
 ------------------------------------
 
 - `main.sh` — Master CLI entrypoint forwarder (calls `runners/main.sh`)
-- `runners/` — Distro-specific setup pipelines, declarative module registry, and CLI dispatcher (`arch.sh`, `debian.sh`, `fedora.sh`, `opensuse.sh`, `wsl.sh`, `main.sh`, `_modules.sh`, `_utils.sh`)
+- `runners/` — Distro-specific setup pipelines, declarative module registry, and CLI dispatcher (`arch.sh`, `debian.sh`, `fedora.sh`, `linuxmint.sh`, `lmde.sh`, `opensuse.sh`, `wsl.sh`, `main.sh`, `_modules.sh`, `_utils.sh`)
 - `Makefile` — Convenience wrapper for `./main.sh`, test runners, and code quality tools
 - `scripts/` — Modular setup scripts organized by domain (`apps/`, `desktop/`, `security/`, `system/`, `terminal/`, `toolchain/`, `utils/`)
 - `scripts/_utils.sh` — Package manager and system helper abstractions (sourced from `scripts/utils/*.sh`)

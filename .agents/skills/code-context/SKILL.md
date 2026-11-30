@@ -32,10 +32,11 @@ scripts/
 │   ├── _debloat_packages.sh      ← Declarative bloatware lists per distro
 │   ├── _gpu_utils.sh             ← Shared GPU utilities (hardware detection & configure_gpu_repositories)
 │   ├── _grub_btrfs.sh            ← Shared GRUB Btrfs snapshot menu integration
-│   ├── arch/_repositories.sh     ← Arch-specific repo helpers
-│   ├── debian/_repositories.sh   ← Debian-specific repo helpers
-│   ├── fedora/_repositories.sh   ← Fedora-specific repo helpers
-│   └── opensuse/                 ← openSUSE-specific repo & Snapper helpers
+│   ├── arch/_repositories.sh      ← Arch-specific repo helpers
+│   ├── debian/_repositories.sh    ← Debian-specific repo helpers
+│   ├── fedora/_repositories.sh    ← Fedora-specific repo helpers
+│   ├── linuxmint/_repositories.sh ← Linux Mint-specific repo helpers
+│   └── opensuse/                  ← openSUSE-specific repo & Snapper helpers
 ├── terminal/          ← Terminal emulators, fonts
 └── toolchain/         ← Dev runtimes (nvm, go, rust, etc.)
 
@@ -43,10 +44,10 @@ runners/
 ├── _modules.sh          ← Declarative module registry & CLI descriptions (single source of truth)
 ├── _utils.sh            ← Shared steps (COMMON_INITIAL_STEPS, COMMON_POST_STEPS) & run_pipeline
 ├── main.sh              ← Central CLI dispatcher
-├── arch.sh / debian.sh / fedora.sh / opensuse.sh / wsl.sh  ← Distro & environment pipelines
+├── arch.sh / debian.sh / fedora.sh / linuxmint.sh / lmde.sh / opensuse.sh / wsl.sh  ← Distro & environment pipelines
 
 tests/
-├── docker/            ← Base Dockerfiles: archlinux.Dockerfile, debian.Dockerfile, fedora.Dockerfile, opensuse.Dockerfile, tumbleweed.Dockerfile
+├── docker/            ← Base Dockerfiles: archlinux.Dockerfile, debian.Dockerfile, fedora.Dockerfile, linuxmint.Dockerfile, lmde.Dockerfile, opensuse.Dockerfile, tumbleweed.Dockerfile
 ├── unit/              ← Fast Bats unit tests (mocked, no real installs)
 └── integration/       ← E2E Bats tests (run inside Docker containers)
 ```
@@ -105,7 +106,7 @@ sudo pacman -S --needed --noconfirm ripgrep fd neovim
 
 ## 🖥️ RULE #3 — Desktop Environment Detection
 
-Always detect DE with `get_desktop_environment`. Never assume GNOME or Plasma is active. Default to **doing nothing** for `unknown`.
+Always detect DE with `get_desktop_environment`. Never assume GNOME, Plasma, or Cinnamon is active. Default to **doing nothing** for `unknown`.
 
 ```bash
 # ✅ CORRECT
@@ -116,6 +117,9 @@ case "$de" in
     ;;
   plasma)
     plasma-apply-colorscheme BreezeDark
+    ;;
+  cinnamon)
+    gsettings set org.cinnamon.desktop.interface color-scheme prefer-dark
     ;;
   *)
     echo "Desktop environment not recognized, skipping DE-specific config."
@@ -229,8 +233,8 @@ install_packages pkg # resolves to: pacman --needed, apt install -y, dnf install
 
 | Function                      | Signature                                                | Purpose                                                                              |
 | ----------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| `get_distro_id`               | `get_distro_id`                                          | Returns `debian`, `fedora`, `arch`, `opensuse`, or `unknown`                         |
-| `require_supported_distro`    | `require_supported_distro`                               | Validates supported distro (`debian/fedora/arch/opensuse`)                           |
+| `get_distro_id`               | `get_distro_id`                                          | Returns `debian`, `linuxmint`, `lmde`, `fedora`, `arch`, `opensuse`, or `unknown`    |
+| `require_supported_distro`    | `require_supported_distro`                               | Validates supported distro (`debian/linuxmint/lmde/fedora/arch/opensuse`)            |
 | `is_distro`                   | `is_distro <name>`                                       | Returns 0 if current distro matches                                                  |
 | `is_wsl`                      | `is_wsl`                                                 | Detects whether current environment is Windows Subsystem for Linux                   |
 | `install_packages`            | `install_packages <pkg>...`                              | Cross-distro package install via packages.conf                                       |
@@ -240,7 +244,7 @@ install_packages pkg # resolves to: pacman --needed, apt install -y, dnf install
 | `upgrade_system`              | `upgrade_system`                                         | Refreshes repo metadata and upgrades system packages                                 |
 | `lock_packages`               | `lock_packages <pkg>...`                                 | Locks packages against unintended upgrades on openSUSE (`zypper addlock`)            |
 | `is_package_installed`        | `is_package_installed <pkg>`                             | Checks whether a native package is installed                                         |
-| `get_desktop_environment`     | `get_desktop_environment`                                | Returns `gnome`, `plasma`, or `unknown`                                              |
+| `get_desktop_environment`     | `get_desktop_environment`                                | Returns `gnome`, `plasma`, `cinnamon`, or `unknown`                                  |
 | `save_desktop_environment`    | `save_desktop_environment <de>`                          | Persists desktop environment selection                                               |
 | `prompt_desktop_environment`  | `prompt_desktop_environment [prompt] [def]`              | Prompts user for DE selection in terminal                                            |
 | `ensure_desktop_environment`  | `ensure_desktop_environment [prompt]`                    | Resolves, prompts, and persists DE                                                   |
@@ -267,6 +271,7 @@ install_packages pkg # resolves to: pacman --needed, apt install -y, dnf install
 | All (Sys)  | `scripts/system/_grub_btrfs.sh`                            | `configure_grub_btrfs`                                                                                                                                                                                                                      |
 | Arch Linux | `scripts/system/arch/_repositories.sh`                     | `add_arch_multilib_repo`                                                                                                                                                                                                                    |
 | Debian     | `scripts/system/debian/_repositories.sh`                   | `get_debian_codename`, `is_debian_testing`, `add_debian_backports_repo`, `add_debian_vscodium_repo`, `add_debian_mozilla_repo`, `add_debian_nonfree_repo`                                                                                   |
+| Linux Mint | `scripts/system/linuxmint/_repositories.sh`                | `get_linuxmint_base_codename`                                                                                                                                                                                                               |
 | Fedora     | `scripts/system/fedora/_repositories.sh`                   | `add_fedora_docker_repo`, `add_fedora_vscodium_repo`, `add_fedora_rpmfusion_repo`                                                                                                                                                           |
 | openSUSE   | `scripts/system/opensuse/_repositories.sh` & `_snapper.sh` | `get_opensuse_version`, `add_opensuse_packman_repo`, `add_opensuse_nonfree_repo`, `add_opensuse_nvidia_repo`, `add_opensuse_vscodium_repo`, `add_opensuse_mozilla_repo`, `add_opensuse_kernel_backports_repo`, `configure_opensuse_snapper` |
 

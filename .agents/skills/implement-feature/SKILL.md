@@ -36,7 +36,7 @@ Before drafting any specification or script, consult the author's previous distr
    - Identify the specific target capability, enhancement, or tool requested along with its dependencies and requirements.
 2. **Draft Specification**:
    - Create or update the feature specification file under `openspec/specs/<domain>/<feature>.md` based on requested features and findings from reference repos.
-   - Document the requirements, constraints, package dependencies, and testable scenarios using the **GIVEN / WHEN / THEN** syntax across supported distros (Debian, Fedora, Arch Linux, openSUSE).
+   - Document the requirements, constraints, package dependencies, and testable scenarios using the **GIVEN / WHEN / THEN** syntax across supported distros (Debian, Linux Mint, LMDE, Fedora, Arch Linux, openSUSE).
 3. **Autonomous Implementation**:
    - Per `AGENTS.md`, AI agents have permission to proceed directly with script implementation, package mapping, tests, and documentation autonomously without waiting for explicit approval.
    - **Exception**: Any modifications to **Protected Core Governance Files** (`AGENTS.md`, `CONTRIBUTING.md`, `.agents/skills/**`) strictly require explicit prior user confirmation.
@@ -53,10 +53,10 @@ Follow the script conventions from [CONTRIBUTING.md](../../../CONTRIBUTING.md):
 - **Helper Sourcing**: Source helpers near the top: `source "scripts/_utils.sh" 2>/dev/null || true`.
 - **Public Utilities & Helper Catalog (`scripts/_utils.sh`)**:
   Always reuse existing helpers from `scripts/_utils.sh` (`scripts/utils/*.sh`) instead of reimplementing or calling raw tools directly:
-  1. [`get_distro_id`](../../../scripts/_utils.sh): Returns current distribution identifier (`debian`, `fedora`, `arch`, `opensuse`, or `unknown`).
+  1. [`get_distro_id`](../../../scripts/_utils.sh): Returns current distribution identifier (`debian`, `linuxmint`, `lmde`, `fedora`, `arch`, `opensuse`, or `unknown`).
   2. [`is_distro <distro>`](../../../scripts/_utils.sh): Checks whether current system matches target distribution.
   3. [`is_wsl`](../../../scripts/_utils.sh): Detects whether the system is running inside Windows Subsystem for Linux.
-  4. [`install_packages <pkg1> [pkg2...]`](../../../scripts/_utils.sh): Resolves packages via `packages.conf` across distributions (`debian`, `fedora`, `arch`, `opensuse`) and installs them idempotently.
+  4. [`install_packages <pkg1> [pkg2...]`](../../../scripts/_utils.sh): Resolves packages via `packages.conf` across distributions (`debian`, `linuxmint`, `lmde`, `fedora`, `arch`, `opensuse`) and installs them idempotently.
   5. [`install_packages_from_repo <repo> <pkg1> [pkg2...]`](../../../scripts/_utils.sh): Installs native packages targeting a specific repository suite (`apt -t` on Debian, `zypper --from` on openSUSE).
   6. [`swap_packages <old_pkg> <new_pkg>`](../../../scripts/_utils.sh): Atomically swaps conflicting packages (`dnf swap --allowerasing` on Fedora with fallback install).
   7. [`remove_packages <pkg1> [pkg2...]`](../../../scripts/_utils.sh): Removes installed packages idempotently across distributions.
@@ -66,7 +66,7 @@ Follow the script conventions from [CONTRIBUTING.md](../../../CONTRIBUTING.md):
   11. [`install_flatpak_app <app_id> [app_name]`](../../../scripts/_utils.sh): Ensures Flatpak/Flathub is configured and idempotently installs Flatpak applications.
   12. [`download_file <url> <dest>`](../../../scripts/_utils.sh): Downloads remote files to a destination path with automatic `curl` / `wget` fallback and fail-fast validation.
   13. [`fetch_url <url>`](../../../scripts/_utils.sh): Fetches remote content directly to stdout with `curl` / `wget` fallback.
-  14. [`get_desktop_environment`](../../../scripts/_utils.sh): Detects current desktop environment (`gnome`, `plasma`, or `unknown`).
+  14. [`get_desktop_environment`](../../../scripts/_utils.sh): Detects current desktop environment (`gnome`, `plasma`, `cinnamon`, or `unknown`).
   15. [`save_desktop_environment <de>`](../../../scripts/_utils.sh): Persists target desktop environment choice.
   16. [`prompt_desktop_environment [prompt] [def]`](../../../scripts/_utils.sh): Prompts user for DE selection in terminal.
   17. [`ensure_desktop_environment [prompt]`](../../../scripts/_utils.sh): Resolves, prompts, and persists DE.
@@ -78,7 +78,7 @@ Follow the script conventions from [CONTRIBUTING.md](../../../CONTRIBUTING.md):
   23. [`get_gpu_vendor`](../../../scripts/_utils.sh): Detects physical GPU vendor (`nvidia`, `amd`, `intel`, or `unknown`).
   24. [`enable_cron_service [service_name]`](../../../scripts/_utils.sh): Enables and starts distribution cron service (`cron` on Debian, `crond` on Fedora, `cronie` on Arch/openSUSE).
   25. [`ensure_xdg_terminal_exec`](../../../scripts/_utils.sh): Deploys `xdg-terminal-exec` and terminal symlinks.
-  26. [`require_supported_distro`](../../../scripts/_utils.sh): Validates that current system is supported (`debian`, `fedora`, `arch`, `opensuse`) and prints distro ID; exits 1 otherwise.
+  26. [`require_supported_distro`](../../../scripts/_utils.sh): Validates that current system is supported (`debian`, `linuxmint`, `lmde`, `fedora`, `arch`, `opensuse`) and prints distro ID; exits 1 otherwise.
   27. [`fetch_github_latest_version <owner/repo>`](../../../scripts/_utils.sh): Resolves latest release tag from GitHub with resilient fallback against API rate limits.
   28. [`is_version_up_to_date <local_ver> <remote_ver>`](../../../scripts/_utils.sh): Compares local and remote version strings idempotently.
   29. [`install_github_binary <name> <repo> <version> <file_name> <bin_name>`](../../../scripts/_utils.sh): Downloads, extracts, and installs a GitHub tarball binary to `/usr/local/bin`.
@@ -88,12 +88,13 @@ Follow the script conventions from [CONTRIBUTING.md](../../../CONTRIBUTING.md):
   - **Shared System Helpers**: `scripts/system/_grub_btrfs.sh` (`configure_grub_btrfs`), `scripts/system/_debloat_packages.sh`.
   - **Arch Linux (`scripts/system/arch/_repositories.sh`)**: `add_arch_multilib_repo`.
   - **Debian (`scripts/system/debian/_repositories.sh`)**: `get_debian_codename`, `is_debian_testing`, `add_debian_backports_repo`, `add_debian_vscodium_repo`, `add_debian_mozilla_repo`, `add_debian_nonfree_repo`.
+  - **Linux Mint (`scripts/system/linuxmint/_repositories.sh`)**: `get_linuxmint_base_codename`.
   - **Fedora (`scripts/system/fedora/_repositories.sh`)**: `add_fedora_docker_repo`, `add_fedora_vscodium_repo`, `add_fedora_rpmfusion_repo`.
   - **openSUSE (`scripts/system/opensuse/_repositories.sh` & `_snapper.sh`)**: `get_opensuse_version`, `add_opensuse_packman_repo`, `add_opensuse_nonfree_repo`, `add_opensuse_nvidia_repo`, `add_opensuse_vscodium_repo`, `add_opensuse_mozilla_repo`, `add_opensuse_kernel_backports_repo`, `configure_opensuse_snapper`.
 - **Helper Function Conventions**:
   - Prefix script-private functions with `_` (e.g., `_configure_app`).
   - **No trivial one-line wrappers**: Do not create one-line functions that merely proxy a call if used only once. Inline the helper call directly.
-  - **Desktop Environment Handling**: When a step depends on DE, check `get_desktop_environment` (`gnome`, `plasma`). If `unknown`, do not execute DE-specific actions.
+  - **Desktop Environment Handling**: When a step depends on DE, check `get_desktop_environment` (`gnome`, `plasma`, `cinnamon`). If `unknown`, do not execute DE-specific actions.
   - **SOLID Principles**: All scripts must strictly apply SOLID (Single Responsibility per function, Open/Closed via packages.conf and `get_distro_id` dispatch, Liskov Substitution across distros, Interface Segregation via granular repo helpers, and Dependency Inversion via `_utils.sh` abstractions).
 - **Entrypoint & Execution Guard**: Expose `main()` and guard direct execution with `if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then main "$@"; fi`.
 
@@ -186,7 +187,7 @@ All code paths and conditional branches must be thoroughly tested:
    - Test Desktop Environment conditionals (`gnome`, `plasma`, `unknown`).
    - Mock external utilities and verify flag logic, package manager resolution, and fail-fast/exit-code behavior on errors.
 2. **Integration Tests (`tests/integration/<domain>/<feature>.bats`)**:
-   - Test end-to-end execution inside clean containers across all supported distributions (**Debian 13**, **Fedora 45**, **Arch Linux**, **openSUSE Leap & Tumbleweed**).
+   - Test end-to-end execution inside clean containers across all supported distributions (**Debian 13**, **Linux Mint 22.x**, **LMDE 7**, **Fedora 45**, **Arch Linux**, **openSUSE Leap & Tumbleweed**).
    - Validate idempotency: running the script a second time must succeed without errors or redundant modifications.
 
 ---
@@ -194,7 +195,7 @@ All code paths and conditional branches must be thoroughly tested:
 ### Step 5: Orchestration, CLI Registration & Documentation
 
 1. **Master CLI & Orchestrator (`runners/_modules.sh`, `runners/main.sh` / `main.sh`)**:
-   - Register the module invocation in the appropriate distro runner(s) under `runners/` (`arch.sh`, `debian.sh`, `fedora.sh`, `opensuse.sh`) or shared pipeline arrays in `runners/_utils.sh` if it belongs to the automated complete setup.
+   - Register the module invocation in the appropriate distro runner(s) under `runners/` (`arch.sh`, `debian.sh`, `fedora.sh`, `linuxmint.sh`, `lmde.sh`, `opensuse.sh`) or shared pipeline arrays in `runners/_utils.sh` if it belongs to the automated complete setup.
    - Register the module in `runners/_modules.sh` (`MODULES` declarative array) for standalone execution (e.g. `./main.sh <feature>` and `make <feature>`) and CLI help generation. **The declarative registry in `runners/_modules.sh` rendered by `show_help()` in `runners/main.sh` is the single source of truth for all available setup commands.**
 2. **Skill Synchronization**:
    - **`.agents/skills/implement-feature/SKILL.md`**: **Mandatory Update**: If any new reusable helper or utility is added to `scripts/_utils.sh` or `runners/_utils.sh`, it must be immediately documented in this skill with its signature and purpose.

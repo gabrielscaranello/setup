@@ -12,6 +12,8 @@ For script conventions, repository layout, developer contribution guides, and in
 This repository provides automated, modular, and idempotent bash setup scripts for configuring a Linux desktop development environment across supported distributions:
 
 - **Debian 13 (Trixie)** (`apt`)
+- **Linux Mint 22.x** (`apt`)
+- **LMDE 7 (Gigi)** (`apt`)
 - **Fedora 45** (`dnf`)
 - **Arch Linux** (`pacman` / Rolling release)
 - **openSUSE Leap & Tumbleweed** (`zypper`)
@@ -36,11 +38,11 @@ Common operations must reuse helper functions from `scripts/_utils.sh` (which so
 - `upgrade_system`: Refreshes repository metadata and upgrades installed system packages across distributions.
 - `lock_packages <pkg>...`: Locks/holds packages to prevent unintended upgrades on openSUSE (`zypper addlock`; no-op elsewhere).
 - `is_package_installed <pkg>`: Checks whether a native package is installed across package managers.
-- `get_distro_id`: Returns current distribution identifier (`debian`, `fedora`, `arch`, `opensuse`, or `unknown`).
-- `require_supported_distro`: Validates that current system is supported (`debian`, `fedora`, `arch`, `opensuse`) and prints distro ID; exits 1 otherwise.
+- `get_distro_id`: Returns current distribution identifier (`debian`, `linuxmint`, `lmde`, `fedora`, `arch`, `opensuse`, or `unknown`).
+- `require_supported_distro`: Validates that current system is supported (`debian`, `linuxmint`, `lmde`, `fedora`, `arch`, `opensuse`) and prints distro ID; exits 1 otherwise.
 - `is_distro <distro>`: Checks whether current system matches target distribution.
 - `is_wsl`: Detects whether the current system is running inside Windows Subsystem for Linux (WSL).
-- `get_desktop_environment`: Returns current desktop environment (`gnome`, `plasma`, or `unknown`).
+- `get_desktop_environment`: Returns current desktop environment (`gnome`, `plasma`, `cinnamon`, or `unknown`).
 - `save_desktop_environment <de>`: Persists target desktop environment choice to `~/.config/setup/desktop-environment`.
 - `prompt_desktop_environment [prompt] [default]`: Interactively prompts user for desktop environment selection in headless/terminal sessions.
 - `ensure_desktop_environment [prompt]`: Resolves, prompts when necessary, and persists desktop environment selection.
@@ -52,7 +54,7 @@ Common operations must reuse helper functions from `scripts/_utils.sh` (which so
 - `get_os_release_field <KEY>`: Reads a field from os-release (honors `OS_RELEASE_PATH`, falls back to `/usr/lib/os-release`).
 - `update_grub_config`: Regenerates the GRUB configuration with `grub2-mkconfig`, `grub-mkconfig` or `update-grub`, whichever is available.
 - `get_gpu_vendor`: Returns detected physical GPU vendor (`nvidia`, `amd`, `intel`, or `unknown`).
-- `enable_cron_service [service_name]`: Enables and starts the distribution cron service (`cron` on Debian, `crond` on Fedora, `cronie` on Arch/openSUSE).
+- `enable_cron_service [service_name]`: Enables and starts the distribution cron service (`cron` on Debian/Mint/LMDE/openSUSE, `crond` on Fedora, `cronie` on Arch).
 - `ensure_xdg_terminal_exec`: Deploys `xdg-terminal-exec`, symlinks `x-terminal-emulator` / `gnome-terminal`, and configures environment PATH.
 - `install_flatpak_app <app_id> [app_name]`: Idempotently configures Flatpak and installs Flathub applications.
 - `download_file <url> <dest>`: Downloads file with transparent `curl` / `wget` fallback.
@@ -80,6 +82,8 @@ Third-party repository configurations and hardware primitives must reside in the
   - `add_debian_vscodium_repo`: Idempotently imports GPG key and adds VSCodium APT source.
   - `add_debian_mozilla_repo`: Idempotently imports Mozilla GPG key, adds source, and sets APT pinning priority.
   - `add_debian_nonfree_repo`: Idempotently enables contrib, non-free, and non-free-firmware components.
+- **Linux Mint (`scripts/system/linuxmint/_repositories.sh`)**:
+  - `get_linuxmint_base_codename`: Resolves upstream Ubuntu base codename (`noble`, etc.) from os-release.
 - **Fedora (`scripts/system/fedora/_repositories.sh`)**:
   - `add_fedora_docker_repo`: Idempotently adds Docker CE DNF repository.
   - `add_fedora_vscodium_repo`: Idempotently adds VSCodium DNF repository.
@@ -93,8 +97,6 @@ Third-party repository configurations and hardware primitives must reside in the
   - `add_opensuse_mozilla_repo`: Idempotently adds the Mozilla repository.
   - `add_opensuse_kernel_backports_repo`: Idempotently adds the Kernel:stable backports repository on Leap.
   - `configure_opensuse_snapper`: Idempotently configures Snapper timeline and Btrfs snapshot retention.
-  - `add_opensuse_vscodium_repo`: Idempotently adds the VSCodium RPM repository.
-  - `configure_opensuse_snapper`: Idempotently configures Snapper timeline and Btrfs snapshot retention.
 
 ### 4. Rule for One-Line Functions
 
@@ -103,7 +105,7 @@ Third-party repository configurations and hardware primitives must reside in the
 
 ### 5. Desktop Environment (DE) Handling Policy
 
-- Whenever a script or configuration step depends on a specific Desktop Environment (GNOME, KDE Plasma), it must detect the active environment using `get_desktop_environment`.
+- Whenever a script or configuration step depends on a specific Desktop Environment (GNOME, KDE Plasma, Cinnamon), it must detect the active environment using `get_desktop_environment`.
 - **Default to doing nothing**: When the Desktop Environment is not recognized (`unknown` or unsupported), the script must **NOT** execute environment-specific actions or guess configurations. Agnóstic/generic configurations (like standard XDG specifications) may still proceed.
 
 ### 6. SOLID Principles in Bash Scripts & Helpers
@@ -180,6 +182,7 @@ de="$(get_desktop_environment)"
 case "$de" in
   gnome) gsettings set ... ;;
   plasma) plasma-apply-colorscheme ... ;;
+  cinnamon) gsettings set org.cinnamon.desktop.interface ... ;;
   *) echo "Unknown DE, skipping." ;;
 esac
 
