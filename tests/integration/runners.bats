@@ -15,13 +15,15 @@
 }
 
 @test "current distro runner file exists and is executable" {
-  if command -v pacman > /dev/null 2>&1; then
-    [ -x "/setup/runners/arch.sh" ]
-  elif command -v apt > /dev/null 2>&1; then
-    [ -x "/setup/runners/debian.sh" ]
-  elif command -v dnf > /dev/null 2>&1; then
-    [ -x "/setup/runners/fedora.sh" ]
-  elif command -v zypper > /dev/null 2>&1; then
-    [ -x "/setup/runners/opensuse.sh" ]
-  fi
+  source /setup/scripts/_utils.sh
+  local distro
+  distro="$(get_distro_id)"
+  case "$distro" in
+    arch) [ -x "/setup/runners/arch.sh" ] ;;
+    debian) [ -x "/setup/runners/debian.sh" ] ;;
+    linuxmint) [ -x "/setup/runners/linuxmint.sh" ] ;;
+    lmde) [ -x "/setup/runners/lmde.sh" ] ;;
+    fedora) [ -x "/setup/runners/fedora.sh" ] ;;
+    opensuse*) [ -x "/setup/runners/opensuse.sh" ] ;;
+  esac
 }

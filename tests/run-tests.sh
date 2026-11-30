@@ -383,6 +383,10 @@ main() {
       _run_integration_distro "opensuse"
       echo ""
       _run_integration_distro "tumbleweed"
+      echo ""
+      _run_integration_distro "linuxmint"
+      echo ""
+      _run_integration_distro "lmde"
     fi
   fi
 
