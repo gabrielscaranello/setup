@@ -55,6 +55,8 @@ setup_file() {
   else
     # On non-btrfs systems (such as standard test containers), verify setup completed cleanly
     [ -f "/etc/timeshift/timeshift.json" ]
+    grep -qF '.local/share/gnome-boxes/images/***' "/etc/timeshift/timeshift.json"
+    grep -qF '.var/app/org.gnome.Boxes/data/gnome-boxes/images/***' "/etc/timeshift/timeshift.json"
   fi
 }
 

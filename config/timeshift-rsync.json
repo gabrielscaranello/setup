@@ -19,6 +19,8 @@
     ":home:/.local/shared/Trash",
     ":home:/.steam/***",
     ":home:/.var/app/com.valvesoftware.Steam",
+    ":home:/.local/share/gnome-boxes/images/***",
+    ":home:/.var/app/org.gnome.Boxes/data/gnome-boxes/images/***",
     "/tmp",
     "***node_modules***",
     "***vendor***",

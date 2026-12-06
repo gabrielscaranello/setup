@@ -48,6 +48,15 @@ setup() {
   [[ "$output" =~ \"btrfs_mode\":\ \"false\" ]]
   [[ "$output" =~ \"schedule_boot\":\ \"false\" ]]
   [[ "$output" =~ \*\*\*node_modules\*\*\* ]]
+  [[ "$output" == *"$HOME/.local/share/gnome-boxes/images/***"* ]]
+  [[ "$output" == *"$HOME/.var/app/org.gnome.Boxes/data/gnome-boxes/images/***"* ]]
+
+  local native_line flatpak_line include_line
+  native_line="$(printf '%s\n' "$output" | grep -nF "$HOME/.local/share/gnome-boxes/images/***" | cut -d: -f1)"
+  flatpak_line="$(printf '%s\n' "$output" | grep -nF "$HOME/.var/app/org.gnome.Boxes/data/gnome-boxes/images/***" | cut -d: -f1)"
+  include_line="$(printf '%s\n' "$output" | grep -nF "+ $HOME/.**" | cut -d: -f1)"
+  [ "$native_line" -lt "$include_line" ]
+  [ "$flatpak_line" -lt "$include_line" ]
 }
 
 @test "_deploy_timeshift_config creates /etc/timeshift/timeshift.json" {
