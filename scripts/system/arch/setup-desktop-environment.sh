@@ -51,7 +51,7 @@ _install_plasma_stack() {
     install_packages \
       plasma-login-manager \
       plasma-desktop plasma-workspace plasma-workspace-wallpapers \
-      plasma-nm plasma-pa powerdevil kscreen polkit-kde-agent plasma-integration \
+      plasma-nm plasma-pa powerdevil kscreen kinfocenter polkit-kde-agent plasma-integration \
       bluedevil networkmanager \
       pipewire pipewire-pulse wireplumber gst-plugin-pipewire \
       xdg-desktop-portal-kde egl-wayland xorg-xwayland

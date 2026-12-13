@@ -69,6 +69,7 @@ setup() {
   run _install_plasma_stack
   [ "$status" -eq 0 ]
   [[ "$output" =~ "installed: plasma-login-manager plasma-desktop" ]]
+  [[ "$output" =~ "kscreen kinfocenter polkit-kde-agent" ]]
   [[ "$output" =~ "bluedevil networkmanager" ]]
   [[ "$output" =~ "Enabling NetworkManager, Bluetooth, and plasmalogin services" ]]
 }

@@ -72,7 +72,7 @@ When the resolved target DE is `plasma`, the script SHALL:
 
 1. **Packages**: Install the KDE Plasma desktop stack via `install_packages`:
    - `plasma-login-manager`
-   - `plasma-desktop`, `plasma-workspace`, `plasma-workspace-wallpapers`, `plasma-nm`, `plasma-pa`, `powerdevil`, `kscreen`, `polkit-kde-agent`, `plasma-integration`
+   - `plasma-desktop`, `plasma-workspace`, `plasma-workspace-wallpapers`, `plasma-nm`, `plasma-pa`, `powerdevil`, `kscreen`, `kinfocenter`, `polkit-kde-agent`, `plasma-integration`
    - `bluedevil`, `networkmanager`
    - `pipewire`, `pipewire-pulse`, `wireplumber`, `gst-plugin-pipewire`
    - `xdg-desktop-portal-kde`, `egl-wayland`, `xorg-xwayland`

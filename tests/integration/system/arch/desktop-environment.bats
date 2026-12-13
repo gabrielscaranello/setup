@@ -24,6 +24,7 @@
     plasma-pa
     powerdevil
     kscreen
+    kinfocenter
     polkit-kde-agent
     plasma-integration
     pipewire
