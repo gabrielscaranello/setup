@@ -50,7 +50,7 @@ The script SHALL remove cross-desktop unused packages on supported distros (Debi
 ### Requirement: Distribution-Specific Removals
 
 - **Debian**: SHALL purge `gimp` from APT to prevent conflicts with the newer Flatpak build installed via `setup-gimp.sh`.
-- **Fedora**: SHALL remove `mediawriter` and `gnome-shell-extension-background-logo` (Fedora desktop watermark).
+- **Fedora**: SHALL remove `mediawriter` across all desktop environments, `gnome-shell-extension-background-logo` (Fedora desktop watermark) on GNOME, and Fedora-specific KDE Plasma package names (`dragon`, `elisa-player`, `kwalletmanager5`, `qrca`) on Plasma.
 - **openSUSE**: SHALL remove distro-specific bloat and patterns:
   - Common: `opensuse-welcome`, `opensuse-welcome-launcher`, `patterns-desktop-multimedia`, `patterns-office-office`, `vim`, `lftp`, and `gimp` (on Leap, to prevent duplicate launchers alongside Flatpak).
   - KDE Plasma: `feh`, `icewm`, `patterns-kde-kde_games`, `patterns-kde-kde_multimedia`, `patterns-kde-kde_office`, `patterns-kde-kde_pim`, `patterns-kde-kde_utilities`.
@@ -93,23 +93,30 @@ When the detected Desktop Environment is `gnome`, the script SHALL remove redund
 
 When the detected Desktop Environment is `plasma`, the script SHALL remove redundant KDE pre-installed software:
 
-- **Audio & Video**: `dragonplayer` (Debian) / `dragon` (Fedora), `juk`.
+- **Audio & Video**: `dragonplayer` (Debian/openSUSE) / `dragon` (Fedora), `juk`, `elisa` (Debian/openSUSE) / `elisa-player` (Fedora), `kamoso`, `kolourpaint`.
+- **Games**: `kmahjongg`, `kmines`, `kpat`.
 - **Terminal**: `konsole` (replaced by Kitty).
 - **Web Browser**: `konqueror` (replaced by Firefox / Chromium).
-- **KDE PIM & Messaging**: `akregator`, `kdepim`, `kdepim-runtime`, `kmail`, `kontact`, `korganizer`, `konversation`.
-- **Acessibility & Redundant Utilities**:
+- **KDE PIM, Security & Messaging**: `akregator`, `akonadi-import-wizard`, `kaddressbook`, `kdepim`, `kdepim-runtime`, `kleopatra`, `kmail`, `kontact`, `korganizer`, `konversation`, `neochat`.
+- **Remote Desktop & Utilities**:
   - `kamera`
   - `kcalc`
+  - `kcharselect`
+  - `kdebugsettings`
   - `kfind`
+  - `kjournald`
   - `kmag`, `kmousetool`, `kmouth`
   - `kontrast`
+  - `krdc`, `krfb`
   - `kuiviewer`
-  - `kwalletmanager`
+  - `kwalletmanager` (Debian/openSUSE) / `kwalletmanager5` (Fedora)
+  - `kwrite`
+  - `qrca` (Fedora only)
   - `sweeper`
-  - `skanlite`
+  - `skanlite`, `skanpage`
 
 > [!IMPORTANT]
-> `drkonqi` (on Debian) and `qrca` (on openSUSE / KDE Plasma 6) are core dependencies of KDE Plasma workspace packages (e.g. `plasma-workspace` or `patterns-kde-kde_plasma`). They MUST NOT be purged via package managers (`apt`, `zypper`) to avoid cascading removals that destroy the entire desktop environment. Instead, their desktop launchers (`org.kde.drkonqi.coredump.gui`, `org.kde.qrca`, `qrca`) are hidden from application menus via `setup-hide-apps.sh`.
+> `drkonqi` (on Debian) and `qrca` (on openSUSE / KDE Plasma 6) are core dependencies of KDE Plasma workspace packages (e.g. `plasma-workspace` or `patterns-kde-kde_plasma`). They MUST NOT be purged via `apt` or `zypper` to avoid cascading removals that destroy the entire desktop environment (on Fedora, `qrca` has no reverse dependencies and may be safely removed via `dnf`). Where retained, their desktop launchers (`org.kde.drkonqi.coredump.gui`, `org.kde.qrca`, `qrca`) are hidden from application menus via `setup-hide-apps.sh`.
 
 #### Scenario: Running debloat under KDE Plasma
 

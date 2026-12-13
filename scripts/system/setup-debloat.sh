@@ -71,7 +71,7 @@ _debloat_debian() {
       targets+=("${COMMON_GNOME_DEBLOAT_PACKAGES[@]}" gnome-snapshot)
       ;;
     plasma)
-      targets+=(dragonplayer "${COMMON_PLASMA_DEBLOAT_PACKAGES[@]}")
+      targets+=(dragonplayer elisa "${COMMON_PLASMA_DEBLOAT_PACKAGES[@]}")
       ;;
     cinnamon)
       targets+=("${COMMON_CINNAMON_DEBLOAT_PACKAGES[@]}")
@@ -102,19 +102,18 @@ _debloat_fedora() {
   local de
   de="$(get_desktop_environment)"
 
-  local targets=("${COMMON_DEBLOAT_PACKAGES[@]}")
+  local targets=("${COMMON_DEBLOAT_PACKAGES[@]}" mediawriter)
 
   case "$de" in
     gnome)
       targets+=(
         "${COMMON_GNOME_DEBLOAT_PACKAGES[@]}"
         decibels
-        mediawriter
         gnome-shell-extension-background-logo
       )
       ;;
     plasma)
-      targets+=(dragon "${COMMON_PLASMA_DEBLOAT_PACKAGES[@]}")
+      targets+=("${FEDORA_PLASMA_DEBLOAT_PACKAGES[@]}" "${COMMON_PLASMA_DEBLOAT_PACKAGES[@]}")
       ;;
     *)
       echo "Desktop environment '$de' is unknown or generic; applying only common debloat."
@@ -157,7 +156,7 @@ _debloat_opensuse() {
       targets+=("${COMMON_GNOME_DEBLOAT_PACKAGES[@]}" "${OPEN_SUSE_GNOME_DEBLOAT_PACKAGES[@]}")
       ;;
     plasma)
-      targets+=(dragonplayer "${COMMON_PLASMA_DEBLOAT_PACKAGES[@]}" "${OPEN_SUSE_PLASMA_DEBLOAT_PACKAGES[@]}")
+      targets+=(dragonplayer elisa "${COMMON_PLASMA_DEBLOAT_PACKAGES[@]}" "${OPEN_SUSE_PLASMA_DEBLOAT_PACKAGES[@]}")
       ;;
     *)
       echo "Desktop environment '$de' is unknown or generic; applying only common debloat."

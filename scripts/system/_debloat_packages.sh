@@ -37,26 +37,49 @@ COMMON_GNOME_DEBLOAT_PACKAGES=(
 
 COMMON_PLASMA_DEBLOAT_PACKAGES=(
   juk
+  kamoso
+  kolourpaint
+  kmahjongg
+  kmines
+  kpat
   konsole
   konqueror
   akregator
+  akonadi-import-wizard
+  kaddressbook
   kdepim
   kdepim-runtime
+  kleopatra
   kmail
   kontact
   korganizer
   konversation
+  neochat
   kamera
   kcalc
+  kcharselect
+  kdebugsettings
   kfind
+  kjournald
   kmag
   kmousetool
   kmouth
   kontrast
+  krdc
+  krfb
   kuiviewer
   kwalletmanager
+  kwrite
   sweeper
   skanlite
+  skanpage
+)
+
+FEDORA_PLASMA_DEBLOAT_PACKAGES=(
+  dragon
+  elisa-player
+  kwalletmanager5
+  qrca
 )
 
 COMMON_CINNAMON_DEBLOAT_PACKAGES=(
