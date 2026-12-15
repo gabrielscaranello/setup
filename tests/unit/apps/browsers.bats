@@ -128,75 +128,96 @@
   [[ "$output" =~ "Unsupported distribution" ]]
 }
 
-@test "_install_chromium calls install_packages chromium on Fedora" {
+@test "_install_google_chrome configures repo and installs google-chrome on Debian, Linux Mint, and LMDE" {
+  source /setup/scripts/apps/setup-browsers.sh
+  add_debian_chrome_repo() {
+    echo "called add_debian_chrome_repo"
+    return 0
+  }
+  install_packages() {
+    echo "installing package: $*"
+    return 0
+  }
+
+  local target_distro
+  for target_distro in debian linuxmint lmde; do
+    get_distro_id() { echo "$target_distro"; }
+    run _install_google_chrome
+    [ "$status" -eq 0 ]
+    [[ "$output" =~ "called add_debian_chrome_repo" ]]
+    [[ "$output" =~ "installing package: google-chrome" ]]
+  done
+}
+
+@test "_install_google_chrome configures repo and installs google-chrome on Fedora" {
   source /setup/scripts/apps/setup-browsers.sh
   get_distro_id() { echo "fedora"; }
+  add_fedora_chrome_repo() {
+    echo "called add_fedora_chrome_repo"
+    return 0
+  }
   install_packages() {
     echo "installing package: $*"
     return 0
   }
-  run _install_chromium
+  run _install_google_chrome
   [ "$status" -eq 0 ]
-  [[ "$output" =~ "installing package: chromium" ]]
+  [[ "$output" =~ "called add_fedora_chrome_repo" ]]
+  [[ "$output" =~ "installing package: google-chrome" ]]
 }
 
-@test "_install_chromium calls install_packages chromium on Arch" {
+@test "_install_google_chrome configures repo and installs google-chrome on openSUSE" {
   source /setup/scripts/apps/setup-browsers.sh
-  get_distro_id() { echo "arch"; }
+  add_opensuse_chrome_repo() {
+    echo "called add_opensuse_chrome_repo"
+    return 0
+  }
   install_packages() {
     echo "installing package: $*"
     return 0
   }
-  run _install_chromium
-  [ "$status" -eq 0 ]
-  [[ "$output" =~ "installing package: chromium" ]]
-}
 
-@test "_install_chromium calls install_packages chromium on openSUSE" {
-  source /setup/scripts/apps/setup-browsers.sh
   get_distro_id() { echo "opensuse-tumbleweed"; }
-  install_packages() {
-    echo "installing package: $*"
-    return 0
-  }
-  run _install_chromium
+  run _install_google_chrome
   [ "$status" -eq 0 ]
-  [[ "$output" =~ "installing package: chromium" ]]
+  [[ "$output" =~ "called add_opensuse_chrome_repo" ]]
+  [[ "$output" =~ "installing package: google-chrome" ]]
 
   get_distro_id() { echo "opensuse-leap"; }
-  run _install_chromium
+  run _install_google_chrome
   [ "$status" -eq 0 ]
-  [[ "$output" =~ "installing package: chromium" ]]
+  [[ "$output" =~ "called add_opensuse_chrome_repo" ]]
+  [[ "$output" =~ "installing package: google-chrome" ]]
 }
 
-@test "_install_chromium calls install_flatpak_app on Debian" {
+@test "_install_google_chrome installs google-chrome from AUR on Arch Linux" {
   source /setup/scripts/apps/setup-browsers.sh
-  get_distro_id() { echo "debian"; }
-  install_flatpak_app() {
-    echo "installing flatpak app: $*"
+  get_distro_id() { echo "arch"; }
+  install_arch_aur_package() {
+    echo "installing AUR package: $*"
     return 0
   }
-  run _install_chromium
+  run _install_google_chrome
   [ "$status" -eq 0 ]
-  [[ "$output" =~ "installing flatpak app: org.chromium.Chromium Chromium" ]]
+  [[ "$output" =~ "installing AUR package: google-chrome" ]]
 }
 
-@test "_install_chromium fails when distribution is unsupported" {
+@test "_install_google_chrome fails when distribution is unsupported" {
   source /setup/scripts/apps/setup-browsers.sh
   get_distro_id() { echo "unknown-distro"; return 1; }
-  run _install_chromium
+  run _install_google_chrome
   [ "$status" -eq 1 ]
   [[ "$output" =~ "Unsupported distribution" ]]
 }
 
-@test "main executes successfully and calls both chromium and firefox installers" {
+@test "main executes successfully and calls both google chrome and firefox installers" {
   source /setup/scripts/apps/setup-browsers.sh
-  _install_chromium() { echo "called chromium install"; return 0; }
+  _install_google_chrome() { echo "called google chrome install"; return 0; }
   _install_firefox() { echo "called firefox install"; return 0; }
   run main
   [ "$status" -eq 0 ]
   [[ "$output" =~ "Setting up browsers..." ]]
-  [[ "$output" =~ "called chromium install" ]]
+  [[ "$output" =~ "called google chrome install" ]]
   [[ "$output" =~ "called firefox install" ]]
   [[ "$output" =~ "setup-browsers complete" ]]
 }

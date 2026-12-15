@@ -141,7 +141,7 @@ The script SHALL configure Cinnamon panel pinned applications (`grouped-window-l
 2. Kitty terminal (`kitty.desktop`)
 3. Code editor (`codium.desktop`)
 4. Firefox (`firefox.desktop`)
-5. Chromium (`org.chromium.Chromium.desktop:flatpak`)
+5. Google Chrome (`google-chrome.desktop`)
 6. DBeaver (`io.dbeaver.DBeaverCommunity.desktop:flatpak`)
 7. ONLYOFFICE (`org.onlyoffice.desktopeditors.desktop:flatpak`)
 8. Obsidian (`md.obsidian.Obsidian.desktop:flatpak`)

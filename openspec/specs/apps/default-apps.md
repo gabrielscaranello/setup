@@ -6,13 +6,13 @@ Configures default applications across XDG specifications, GNOME desktop environ
 
 - **Kitty** as the default terminal emulator (xdg-terminals.list, GNOME, and KDE Plasma)
 - **VLC** as the default video and audio player
-- **Firefox** (with Chromium fallback) as the default web browser
+- **Firefox** (with Google Chrome fallback) as the default web browser
 - **ONLYOFFICE** as the default office documents editor
 - **Papers** / **Evince** (GNOME) / **Okular** (KDE Plasma) as the default PDF viewer
 - **Loupe** (GNOME) / **Gwenview** (KDE Plasma) as the default image viewer
 - **GNOME Text Editor** (GNOME) / **Ghostwriter** (KDE Plasma) as the default text editor
 - **Nautilus** (GNOME) / **Dolphin** (KDE Plasma) as the default file manager (`inode/directory`)
-- **Added Associations** (`[Added Associations]`) for secondary applications (Chromium, GIMP, VSCodium)
+- **Added Associations** (`[Added Associations]`) for secondary applications (Google Chrome, GIMP, VSCodium)
 
 ---
 
@@ -39,11 +39,11 @@ The script SHALL configure `vlc.desktop` as the default handler for video and au
 - SHALL invoke `xdg-mime default vlc.desktop <mime>` when `xdg-mime` is present.
 - SHALL guarantee that `~/.config/mimeapps.list` contains the MIME associations under `[Default Applications]` section idempotently.
 
-### Requirement: Default Web Browser Configuration (Firefox / Chromium)
+### Requirement: Default Web Browser Configuration (Firefox / Google Chrome)
 
 The script SHALL configure the web browser handler:
 
-- SHALL resolve the browser desktop file prioritizing `firefox.desktop` or `org.mozilla.firefox.desktop`, falling back to `chromium.desktop` / `org.chromium.Chromium.desktop`.
+- SHALL resolve the browser desktop file prioritizing `firefox.desktop` or `org.mozilla.firefox.desktop`, falling back to `google-chrome.desktop` / `com.google.Chrome.desktop`.
 - SHALL associate web MIME types and schemes: `text/html`, `text/xml`, `application/xhtml+xml`, `application/xml`, `x-scheme-handler/http`, `x-scheme-handler/https`, `x-scheme-handler/about`, `x-scheme-handler/unknown`.
 - SHALL register secondary browser associations in `[Added Associations]` under `~/.config/mimeapps.list`.
 

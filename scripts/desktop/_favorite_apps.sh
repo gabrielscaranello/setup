@@ -28,8 +28,7 @@ _format_cinnamon_app_id() {
   # Fallback for known Flatpak installs on Linux Mint/Debian/LMDE when running before app installation
   if [ "$distro" = "linuxmint" ] || [ "$distro" = "debian" ] || [ "$distro" = "lmde" ]; then
     case "$clean_app" in
-      org.chromium.Chromium.desktop | \
-        io.dbeaver.DBeaverCommunity.desktop | \
+      io.dbeaver.DBeaverCommunity.desktop | \
         org.onlyoffice.desktopeditors.desktop | \
         md.obsidian.Obsidian.desktop | \
         org.gimp.GIMP.desktop | \
@@ -62,13 +61,12 @@ get_favorite_apps() {
     fm="org.gnome.Nautilus.desktop"
   fi
 
-  local editor browser notes gimp chat firefox steam
+  local editor notes gimp chat firefox steam
 
   case "$distro" in
     arch)
       editor="$(_resolve_desktop_app "code-oss.desktop" "com.visualstudio.CodeOSS.desktop" "codium.desktop")"
       firefox="$(_resolve_desktop_app "firefox.desktop" "org.mozilla.firefox.desktop")"
-      browser="$(_resolve_desktop_app "chromium.desktop" "org.chromium.Chromium.desktop" "chromium-browser.desktop")"
       notes="$(_resolve_desktop_app "obsidian.desktop" "md.obsidian.Obsidian.desktop")"
       gimp="$(_resolve_desktop_app "gimp.desktop" "org.gimp.GIMP.desktop")"
       chat="$(_resolve_desktop_app "discord.desktop" "com.discordapp.Discord.desktop")"
@@ -77,7 +75,6 @@ get_favorite_apps() {
     debian)
       editor="$(_resolve_desktop_app "com.visualstudio.CodeOSS.desktop" "code-oss.desktop" "codium.desktop")"
       firefox="$(_resolve_desktop_app "firefox.desktop" "org.mozilla.firefox.desktop")"
-      browser="$(_resolve_desktop_app "org.chromium.Chromium.desktop" "chromium.desktop" "chromium-browser.desktop")"
       notes="$(_resolve_desktop_app "md.obsidian.Obsidian.desktop" "obsidian.desktop")"
       gimp="$(_resolve_desktop_app "org.gimp.GIMP.desktop" "gimp.desktop")"
       chat="$(_resolve_desktop_app "com.discordapp.Discord.desktop" "discord.desktop")"
@@ -86,7 +83,6 @@ get_favorite_apps() {
     linuxmint | lmde)
       editor="$(_resolve_desktop_app "codium.desktop" "com.visualstudio.CodeOSS.desktop" "code-oss.desktop")"
       firefox="$(_resolve_desktop_app "firefox.desktop" "org.mozilla.firefox.desktop")"
-      browser="$(_resolve_desktop_app "org.chromium.Chromium.desktop" "chromium.desktop" "chromium-browser.desktop")"
       notes="$(_resolve_desktop_app "md.obsidian.Obsidian.desktop" "obsidian.desktop")"
       gimp="$(_resolve_desktop_app "org.gimp.GIMP.desktop" "gimp.desktop")"
       chat="$(_resolve_desktop_app "com.discordapp.Discord.desktop" "discord.desktop")"
@@ -95,7 +91,6 @@ get_favorite_apps() {
     fedora)
       editor="$(_resolve_desktop_app "com.visualstudio.CodeOSS.desktop" "code-oss.desktop" "codium.desktop")"
       firefox="$(_resolve_desktop_app "org.mozilla.firefox.desktop" "firefox.desktop")"
-      browser="$(_resolve_desktop_app "chromium-browser.desktop" "chromium.desktop" "org.chromium.Chromium.desktop")"
       notes="$(_resolve_desktop_app "md.obsidian.Obsidian.desktop" "obsidian.desktop")"
       gimp="$(_resolve_desktop_app "gimp.desktop" "org.gimp.GIMP.desktop")"
       chat="$(_resolve_desktop_app "com.discordapp.Discord.desktop" "discord.desktop")"
@@ -104,7 +99,6 @@ get_favorite_apps() {
     opensuse-tumbleweed)
       editor="$(_resolve_desktop_app "codium.desktop" "com.visualstudio.CodeOSS.desktop" "code-oss.desktop")"
       firefox="$(_resolve_desktop_app "firefox.desktop" "org.mozilla.firefox.desktop")"
-      browser="$(_resolve_desktop_app "chromium.desktop" "org.chromium.Chromium.desktop" "chromium-browser.desktop")"
       notes="$(_resolve_desktop_app "obsidian.desktop" "md.obsidian.Obsidian.desktop")"
       gimp="$(_resolve_desktop_app "gimp.desktop" "org.gimp.GIMP.desktop")"
       chat="$(_resolve_desktop_app "discord.desktop" "com.discordapp.Discord.desktop")"
@@ -113,7 +107,6 @@ get_favorite_apps() {
     opensuse | opensuse-leap)
       editor="$(_resolve_desktop_app "codium.desktop" "com.visualstudio.CodeOSS.desktop" "code-oss.desktop")"
       firefox="$(_resolve_desktop_app "firefox.desktop" "org.mozilla.firefox.desktop")"
-      browser="$(_resolve_desktop_app "chromium.desktop" "org.chromium.Chromium.desktop" "chromium-browser.desktop")"
       notes="$(_resolve_desktop_app "md.obsidian.Obsidian.desktop" "obsidian.desktop")"
       gimp="$(_resolve_desktop_app "org.gimp.GIMP.desktop" "gimp.desktop")"
       chat="$(_resolve_desktop_app "com.discordapp.Discord.desktop" "discord.desktop")"
@@ -122,7 +115,6 @@ get_favorite_apps() {
     *)
       editor="$(_resolve_desktop_app "com.visualstudio.CodeOSS.desktop" "code-oss.desktop" "codium.desktop")"
       firefox="$(_resolve_desktop_app "firefox.desktop" "org.mozilla.firefox.desktop")"
-      browser="$(_resolve_desktop_app "chromium.desktop" "chromium-browser.desktop" "org.chromium.Chromium.desktop")"
       notes="$(_resolve_desktop_app "md.obsidian.Obsidian.desktop" "obsidian.desktop")"
       gimp="$(_resolve_desktop_app "gimp.desktop" "org.gimp.GIMP.desktop")"
       chat="$(_resolve_desktop_app "com.discordapp.Discord.desktop" "discord.desktop")"
@@ -130,7 +122,8 @@ get_favorite_apps() {
       ;;
   esac
 
-  local telegram
+  local browser telegram
+  browser="$(_resolve_desktop_app "google-chrome.desktop" "com.google.Chrome.desktop")"
   telegram="$(_resolve_desktop_app "org.telegram.desktop.desktop" "org.telegram.desktop.*.desktop" "telegramdesktop.desktop")"
 
   local raw_apps=(

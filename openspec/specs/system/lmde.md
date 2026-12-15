@@ -89,7 +89,7 @@ The setup scripts SHALL configure standard desktop application defaults tailored
 
 - **Terminal Emulator:** Kitty SHALL be configured as default terminal via XDG specifications and Cinnamon settings (`org.cinnamon.desktop.default-applications.terminal`).
 - **Media Player:** VLC SHALL be configured as the default audio and video player for all supported multimedia MIME types.
-- **Web Browser:** Firefox SHALL be installed from the official LMDE distribution repositories without adding any third-party Mozilla APT repository. Chromium SHALL be installed via Flatpak.
+- **Web Browser:** Firefox SHALL be installed from the official LMDE distribution repositories without adding any third-party Mozilla APT repository. Google Chrome SHALL be installed from the official Google Chrome APT repository.
 - **Office, PDF, Image and Editor:** ONLYOFFICE via Flatpak for office documents, `xreader.desktop` for PDF viewing, `xviewer.desktop` for images, and `xed.desktop` for text editing.
 
 #### Scenario: Setting VLC as default media player on LMDE

@@ -8,7 +8,7 @@ MODULES=(
   "amd||scripts/system/setup-amd.sh|Install AMD GPU drivers, firmware and codecs"
   "arch||runners/arch.sh|Run complete setup pipeline for Arch Linux"
   "arch-de|desktop-environment|scripts/system/arch/setup-desktop-environment.sh|Provision Desktop Environment (GNOME, KDE Plasma) on Arch Linux"
-  "browsers||scripts/apps/setup-browsers.sh|Install Web Browsers (Chromium, Firefox)"
+  "browsers||scripts/apps/setup-browsers.sh|Install Web Browsers (Google Chrome, Firefox)"
   "cinnamon||scripts/desktop/setup-cinnamon.sh|Configure Cinnamon desktop environment preferences (Linux Mint, LMDE)"
   "cinnamon-spices||scripts/desktop/setup-cinnamon-spices.sh|Install and configure Cinnamon applets and extensions"
   "cli||scripts/terminal/setup-cli.sh|Install CLI productivity tools, Zsh and clipboard utilities"

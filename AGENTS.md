@@ -75,11 +75,13 @@ Third-party repository configurations and hardware primitives must reside in the
   - `scripts/system/_debloat_packages.sh`: Declarative per-distribution bloatware package lists.
 - **Arch Linux (`scripts/system/arch/_repositories.sh`)**:
   - `add_arch_multilib_repo`: Idempotently enables the multilib repository in `/etc/pacman.conf` and updates the pacman database.
+  - `install_arch_aur_package`: Idempotently installs an AUR package via `yay`, `paru`, or `git clone` + `makepkg -si --noconfirm`.
 - **Debian (`scripts/system/debian/_repositories.sh`)**:
   - `get_debian_codename`: Resolves Debian release codename (`trixie`, `bookworm`, etc.).
   - `is_debian_testing`: Checks whether current Debian release is a testing or unstable codename.
   - `add_debian_backports_repo`: Idempotently configures Debian Backports.
   - `add_debian_vscodium_repo`: Idempotently imports GPG key and adds VSCodium APT source.
+  - `add_debian_chrome_repo`: Idempotently imports GPG key and adds official Google Chrome APT source (Debian, Linux Mint, LMDE).
   - `add_debian_mozilla_repo`: Idempotently imports Mozilla GPG key, adds source, and sets APT pinning priority.
   - `add_debian_nonfree_repo`: Idempotently enables contrib, non-free, and non-free-firmware components.
 - **Linux Mint (`scripts/system/linuxmint/_repositories.sh`)**:
@@ -88,12 +90,14 @@ Third-party repository configurations and hardware primitives must reside in the
   - `add_fedora_docker_repo`: Idempotently adds Docker CE DNF repository.
   - `add_fedora_vscodium_repo`: Idempotently adds VSCodium DNF repository.
   - `add_fedora_rpmfusion_repo`: Idempotently adds RPM Fusion Free and Non-Free DNF repositories.
+  - `add_fedora_chrome_repo`: Idempotently adds and enables the official Google Chrome DNF repository.
 - **openSUSE (`scripts/system/opensuse/_repositories.sh` & `_snapper.sh`)**:
   - `get_opensuse_version`: Resolves openSUSE version (`tumbleweed` or Leap version ID).
   - `add_opensuse_packman_repo`: Idempotently adds the Packman Essentials repository (auto-detecting Leap `$releasever` or Tumbleweed).
   - `add_opensuse_nonfree_repo`: Idempotently ensures openSUSE Non-OSS repository is enabled.
   - `add_opensuse_nvidia_repo`: Idempotently adds the official NVIDIA repository for openSUSE Leap & Tumbleweed.
   - `add_opensuse_vscodium_repo`: Idempotently adds the VSCodium RPM repository.
+  - `add_opensuse_chrome_repo`: Idempotently adds the official Google Chrome RPM repository.
   - `add_opensuse_mozilla_repo`: Idempotently adds the Mozilla repository.
   - `add_opensuse_kernel_backports_repo`: Idempotently adds the Kernel:stable backports repository on Leap.
   - `configure_opensuse_snapper`: Idempotently configures Snapper timeline and Btrfs snapshot retention.

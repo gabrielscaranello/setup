@@ -71,3 +71,23 @@ The function `add_debian_mozilla_repo` SHALL configure the official Mozilla APT 
 - **AND** write `/etc/apt/sources.list.d/mozilla.sources`
 - **AND** write APT pinning configuration to `/etc/apt/preferences.d/mozilla`
 - **AND** execute `sudo apt update -qq`
+
+### Requirement: Idempotent Google Chrome APT Repository Configuration
+
+The function `add_debian_chrome_repo` SHALL configure the official Google Chrome APT repository deb822 source and GPG keyring on Debian, Linux Mint, and LMDE if not already present.
+
+#### Scenario: Google Chrome repository already configured
+
+- **GIVEN** `/etc/apt/sources.list.d/google-chrome.sources` and `/usr/share/keyrings/google-chrome.gpg` exist
+- **WHEN** `add_debian_chrome_repo` is called
+- **THEN** it SHALL output a skip message and return 0 without repeating downloads
+
+#### Scenario: Adding Google Chrome repository
+
+- **GIVEN** Google Chrome repository is not yet configured
+- **WHEN** `add_debian_chrome_repo` is called
+- **THEN** it SHALL download the GPG key from `https://dl.google.com/linux/linux_signing_key.pub` and dearmor to `/usr/share/keyrings/google-chrome.gpg`
+- **AND** write `/etc/apt/sources.list.d/google-chrome.sources` pointing to `https://dl.google.com/linux/chrome/deb/`
+- **AND** remove any legacy `/etc/apt/sources.list.d/google-chrome.list` to prevent APT `Signed-By` conflicts
+- **AND** write `/etc/default/google-chrome` with `repo_add_once="false"` so package postinst does not create duplicate repository files
+- **AND** execute `sudo apt update -qq`

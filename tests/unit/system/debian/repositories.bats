@@ -184,6 +184,43 @@ EOF
   [[ "$output" =~ "Configuring VSCodium repository" ]]
 }
 
+@test "add_debian_chrome_repo skips when repository files exist" {
+  local test_dir="/tmp/test-chrome-apt-repo-$$"
+  mkdir -p "$test_dir"
+  touch "$test_dir/google-chrome.sources" "$test_dir/google-chrome.gpg"
+  export APT_CHROME_KEYRING="$test_dir/google-chrome.gpg"
+  export APT_CHROME_SOURCES="$test_dir/google-chrome.sources"
+
+  run add_debian_chrome_repo
+  rm -rf "$test_dir"
+  [ "$status" -eq 0 ]
+  [[ "$output" =~ "already configured" ]]
+}
+
+@test "add_debian_chrome_repo configures repository, cleans legacy list, and disables postinst repo add" {
+  local test_dir="/tmp/test-chrome-missing-$$"
+  mkdir -p "$test_dir"
+  touch "$test_dir/google-chrome.list"
+  export APT_CHROME_KEYRING="$test_dir/google-chrome.gpg"
+  export APT_CHROME_SOURCES="$test_dir/google-chrome.sources"
+  export APT_CHROME_LEGACY_LIST="$test_dir/google-chrome.list"
+  export APT_CHROME_DEFAULT="$test_dir/google-chrome.default"
+  sudo() { "$@"; }
+  apt() { return 0; }
+  gpg() { cat; }
+  fetch_url() { echo "mock-chrome-gpg-key"; }
+
+  run add_debian_chrome_repo
+  [ "$status" -eq 0 ]
+  [[ "$output" =~ "Configuring Google Chrome repository for APT" ]]
+  [ -f "$test_dir/google-chrome.gpg" ]
+  [ -f "$test_dir/google-chrome.sources" ]
+  grep -q "https://dl.google.com/linux/chrome/deb/" "$test_dir/google-chrome.sources"
+  [ ! -f "$test_dir/google-chrome.list" ]
+  grep -q 'repo_add_once="false"' "$test_dir/google-chrome.default"
+  rm -rf "$test_dir"
+}
+
 @test "add_debian_mozilla_repo skips when repository files exist" {
   is_distro() { [ "$1" = "debian" ]; }
   local test_dir="/tmp/test-mozilla-apt-repo-$$"

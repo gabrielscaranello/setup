@@ -2,31 +2,48 @@
 
 ## Purpose
 
-Installs Chromium and official Mozilla Firefox browsers across all supported distributions, removing legacy ESR variants and configuring official Mozilla repositories on Debian and openSUSE Leap, installing vanilla Firefox and Chromium natively on Arch Linux, Fedora, and openSUSE Tumbleweed (where Firefox is default and only Chromium is installed), and using Flatpak for Chromium on Debian.
+Installs Google Chrome and official Mozilla Firefox browsers across all supported distributions, removing legacy ESR variants and configuring official Mozilla repositories on Debian and openSUSE Leap, installing vanilla Firefox natively on Arch Linux, Fedora, Linux Mint, and LMDE (while skipping Firefox on openSUSE Tumbleweed where it is default), and installing Google Chrome from Google's official repositories on Debian, Linux Mint, LMDE, Fedora, and openSUSE, and from the AUR on Arch Linux.
 
 ---
 
 ## Requirements
 
-### Requirement: Chromium Distribution Packaging Strategy
+### Requirement: Google Chrome Distribution Packaging Strategy
 
-The script SHALL determine the installation mechanism for Chromium based on the target distribution (`get_distro_id`):
+The script SHALL determine the installation mechanism for Google Chrome based on the target distribution (`get_distro_id`):
 
-- **Arch Linux (`arch`), Fedora (`fedora`), openSUSE (`opensuse-leap`, `opensuse-tumbleweed`, `opensuse`)**: SHALL install `chromium` directly from official repositories via `install_packages chromium`.
-- **Debian (`debian`)**: SHALL install the official Flatpak package `org.chromium.Chromium` via Flathub (`install_flatpak_app "org.chromium.Chromium" "Chromium"`).
+- **Debian (`debian`), Linux Mint (`linuxmint`), LMDE (`lmde`)**: SHALL configure the official Google Chrome APT repository (`add_debian_chrome_repo`) and install `google-chrome` (`google-chrome-stable`) via `install_packages google-chrome`.
+- **Fedora (`fedora`)**: SHALL configure the official Google Chrome DNF repository (`add_fedora_chrome_repo`) and install `google-chrome` (`google-chrome-stable`) via `install_packages google-chrome`.
+- **openSUSE (`opensuse-leap`, `opensuse-tumbleweed`, `opensuse`)**: SHALL configure the official Google Chrome Zypper repository (`add_opensuse_chrome_repo`) and install `google-chrome` (`google-chrome-stable`) via `install_packages google-chrome`.
+- **Arch Linux (`arch`)**: SHALL install `google-chrome` from the Arch User Repository (AUR) via `install_arch_aur_package google-chrome` (using `yay` or `paru` if available, otherwise cloning from `https://aur.archlinux.org/google-chrome.git` and building/installing with `makepkg -si --noconfirm`).
 - **Unsupported Distros / Derivatives**: SHALL exit with code 1 and output an error message to `stderr`.
 
-#### Scenario: Running on Fedora, Arch Linux, or openSUSE
+#### Scenario: Running on Debian, Linux Mint, or LMDE
 
-- **GIVEN** a Fedora, Arch Linux, or openSUSE system
+- **GIVEN** a Debian, Linux Mint, or LMDE system (`get_distro_id` returns `debian`, `linuxmint`, or `lmde`)
 - **WHEN** `scripts/apps/setup-browsers.sh` runs
-- **THEN** `chromium` SHALL be installed from native repositories
+- **THEN** `add_debian_chrome_repo` SHALL configure the official Google Chrome APT repository with signing keyring
+- **AND** `google-chrome` (`google-chrome-stable`) SHALL be installed via `install_packages`
 
-#### Scenario: Running on Debian
+#### Scenario: Running on Fedora
 
-- **GIVEN** a Debian system (`get_distro_id` returns `debian`)
+- **GIVEN** a Fedora system (`get_distro_id` returns `fedora`)
 - **WHEN** `scripts/apps/setup-browsers.sh` runs
-- **THEN** `install_flatpak_app "org.chromium.Chromium" "Chromium"` SHALL be called
+- **THEN** `add_fedora_chrome_repo` SHALL configure the official Google Chrome DNF repository
+- **AND** `google-chrome` (`google-chrome-stable`) SHALL be installed via `install_packages`
+
+#### Scenario: Running on openSUSE
+
+- **GIVEN** an openSUSE Leap or Tumbleweed system (`get_distro_id` returns `opensuse`, `opensuse-leap`, or `opensuse-tumbleweed`)
+- **WHEN** `scripts/apps/setup-browsers.sh` runs
+- **THEN** `add_opensuse_chrome_repo` SHALL configure the official Google Chrome Zypper repository
+- **AND** `google-chrome` (`google-chrome-stable`) SHALL be installed via `install_packages`
+
+#### Scenario: Running on Arch Linux
+
+- **GIVEN** an Arch Linux system (`get_distro_id` returns `arch`)
+- **WHEN** `scripts/apps/setup-browsers.sh` runs
+- **THEN** `install_arch_aur_package google-chrome` SHALL install Google Chrome from AUR idempotently
 
 ---
 

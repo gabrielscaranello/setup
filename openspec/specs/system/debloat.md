@@ -96,7 +96,7 @@ When the detected Desktop Environment is `plasma`, the script SHALL remove redun
 - **Audio & Video**: `dragonplayer` (Debian/openSUSE) / `dragon` (Fedora), `juk`, `elisa` (Debian/openSUSE) / `elisa-player` (Fedora), `kamoso`, `kolourpaint`.
 - **Games**: `kmahjongg`, `kmines`, `kpat`.
 - **Terminal**: `konsole` (replaced by Kitty).
-- **Web Browser**: `konqueror` (replaced by Firefox / Chromium).
+- **Web Browser**: `konqueror` (replaced by Firefox / Google Chrome).
 - **KDE PIM, Security & Messaging**: `akregator`, `akonadi-import-wizard`, `kaddressbook`, `kdepim`, `kdepim-runtime`, `kleopatra`, `kmail`, `kontact`, `korganizer`, `konversation`, `neochat`.
 - **Remote Desktop & Utilities**:
   - `kamera`

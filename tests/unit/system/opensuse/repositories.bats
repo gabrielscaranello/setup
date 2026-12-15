@@ -108,6 +108,37 @@ setup() {
   [[ "$output" =~ "Configuring VSCodium repository for Zypper" ]]
 }
 
+@test "add_opensuse_chrome_repo skips when repository already exists" {
+  zypper() {
+    if [ "$1" = "lr" ] && [ "$2" = "google-chrome" ]; then
+      return 0
+    fi
+    return 1
+  }
+
+  run add_opensuse_chrome_repo
+  [ "$status" -eq 0 ]
+  [[ "$output" =~ "already configured" ]]
+}
+
+@test "add_opensuse_chrome_repo configures repository when missing" {
+  zypper() {
+    if [ "$1" = "lr" ]; then
+      return 1
+    fi
+    return 0
+  }
+  sudo() {
+    echo "sudo $*"
+  }
+
+  run add_opensuse_chrome_repo
+  [ "$status" -eq 0 ]
+  [[ "$output" =~ "Configuring Google Chrome repository for Zypper" ]]
+  [[ "$output" =~ "sudo rpm --import https://dl.google.com/linux/linux_signing_key.pub" ]]
+  [[ "$output" =~ "sudo zypper --non-interactive addrepo -cfp 90 https://dl.google.com/linux/chrome/rpm/stable/x86_64 google-chrome" ]]
+}
+
 @test "add_opensuse_nvidia_repo skips on tumbleweed" {
   get_opensuse_version() { echo "tumbleweed"; }
   run add_opensuse_nvidia_repo

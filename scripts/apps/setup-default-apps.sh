@@ -4,12 +4,12 @@
 # Configures default application associations across XDG standards, GNOME, and KDE Plasma:
 # - Kitty as default terminal emulator (xdg-terminals.list, GNOME gsettings, KDE kdeglobals)
 # - VLC for video and audio playback
-# - Firefox (Chromium fallback) for web browsing
+# - Firefox (Google Chrome fallback) for web browsing
 # - ONLYOFFICE for office documents (Word, Excel, PowerPoint, OpenDocument)
 # - Papers / Evince (GNOME) / Okular (KDE Plasma) for PDF documents
 # - Loupe (GNOME) / Gwenview (KDE Plasma) for images
 # - GNOME Text Editor (GNOME) / Ghostwriter (KDE Plasma) for text and markdown files
-# - Secondary application handlers under [Added Associations] (Chromium, GIMP, VSCodium)
+# - Secondary application handlers under [Added Associations] (Google Chrome, GIMP, VSCodium)
 
 set -euo pipefail
 
@@ -56,7 +56,7 @@ _set_default_terminal_gnome() {
   fi
 
   # Legacy GNOME schema compatibility
-  if gsettings list-schemas 2> /dev/null | grep -qx "org.gnome.desktop.default-applications.terminal"; then
+  if grep -qx "org.gnome.desktop.default-applications.terminal" < <(gsettings list-schemas 2> /dev/null); then
     gsettings set org.gnome.desktop.default-applications.terminal exec 'kitty' 2> /dev/null || true
     gsettings set org.gnome.desktop.default-applications.terminal exec-arg '-e' 2> /dev/null || true
   fi
@@ -148,7 +148,7 @@ _set_default_audio_player() {
 
 _set_default_web_browser() {
   local desktop_file
-  desktop_file="$(resolve_desktop_app "firefox.desktop" "org.mozilla.firefox.desktop" "chromium.desktop" "chromium-browser.desktop" "org.chromium.Chromium.desktop")"
+  desktop_file="$(resolve_desktop_app "firefox.desktop" "org.mozilla.firefox.desktop" "google-chrome.desktop" "com.google.Chrome.desktop")"
 
   local browser_mimes=(
     "text/html"
@@ -268,14 +268,14 @@ _set_default_text_editor() {
 
 _set_added_associations() {
   local mimeapps_file="$HOME/.config/mimeapps.list"
-  local firefox_desktop chromium_desktop gimp_desktop editor_desktop
+  local firefox_desktop chrome_desktop gimp_desktop editor_desktop
 
   firefox_desktop="$(resolve_desktop_app "firefox.desktop" "org.mozilla.firefox.desktop")"
-  chromium_desktop="$(resolve_desktop_app "chromium.desktop" "chromium-browser.desktop" "org.chromium.Chromium.desktop")"
+  chrome_desktop="$(resolve_desktop_app "google-chrome.desktop" "com.google.Chrome.desktop")"
   gimp_desktop="$(resolve_desktop_app "gimp.desktop" "org.gimp.GIMP.desktop")"
   editor_desktop="$(resolve_desktop_app "com.visualstudio.CodeOSS.desktop" "code-oss.desktop" "codium.desktop")"
 
-  local browser_combo="${firefox_desktop};${chromium_desktop};"
+  local browser_combo="${firefox_desktop};${chrome_desktop};"
   local browser_mimes=(
     "x-scheme-handler/http"
     "x-scheme-handler/https"

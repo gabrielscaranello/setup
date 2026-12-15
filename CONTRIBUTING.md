@@ -74,11 +74,11 @@ source "scripts/_utils.sh" 2> /dev/null || true
 - **Distribution Repository & Hardware Helpers**: Reuse distro repository and hardware utilities:
   - GPU Utilities (`scripts/system/_gpu_utils.sh`): `has_nvidia_gpu`, `has_amd_gpu`, `has_intel_gpu`, `has_hybrid_gpu`, `configure_gpu_repositories`.
   - Shared System Helpers: `scripts/system/_grub_btrfs.sh` (`configure_grub_btrfs`), `scripts/system/_debloat_packages.sh`.
-  - Arch Linux (`scripts/system/arch/_repositories.sh`): `add_arch_multilib_repo`.
-  - Debian (`scripts/system/debian/_repositories.sh`): `get_debian_codename`, `is_debian_testing`, `add_debian_backports_repo`, `add_debian_vscodium_repo`, `add_debian_mozilla_repo`, `add_debian_nonfree_repo`.
+  - Arch Linux (`scripts/system/arch/_repositories.sh`): `add_arch_multilib_repo`, `install_arch_aur_package`.
+  - Debian (`scripts/system/debian/_repositories.sh`): `get_debian_codename`, `is_debian_testing`, `add_debian_backports_repo`, `add_debian_vscodium_repo`, `add_debian_chrome_repo`, `add_debian_mozilla_repo`, `add_debian_nonfree_repo`.
   - Linux Mint (`scripts/system/linuxmint/_repositories.sh`): `get_linuxmint_base_codename`.
-  - Fedora (`scripts/system/fedora/_repositories.sh`): `add_fedora_docker_repo`, `add_fedora_vscodium_repo`, `add_fedora_rpmfusion_repo`.
-  - openSUSE (`scripts/system/opensuse/_repositories.sh` & `_snapper.sh`): `get_opensuse_version`, `add_opensuse_packman_repo`, `add_opensuse_nonfree_repo`, `add_opensuse_nvidia_repo`, `add_opensuse_vscodium_repo`, `add_opensuse_mozilla_repo`, `add_opensuse_kernel_backports_repo`, `configure_opensuse_snapper`.
+  - Fedora (`scripts/system/fedora/_repositories.sh`): `add_fedora_docker_repo`, `add_fedora_vscodium_repo`, `add_fedora_rpmfusion_repo`, `add_fedora_chrome_repo`.
+  - openSUSE (`scripts/system/opensuse/_repositories.sh` & `_snapper.sh`): `get_opensuse_version`, `add_opensuse_packman_repo`, `add_opensuse_nonfree_repo`, `add_opensuse_nvidia_repo`, `add_opensuse_vscodium_repo`, `add_opensuse_chrome_repo`, `add_opensuse_mozilla_repo`, `add_opensuse_kernel_backports_repo`, `configure_opensuse_snapper`.
 - **Desktop Environment Handling**: Use `get_desktop_environment` to guard DE-specific steps (GNOME, KDE Plasma, Cinnamon). When the DE is not recognized (`unknown`), do nothing for DE-specific tasks.
 - **SOLID Design Principles**: All scripts and helpers must adhere to SOLID principles:
   - **S (Single Responsibility)**: Small, cohesive private functions (`_`) where each function has one reason to change (decouple detection, repos, installation, 32-bit compatibility, service management).

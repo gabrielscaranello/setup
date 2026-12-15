@@ -113,3 +113,21 @@ The function `add_opensuse_mozilla_repo` SHALL configure the official openSUSE M
 - **GIVEN** openSUSE Leap distribution
 - **WHEN** `add_opensuse_mozilla_repo` is called
 - **THEN** it SHALL add `https://download.opensuse.org/repositories/mozilla/16.0/mozilla.repo` with priority 90, enable autorefresh, and auto-import GPG keys
+
+---
+
+### Requirement: Idempotent Google Chrome Zypper Repository Configuration
+
+The function `add_opensuse_chrome_repo` SHALL configure the official Google Chrome zypper repository at `/etc/zypp/repos.d/google-chrome.repo` if not present.
+
+#### Scenario: Google Chrome repository already configured
+
+- **GIVEN** `/etc/zypp/repos.d/google-chrome.repo` exists or repo alias `google-chrome` is present
+- **WHEN** `add_opensuse_chrome_repo` is called
+- **THEN** it SHALL skip repository creation and return 0
+
+#### Scenario: Adding Google Chrome repository
+
+- **GIVEN** Google Chrome repository is not present
+- **WHEN** `add_opensuse_chrome_repo` is called
+- **THEN** it SHALL import Google's RPM signing key, add `https://dl.google.com/linux/chrome/rpm/stable/x86_64` as `google-chrome` via `zypper addrepo`, and refresh the repository

@@ -61,6 +61,19 @@ add_opensuse_vscodium_repo() {
   sudo zypper --non-interactive --gpg-auto-import-keys refresh vscodium 2> /dev/null || true
 }
 
+add_opensuse_chrome_repo() {
+  local repo_file="/etc/zypp/repos.d/google-chrome.repo"
+  if [ -f "$repo_file" ] || zypper lr google-chrome > /dev/null 2>&1; then
+    echo "Google Chrome repository already configured on openSUSE, skipping."
+    return 0
+  fi
+
+  echo "Configuring Google Chrome repository for Zypper..."
+  sudo rpm --import https://dl.google.com/linux/linux_signing_key.pub 2> /dev/null || true
+  sudo zypper --non-interactive addrepo -cfp 90 https://dl.google.com/linux/chrome/rpm/stable/x86_64 google-chrome 2> /dev/null || true
+  sudo zypper --non-interactive --gpg-auto-import-keys refresh google-chrome 2> /dev/null || true
+}
+
 add_opensuse_nvidia_repo() {
   local version
   version="$(get_opensuse_version)"

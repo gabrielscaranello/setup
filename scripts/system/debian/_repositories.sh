@@ -114,6 +114,51 @@ EOF_SOURCES
   sudo apt update -qq
 }
 
+add_debian_chrome_repo() {
+  local keyring_path="${APT_CHROME_KEYRING:-/usr/share/keyrings/google-chrome.gpg}"
+  local sources_path="${APT_CHROME_SOURCES:-/etc/apt/sources.list.d/google-chrome.sources}"
+  local legacy_list_path="${APT_CHROME_LEGACY_LIST:-/etc/apt/sources.list.d/google-chrome.list}"
+  local default_conf_path="${APT_CHROME_DEFAULT:-/etc/default/google-chrome}"
+  local gpg_key_url="https://dl.google.com/linux/linux_signing_key.pub"
+
+  if [ -f "$sources_path" ] && [ -f "$keyring_path" ]; then
+    echo "Google Chrome repository already configured on Debian, skipping."
+    return 0
+  fi
+
+  echo "Configuring Google Chrome repository for APT..."
+  sudo install -d -m 0755 "$(dirname "$keyring_path")" "$(dirname "$sources_path")" "$(dirname "$default_conf_path")"
+
+  if ! command -v gpg > /dev/null 2>&1; then
+    echo "Installing gnupg for GPG keyring management..."
+    sudo apt update -qq || true
+    install_packages gnupg 2> /dev/null || true
+  fi
+
+  fetch_url "$gpg_key_url" | gpg --dearmor | sudo tee "$keyring_path" > /dev/null
+
+  cat << EOF_SOURCES | sudo tee "$sources_path" > /dev/null
+Types: deb
+URIs: https://dl.google.com/linux/chrome/deb/
+Suites: stable
+Components: main
+Architectures: amd64
+Signed-By: $keyring_path
+EOF_SOURCES
+
+  if [ -f "$legacy_list_path" ]; then
+    sudo rm -f "$legacy_list_path"
+  fi
+
+  # Prevent google-chrome-stable postinst from creating a duplicate legacy .list file
+  cat << 'EOF_DEFAULT' | sudo tee "$default_conf_path" > /dev/null
+repo_add_once="false"
+repo_reenable_on_distupgrade="true"
+EOF_DEFAULT
+
+  sudo apt update -qq
+}
+
 add_debian_mozilla_repo() {
   if ! is_distro debian; then
     echo "Current distribution is not Debian, skipping Debian Mozilla repo."

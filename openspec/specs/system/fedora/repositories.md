@@ -55,3 +55,19 @@ The function `add_fedora_rpmfusion_repo` SHALL configure RPM Fusion free and non
 - **GIVEN** RPM Fusion repositories are not yet configured
 - **WHEN** `add_fedora_rpmfusion_repo` is called
 - **THEN** it SHALL install RPM Fusion free and nonfree release packages for current Fedora version via DNF
+
+### Requirement: Idempotent Google Chrome DNF Repository Configuration
+
+The function `add_fedora_chrome_repo` SHALL configure an enabled official Google Chrome DNF repository at `/etc/yum.repos.d/google-chrome.repo` if an enabled `google-chrome.repo` is not already present in `/etc/yum.repos.d/` or `/usr/share/dnf5/repos.d/`.
+
+#### Scenario: Google Chrome repository already enabled
+
+- **GIVEN** `google-chrome.repo` exists in `/etc/yum.repos.d/` or `/usr/share/dnf5/repos.d/` with `enabled=1`
+- **WHEN** `add_fedora_chrome_repo` is called
+- **THEN** it SHALL skip repository creation and return 0
+
+#### Scenario: Adding or enabling Google Chrome repository
+
+- **GIVEN** `google-chrome.repo` is missing or disabled (`enabled=0`)
+- **WHEN** `add_fedora_chrome_repo` is called
+- **THEN** it SHALL write `/etc/yum.repos.d/google-chrome.repo` pointing to `https://dl.google.com/linux/chrome/rpm/stable/x86_64` with `enabled=1` and GPG verification enabled

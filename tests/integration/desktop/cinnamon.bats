@@ -65,13 +65,12 @@ teardown() {
   grep -q "kitty.desktop" "$HOME/.config/cinnamon/spices/grouped-window-list@cinnamon.org/19.json"
 
   source /setup/scripts/_utils.sh
+  grep -q "google-chrome.desktop" "$HOME/.config/cinnamon/spices/grouped-window-list@cinnamon.org/19.json"
   case "$(get_distro_id)" in
     debian | linuxmint | lmde)
-      grep -q "org.chromium.Chromium.desktop:flatpak" "$HOME/.config/cinnamon/spices/grouped-window-list@cinnamon.org/19.json"
       grep -q "io.dbeaver.DBeaverCommunity.desktop:flatpak" "$HOME/.config/cinnamon/spices/grouped-window-list@cinnamon.org/19.json"
       ;;
     *)
-      grep -E -q "chromium(-browser)?\.desktop" "$HOME/.config/cinnamon/spices/grouped-window-list@cinnamon.org/19.json"
       if [ -f "/var/lib/flatpak/exports/share/applications/io.dbeaver.DBeaverCommunity.desktop" ]; then
         grep -q "io.dbeaver.DBeaverCommunity.desktop:flatpak" "$HOME/.config/cinnamon/spices/grouped-window-list@cinnamon.org/19.json"
       fi

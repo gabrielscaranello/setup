@@ -53,3 +53,26 @@ add_fedora_rpmfusion_repo() {
     "https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-${fedora_version}.noarch.rpm" \
     "https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-${fedora_version}.noarch.rpm" 2> /dev/null || true
 }
+
+add_fedora_chrome_repo() {
+  local etc_dir="${FEDORA_ETC_REPOS_DIR:-/etc/yum.repos.d}"
+  local usr_dir="${FEDORA_USR_REPOS_DIR:-/usr/share/dnf5/repos.d}"
+  local repo_path="${etc_dir}/google-chrome.repo"
+
+  if { [ -f "${etc_dir}/google-chrome.repo" ] && grep -Eq "^enabled[[:space:]]*=[[:space:]]*1" "${etc_dir}/google-chrome.repo" 2> /dev/null; } \
+    || { [ -f "${usr_dir}/google-chrome.repo" ] && grep -Eq "^enabled[[:space:]]*=[[:space:]]*1" "${usr_dir}/google-chrome.repo" 2> /dev/null; }; then
+    echo "Google Chrome repository already configured on Fedora, skipping."
+    return 0
+  fi
+
+  echo "Configuring Google Chrome repository for DNF..."
+  sudo install -d -m 0755 "$etc_dir"
+  cat << 'EOF_REPO' | sudo tee "$repo_path" > /dev/null
+[google-chrome]
+name=google-chrome
+baseurl=https://dl.google.com/linux/chrome/rpm/stable/x86_64
+enabled=1
+gpgcheck=1
+gpgkey=https://dl.google.com/linux/linux_signing_key.pub
+EOF_REPO
+}

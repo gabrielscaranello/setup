@@ -55,25 +55,40 @@ _install_firefox() {
   esac
 }
 
-_install_chromium() {
+_install_google_chrome() {
   local distro
   distro="$(require_supported_distro)" || return 1
 
   case "$distro" in
-    fedora | arch | opensuse*)
-      echo "Installing Chromium from distribution repository..."
-      install_packages chromium
-      ;;
     debian | linuxmint | lmde)
-      echo "Installing Chromium with flatpak..."
-      install_flatpak_app "org.chromium.Chromium" "Chromium"
+      declare -F add_debian_chrome_repo > /dev/null 2>&1 || source "scripts/system/debian/_repositories.sh" 2> /dev/null || true
+      add_debian_chrome_repo
+      echo "Installing Google Chrome from official repository..."
+      install_packages google-chrome
+      ;;
+    fedora)
+      declare -F add_fedora_chrome_repo > /dev/null 2>&1 || source "scripts/system/fedora/_repositories.sh" 2> /dev/null || true
+      add_fedora_chrome_repo
+      echo "Installing Google Chrome from official repository..."
+      install_packages google-chrome
+      ;;
+    opensuse*)
+      declare -F add_opensuse_chrome_repo > /dev/null 2>&1 || source "scripts/system/opensuse/_repositories.sh" 2> /dev/null || true
+      add_opensuse_chrome_repo
+      echo "Installing Google Chrome from official repository..."
+      install_packages google-chrome
+      ;;
+    arch)
+      declare -F install_arch_aur_package > /dev/null 2>&1 || source "scripts/system/arch/_repositories.sh" 2> /dev/null || true
+      echo "Installing Google Chrome from AUR..."
+      install_arch_aur_package google-chrome
       ;;
   esac
 }
 
 main() {
   echo "Setting up browsers..."
-  _install_chromium
+  _install_google_chrome
   _install_firefox
   echo "setup-browsers complete"
 }
