@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Provides helper functions to detect Debian version codenames and idempotently configure official Debian Backports and third-party upstream repositories (such as Mozilla and VSCodium).
+Provides helper functions to detect Debian version codenames and idempotently configure official Debian Backports and third-party upstream repositories (such as Mozilla, Google Chrome, and Visual Studio Code).
 
 ---
 
@@ -35,22 +35,23 @@ The function `add_debian_backports_repo` SHALL check `/etc/apt/sources.list` and
 - **THEN** `/etc/apt/sources.list.d/backports.list` SHALL be written with `main contrib non-free non-free-firmware` components
 - **AND** `sudo apt update -qq` SHALL be executed
 
-### Requirement: Idempotent VSCodium APT Repository Configuration
+### Requirement: Idempotent Visual Studio Code APT Repository Configuration
 
-The function `add_debian_vscodium_repo` SHALL configure the official VSCodium APT repository deb822 source and GPG keyring if not already present.
+The function `add_debian_vscode_repo` SHALL configure Microsoft's official Visual Studio Code APT repository deb822 source and GPG keyring on Debian, Linux Mint, and LMDE if not already present.
 
-#### Scenario: VSCodium repository already configured
+#### Scenario: Visual Studio Code repository already configured
 
-- **GIVEN** `/etc/apt/sources.list.d/vscodium.sources` and `/usr/share/keyrings/vscodium-archive-keyring.gpg` exist
-- **WHEN** `add_debian_vscodium_repo` is called
+- **GIVEN** `/etc/apt/sources.list.d/vscode.sources` and `/usr/share/keyrings/microsoft.gpg` exist
+- **WHEN** `add_debian_vscode_repo` is called
 - **THEN** it SHALL output a skip message and return 0 without repeating downloads
 
-#### Scenario: Adding VSCodium repository
+#### Scenario: Adding Visual Studio Code repository
 
-- **GIVEN** VSCodium repository is not yet configured
-- **WHEN** `add_debian_vscodium_repo` is called
-- **THEN** it SHALL download the GPG key from `https://gitlab.com/paulcarroty/vscodium-deb-rpm-repo/raw/master/pub.gpg` and dearmor to `/usr/share/keyrings/vscodium-archive-keyring.gpg`
-- **AND** write `/etc/apt/sources.list.d/vscodium.sources`
+- **GIVEN** Visual Studio Code repository is not yet configured
+- **WHEN** `add_debian_vscode_repo` is called
+- **THEN** it SHALL download the GPG key from `https://packages.microsoft.com/keys/microsoft.asc` and dearmor to `/usr/share/keyrings/microsoft.gpg`
+- **AND** write `/etc/apt/sources.list.d/vscode.sources`
+- **AND** remove any legacy `/etc/apt/sources.list.d/vscode.list` and pre-seed `code code/add-microsoft-repo boolean false` when `debconf-set-selections` is available
 - **AND** execute `sudo apt update -qq`
 
 ### Requirement: Idempotent Mozilla APT Repository Configuration

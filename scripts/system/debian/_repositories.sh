@@ -81,17 +81,18 @@ EOF
   sudo apt update -qq
 }
 
-add_debian_vscodium_repo() {
-  local keyring_path="${APT_VSCODIUM_KEYRING:-/usr/share/keyrings/vscodium-archive-keyring.gpg}"
-  local sources_path="${APT_VSCODIUM_SOURCES:-/etc/apt/sources.list.d/vscodium.sources}"
-  local gpg_key_url="https://gitlab.com/paulcarroty/vscodium-deb-rpm-repo/raw/master/pub.gpg"
+add_debian_vscode_repo() {
+  local keyring_path="${APT_VSCODE_KEYRING:-/usr/share/keyrings/microsoft.gpg}"
+  local sources_path="${APT_VSCODE_SOURCES:-/etc/apt/sources.list.d/vscode.sources}"
+  local legacy_list_path="${APT_VSCODE_LEGACY_LIST:-/etc/apt/sources.list.d/vscode.list}"
+  local gpg_key_url="https://packages.microsoft.com/keys/microsoft.asc"
 
   if [ -f "$sources_path" ] && [ -f "$keyring_path" ]; then
-    echo "VSCodium repository already configured on Debian, skipping."
+    echo "Visual Studio Code repository already configured on Debian, skipping."
     return 0
   fi
 
-  echo "Configuring VSCodium repository for APT..."
+  echo "Configuring Visual Studio Code repository for APT..."
   sudo install -d -m 0755 "$(dirname "$keyring_path")" "$(dirname "$sources_path")"
 
   if ! command -v gpg > /dev/null 2>&1; then
@@ -104,12 +105,21 @@ add_debian_vscodium_repo() {
 
   cat << EOF_SOURCES | sudo tee "$sources_path" > /dev/null
 Types: deb
-URIs: https://download.vscodium.com/debs
-Suites: vscodium
+URIs: https://packages.microsoft.com/repos/code
+Suites: stable
 Components: main
-Architectures: amd64 arm64
+Architectures: amd64 arm64 armhf
 Signed-By: $keyring_path
 EOF_SOURCES
+
+  if [ -f "$legacy_list_path" ]; then
+    sudo rm -f "$legacy_list_path"
+  fi
+
+  # Prevent the code package postinst from prompting or adding a duplicate legacy .list file
+  if command -v debconf-set-selections > /dev/null 2>&1; then
+    echo "code code/add-microsoft-repo boolean false" | sudo debconf-set-selections 2> /dev/null || true
+  fi
 
   sudo apt update -qq
 }

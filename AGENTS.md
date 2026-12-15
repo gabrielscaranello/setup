@@ -80,7 +80,7 @@ Third-party repository configurations and hardware primitives must reside in the
   - `get_debian_codename`: Resolves Debian release codename (`trixie`, `bookworm`, etc.).
   - `is_debian_testing`: Checks whether current Debian release is a testing or unstable codename.
   - `add_debian_backports_repo`: Idempotently configures Debian Backports.
-  - `add_debian_vscodium_repo`: Idempotently imports GPG key and adds VSCodium APT source.
+  - `add_debian_vscode_repo`: Idempotently imports GPG key and adds Microsoft Visual Studio Code APT source (Debian, Linux Mint, LMDE).
   - `add_debian_chrome_repo`: Idempotently imports GPG key and adds official Google Chrome APT source (Debian, Linux Mint, LMDE).
   - `add_debian_mozilla_repo`: Idempotently imports Mozilla GPG key, adds source, and sets APT pinning priority.
   - `add_debian_nonfree_repo`: Idempotently enables contrib, non-free, and non-free-firmware components.
@@ -88,7 +88,7 @@ Third-party repository configurations and hardware primitives must reside in the
   - `get_linuxmint_base_codename`: Resolves upstream Ubuntu base codename (`noble`, etc.) from os-release.
 - **Fedora (`scripts/system/fedora/_repositories.sh`)**:
   - `add_fedora_docker_repo`: Idempotently adds Docker CE DNF repository.
-  - `add_fedora_vscodium_repo`: Idempotently adds VSCodium DNF repository.
+  - `add_fedora_vscode_repo`: Idempotently adds Microsoft Visual Studio Code DNF repository.
   - `add_fedora_rpmfusion_repo`: Idempotently adds RPM Fusion Free and Non-Free DNF repositories.
   - `add_fedora_chrome_repo`: Idempotently adds and enables the official Google Chrome DNF repository.
 - **openSUSE (`scripts/system/opensuse/_repositories.sh` & `_snapper.sh`)**:
@@ -96,7 +96,7 @@ Third-party repository configurations and hardware primitives must reside in the
   - `add_opensuse_packman_repo`: Idempotently adds the Packman Essentials repository (auto-detecting Leap `$releasever` or Tumbleweed).
   - `add_opensuse_nonfree_repo`: Idempotently ensures openSUSE Non-OSS repository is enabled.
   - `add_opensuse_nvidia_repo`: Idempotently adds the official NVIDIA repository for openSUSE Leap & Tumbleweed.
-  - `add_opensuse_vscodium_repo`: Idempotently adds the VSCodium RPM repository.
+  - `add_opensuse_vscode_repo`: Idempotently adds Microsoft Visual Studio Code RPM repository.
   - `add_opensuse_chrome_repo`: Idempotently adds the official Google Chrome RPM repository.
   - `add_opensuse_mozilla_repo`: Idempotently adds the Mozilla repository.
   - `add_opensuse_kernel_backports_repo`: Idempotently adds the Kernel:stable backports repository on Leap.

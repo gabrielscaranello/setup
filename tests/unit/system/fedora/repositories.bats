@@ -29,15 +29,28 @@ setup() {
   [[ "$output" =~ "already configured" ]]
 }
 
-@test "add_fedora_vscodium_repo skips when repo file exists" {
-  local test_dir="/tmp/test-fedora-vscodium-repo"
+@test "add_fedora_vscode_repo skips when repo file exists" {
+  local test_dir="/tmp/test-fedora-vscode-repo-$$"
   mkdir -p "$test_dir"
-  touch "$test_dir/vscodium.repo"
+  touch "$test_dir/vscode.repo"
 
-  FEDORA_ETC_REPOS_DIR="$test_dir" FEDORA_USR_REPOS_DIR="/nonexistent" run add_fedora_vscodium_repo
+  FEDORA_ETC_REPOS_DIR="$test_dir" FEDORA_USR_REPOS_DIR="/nonexistent" run add_fedora_vscode_repo
   rm -rf "$test_dir"
   [ "$status" -eq 0 ]
   [[ "$output" =~ "already configured" ]]
+}
+
+@test "add_fedora_vscode_repo configures repo file when missing" {
+  local test_dir="/tmp/test-fedora-vscode-write-$$"
+  mkdir -p "$test_dir"
+  sudo() { "$@"; }
+  rpm() { return 0; }
+
+  FEDORA_ETC_REPOS_DIR="$test_dir" FEDORA_USR_REPOS_DIR="/nonexistent" run add_fedora_vscode_repo
+  [ "$status" -eq 0 ]
+  [[ "$output" =~ "Configuring Visual Studio Code repository for DNF" ]]
+  grep -q "https://packages.microsoft.com/yumrepos/vscode" "$test_dir/vscode.repo"
+  rm -rf "$test_dir"
 }
 
 @test "add_fedora_rpmfusion_repo skips when repo files exist in /etc/yum.repos.d" {

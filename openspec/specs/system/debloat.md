@@ -34,7 +34,7 @@ The script SHALL remove cross-desktop unused packages on supported distros (Debi
 
 - **Office**: `libreoffice-core` (Debian & Fedora), `libreoffice-common` (Debian), `libreoffice` (openSUSE).
 - **Terminal Fallback**: `xterm` (replaced by Kitty).
-- **Text Editor**: `kate` (replaced by Ghostwriter / Neovim / VSCodium).
+- **Text Editor**: `kate` (replaced by Ghostwriter / Neovim / VS Code).
 - **CD/DVD Burning**: `brasero`.
 - **Desktop Backup**: `deja-dup` (replaced by Timeshift).
 - **BitTorrent**: `transmission-common`, `transmission` (openSUSE).

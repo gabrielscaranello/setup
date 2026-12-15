@@ -12,7 +12,7 @@ Configures default applications across XDG specifications, GNOME desktop environ
 - **Loupe** (GNOME) / **Gwenview** (KDE Plasma) as the default image viewer
 - **GNOME Text Editor** (GNOME) / **Ghostwriter** (KDE Plasma) as the default text editor
 - **Nautilus** (GNOME) / **Dolphin** (KDE Plasma) as the default file manager (`inode/directory`)
-- **Added Associations** (`[Added Associations]`) for secondary applications (Google Chrome, GIMP, VSCodium)
+- **Added Associations** (`[Added Associations]`) for secondary applications (Google Chrome, GIMP, VS Code)
 
 ---
 
@@ -62,7 +62,7 @@ The script SHALL detect the Desktop Environment to configure tailored default vi
 - **PDF**: `org.gnome.Papers.desktop` (or `org.gnome.Evince.desktop`) on GNOME, `org.kde.okular.desktop` on KDE Plasma for `application/pdf`, `application/x-pdf`.
 - **Images**: `org.gnome.Loupe.desktop` on GNOME, `org.kde.gwenview.desktop` on KDE Plasma for `image/jpeg`, `image/png`, `image/gif`, `image/webp`, `image/bmp`, `image/tiff`, `image/x-png`.
 - **Text / Code**: `org.gnome.TextEditor.desktop` on GNOME, `org.kde.ghostwriter.desktop` on KDE Plasma for `text/plain`, `text/markdown`.
-- **Added Associations**: Register GIMP (`image/png`, `image/svg+xml`, `image/x-xcf`) and VSCodium (`text/plain`, `text/markdown`) under `[Added Associations]`.
+- **Added Associations**: Register GIMP (`image/png`, `image/svg+xml`, `image/x-xcf`) and VS Code (`text/plain`, `text/markdown`) under `[Added Associations]`.
 
 ### Requirement: Default File Manager Configuration (Directories)
 

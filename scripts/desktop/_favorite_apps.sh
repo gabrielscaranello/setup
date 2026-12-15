@@ -61,11 +61,10 @@ get_favorite_apps() {
     fm="org.gnome.Nautilus.desktop"
   fi
 
-  local editor notes gimp chat firefox steam
+  local notes gimp chat firefox steam
 
   case "$distro" in
     arch)
-      editor="$(_resolve_desktop_app "code-oss.desktop" "com.visualstudio.CodeOSS.desktop" "codium.desktop")"
       firefox="$(_resolve_desktop_app "firefox.desktop" "org.mozilla.firefox.desktop")"
       notes="$(_resolve_desktop_app "obsidian.desktop" "md.obsidian.Obsidian.desktop")"
       gimp="$(_resolve_desktop_app "gimp.desktop" "org.gimp.GIMP.desktop")"
@@ -73,7 +72,6 @@ get_favorite_apps() {
       steam="$(_resolve_desktop_app "steam.desktop" "com.valvesoftware.Steam.desktop")"
       ;;
     debian)
-      editor="$(_resolve_desktop_app "com.visualstudio.CodeOSS.desktop" "code-oss.desktop" "codium.desktop")"
       firefox="$(_resolve_desktop_app "firefox.desktop" "org.mozilla.firefox.desktop")"
       notes="$(_resolve_desktop_app "md.obsidian.Obsidian.desktop" "obsidian.desktop")"
       gimp="$(_resolve_desktop_app "org.gimp.GIMP.desktop" "gimp.desktop")"
@@ -81,7 +79,6 @@ get_favorite_apps() {
       steam="$(_resolve_desktop_app "com.valvesoftware.Steam.desktop" "steam.desktop")"
       ;;
     linuxmint | lmde)
-      editor="$(_resolve_desktop_app "codium.desktop" "com.visualstudio.CodeOSS.desktop" "code-oss.desktop")"
       firefox="$(_resolve_desktop_app "firefox.desktop" "org.mozilla.firefox.desktop")"
       notes="$(_resolve_desktop_app "md.obsidian.Obsidian.desktop" "obsidian.desktop")"
       gimp="$(_resolve_desktop_app "org.gimp.GIMP.desktop" "gimp.desktop")"
@@ -89,7 +86,6 @@ get_favorite_apps() {
       steam="$(_resolve_desktop_app "com.valvesoftware.Steam.desktop" "steam.desktop")"
       ;;
     fedora)
-      editor="$(_resolve_desktop_app "com.visualstudio.CodeOSS.desktop" "code-oss.desktop" "codium.desktop")"
       firefox="$(_resolve_desktop_app "org.mozilla.firefox.desktop" "firefox.desktop")"
       notes="$(_resolve_desktop_app "md.obsidian.Obsidian.desktop" "obsidian.desktop")"
       gimp="$(_resolve_desktop_app "gimp.desktop" "org.gimp.GIMP.desktop")"
@@ -97,7 +93,6 @@ get_favorite_apps() {
       steam="$(_resolve_desktop_app "steam.desktop" "com.valvesoftware.Steam.desktop")"
       ;;
     opensuse-tumbleweed)
-      editor="$(_resolve_desktop_app "codium.desktop" "com.visualstudio.CodeOSS.desktop" "code-oss.desktop")"
       firefox="$(_resolve_desktop_app "firefox.desktop" "org.mozilla.firefox.desktop")"
       notes="$(_resolve_desktop_app "obsidian.desktop" "md.obsidian.Obsidian.desktop")"
       gimp="$(_resolve_desktop_app "gimp.desktop" "org.gimp.GIMP.desktop")"
@@ -105,7 +100,6 @@ get_favorite_apps() {
       steam="$(_resolve_desktop_app "steam.desktop" "com.valvesoftware.Steam.desktop")"
       ;;
     opensuse | opensuse-leap)
-      editor="$(_resolve_desktop_app "codium.desktop" "com.visualstudio.CodeOSS.desktop" "code-oss.desktop")"
       firefox="$(_resolve_desktop_app "firefox.desktop" "org.mozilla.firefox.desktop")"
       notes="$(_resolve_desktop_app "md.obsidian.Obsidian.desktop" "obsidian.desktop")"
       gimp="$(_resolve_desktop_app "org.gimp.GIMP.desktop" "gimp.desktop")"
@@ -113,7 +107,6 @@ get_favorite_apps() {
       steam="$(_resolve_desktop_app "com.valvesoftware.Steam.desktop" "steam.desktop")"
       ;;
     *)
-      editor="$(_resolve_desktop_app "com.visualstudio.CodeOSS.desktop" "code-oss.desktop" "codium.desktop")"
       firefox="$(_resolve_desktop_app "firefox.desktop" "org.mozilla.firefox.desktop")"
       notes="$(_resolve_desktop_app "md.obsidian.Obsidian.desktop" "obsidian.desktop")"
       gimp="$(_resolve_desktop_app "gimp.desktop" "org.gimp.GIMP.desktop")"
@@ -122,7 +115,8 @@ get_favorite_apps() {
       ;;
   esac
 
-  local browser telegram
+  local editor browser telegram
+  editor="$(_resolve_desktop_app "code.desktop" "visual-studio-code.desktop")"
   browser="$(_resolve_desktop_app "google-chrome.desktop" "com.google.Chrome.desktop")"
   telegram="$(_resolve_desktop_app "org.telegram.desktop.desktop" "org.telegram.desktop.*.desktop" "telegramdesktop.desktop")"
 

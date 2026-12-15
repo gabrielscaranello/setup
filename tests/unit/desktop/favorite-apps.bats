@@ -54,7 +54,7 @@ teardown() {
   [ "$status" -eq 0 ]
   [[ "$output" =~ "org.gnome.Nautilus.desktop" ]]
   [[ "$output" =~ "kitty.desktop" ]]
-  [[ "$output" =~ "code-oss.desktop" ]]
+  [[ "$output" =~ "code.desktop" ]]
   [[ "$output" =~ "firefox.desktop" ]]
   [[ "$output" =~ "google-chrome.desktop" ]]
   [[ "$output" =~ "io.dbeaver.DBeaverCommunity.desktop" ]]
@@ -73,7 +73,7 @@ teardown() {
   [ "$status" -eq 0 ]
   [[ "$output" =~ "org.gnome.Nautilus.desktop" ]]
   [[ "$output" =~ "kitty.desktop" ]]
-  [[ "$output" =~ "com.visualstudio.CodeOSS.desktop" ]]
+  [[ "$output" =~ "code.desktop" ]]
   [[ "$output" =~ "firefox.desktop" ]]
   [[ "$output" =~ "google-chrome.desktop" ]]
   [[ "$output" =~ "io.dbeaver.DBeaverCommunity.desktop" ]]
@@ -92,7 +92,7 @@ teardown() {
   [ "$status" -eq 0 ]
   [[ "$output" =~ "org.gnome.Nautilus.desktop" ]]
   [[ "$output" =~ "kitty.desktop" ]]
-  [[ "$output" =~ "com.visualstudio.CodeOSS.desktop" ]]
+  [[ "$output" =~ "code.desktop" ]]
   [[ "$output" =~ "org.mozilla.firefox.desktop" ]]
   [[ "$output" =~ "google-chrome.desktop" ]]
   [[ "$output" =~ "io.dbeaver.DBeaverCommunity.desktop" ]]
@@ -111,7 +111,7 @@ teardown() {
   [ "$status" -eq 0 ]
   [[ "$output" =~ "org.gnome.Nautilus.desktop" ]]
   [[ "$output" =~ "kitty.desktop" ]]
-  [[ "$output" =~ "codium.desktop" ]]
+  [[ "$output" =~ "code.desktop" ]]
   [[ "$output" =~ "firefox.desktop" ]]
   [[ "$output" =~ "google-chrome.desktop" ]]
   [[ "$output" =~ "io.dbeaver.DBeaverCommunity.desktop" ]]
@@ -130,7 +130,7 @@ teardown() {
   [ "$status" -eq 0 ]
   [[ "$output" =~ "org.gnome.Nautilus.desktop" ]]
   [[ "$output" =~ "kitty.desktop" ]]
-  [[ "$output" =~ "codium.desktop" ]]
+  [[ "$output" =~ "code.desktop" ]]
   [[ "$output" =~ "firefox.desktop" ]]
   [[ "$output" =~ "google-chrome.desktop" ]]
   [[ "$output" =~ "io.dbeaver.DBeaverCommunity.desktop" ]]
@@ -167,7 +167,7 @@ teardown() {
   [[ "$output" =~ "Configuring GNOME favorite dock applications..." ]]
   [[ "$output" =~ "dconf_exec: write /org/gnome/shell/favorite-apps" ]]
   [[ "$output" =~ "gsettings_exec: set org.gnome.shell favorite-apps" ]]
-  [[ "$output" =~ "code-oss.desktop" ]]
+  [[ "$output" =~ "code.desktop" ]]
   [[ "$output" =~ "discord.desktop" ]]
 }
 
@@ -217,7 +217,7 @@ EOF
   [ "$status" -eq 0 ]
   [[ "$output" =~ "nemo.desktop" ]]
   [[ "$output" =~ "kitty.desktop" ]]
-  [[ "$output" =~ "codium.desktop" ]]
+  [[ "$output" =~ "code.desktop" ]]
   [[ "$output" =~ "firefox.desktop" ]]
   [[ "$output" =~ "com.discordapp.Discord.desktop" ]]
 
@@ -268,7 +268,7 @@ EOF
   local -a lines=("${lines[@]}")
   [ "${lines[0]}" = "nemo.desktop" ]
   [ "${lines[1]}" = "kitty.desktop" ]
-  [ "${lines[2]}" = "codium.desktop" ]
+  [ "${lines[2]}" = "code.desktop" ]
   [ "${lines[3]}" = "firefox.desktop" ]
   [ "${lines[4]}" = "google-chrome.desktop" ]
   [ "${lines[5]}" = "io.dbeaver.DBeaverCommunity.desktop:flatpak" ]
@@ -290,7 +290,7 @@ EOF
   local -a lines=("${lines[@]}")
   [ "${lines[0]}" = "nemo.desktop" ]
   [ "${lines[1]}" = "kitty.desktop" ]
-  [ "${lines[2]}" = "codium.desktop" ]
+  [ "${lines[2]}" = "code.desktop" ]
   [ "${lines[3]}" = "firefox.desktop" ]
   [ "${lines[4]}" = "google-chrome.desktop" ]
   [ "${lines[5]}" = "io.dbeaver.DBeaverCommunity.desktop:flatpak" ]
@@ -309,22 +309,22 @@ EOF
   [ "$status" -eq 0 ]
   [[ "$output" =~ "applications:org.kde.dolphin.desktop" ]]
   [[ "$output" =~ "applications:kitty.desktop" ]]
-  [[ "$output" =~ "applications:code-oss.desktop" ]]
+  [[ "$output" =~ "applications:code.desktop" ]]
   [[ "$output" =~ "applications:discord.desktop" ]]
 }
 
-@test "get_favorite_apps resolves com.visualstudio.CodeOSS.desktop when present" {
+@test "get_favorite_apps resolves visual-studio-code.desktop when present" {
   local mock_home
   mock_home="$(mktemp -d)"
   HOME="$mock_home"
   mkdir -p "$mock_home/.local/share/applications"
-  touch "$mock_home/.local/share/applications/com.visualstudio.CodeOSS.desktop"
+  touch "$mock_home/.local/share/applications/visual-studio-code.desktop"
 
   get_distro_id() { echo "debian"; }
 
   run get_favorite_apps "plasma"
   [ "$status" -eq 0 ]
-  [[ "$output" =~ "com.visualstudio.CodeOSS.desktop" ]]
+  [[ "$output" =~ "visual-studio-code.desktop" ]]
 
   rm -rf "$mock_home"
 }

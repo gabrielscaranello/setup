@@ -155,33 +155,40 @@ EOF
   [[ "$output" =~ Configuring\ Debian\ backports\ repository ]]
 }
 
-@test "add_debian_vscodium_repo skips when repository files exist" {
-  local test_dir="/tmp/test-vscodium-apt-repo-$$"
+@test "add_debian_vscode_repo skips when repository files exist" {
+  local test_dir="/tmp/test-vscode-apt-repo-$$"
   mkdir -p "$test_dir"
-  touch "$test_dir/vscodium.sources" "$test_dir/vscodium-archive-keyring.gpg"
-  export APT_VSCODIUM_KEYRING="$test_dir/vscodium-archive-keyring.gpg"
-  export APT_VSCODIUM_SOURCES="$test_dir/vscodium.sources"
+  touch "$test_dir/vscode.sources" "$test_dir/microsoft.gpg"
+  export APT_VSCODE_KEYRING="$test_dir/microsoft.gpg"
+  export APT_VSCODE_SOURCES="$test_dir/vscode.sources"
 
-  run add_debian_vscodium_repo
+  run add_debian_vscode_repo
   rm -rf "$test_dir"
   [ "$status" -eq 0 ]
   [[ "$output" =~ "already configured" ]]
 }
 
-@test "add_debian_vscodium_repo configures repository using fetch_url when missing" {
-  local test_dir="/tmp/test-vscodium-missing-$$"
+@test "add_debian_vscode_repo configures repository using fetch_url when missing" {
+  local test_dir="/tmp/test-vscode-missing-$$"
   mkdir -p "$test_dir"
-  export APT_VSCODIUM_KEYRING="$test_dir/vscodium-archive-keyring.gpg"
-  export APT_VSCODIUM_SOURCES="$test_dir/vscodium.sources"
+  touch "$test_dir/vscode.list"
+  export APT_VSCODE_KEYRING="$test_dir/microsoft.gpg"
+  export APT_VSCODE_SOURCES="$test_dir/vscode.sources"
+  export APT_VSCODE_LEGACY_LIST="$test_dir/vscode.list"
   sudo() { "$@"; }
   apt() { return 0; }
   gpg() { cat; }
+  debconf-set-selections() { cat > /dev/null; }
   fetch_url() { echo "mock-gpg-key"; }
 
-  run add_debian_vscodium_repo
-  rm -rf "$test_dir"
+  run add_debian_vscode_repo
   [ "$status" -eq 0 ]
-  [[ "$output" =~ "Configuring VSCodium repository" ]]
+  [[ "$output" =~ "Configuring Visual Studio Code repository for APT" ]]
+  [ -f "$test_dir/microsoft.gpg" ]
+  [ -f "$test_dir/vscode.sources" ]
+  grep -q "https://packages.microsoft.com/repos/code" "$test_dir/vscode.sources"
+  [ ! -f "$test_dir/vscode.list" ]
+  rm -rf "$test_dir"
 }
 
 @test "add_debian_chrome_repo skips when repository files exist" {

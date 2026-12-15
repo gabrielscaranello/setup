@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Provides helper functions to idempotently configure repositories on openSUSE (such as Packman Essentials, Non-OSS, and VSCodium).
+Provides helper functions to idempotently configure repositories on openSUSE (such as Packman Essentials, Non-OSS, Visual Studio Code, and Google Chrome).
 
 ---
 
@@ -62,21 +62,21 @@ The function `add_opensuse_nonfree_repo` SHALL enable the Non-OSS repository if 
 
 ---
 
-### Requirement: Idempotent VSCodium Zypper Repository Configuration
+### Requirement: Idempotent Visual Studio Code Zypper Repository Configuration
 
-The function `add_opensuse_vscodium_repo` SHALL configure the official VSCodium zypper repository at `/etc/zypp/repos.d/vscodium.repo` if not present.
+The function `add_opensuse_vscode_repo` SHALL configure Microsoft's official Visual Studio Code zypper repository at `/etc/zypp/repos.d/vscode.repo` if not present.
 
-#### Scenario: VSCodium repository already configured
+#### Scenario: Visual Studio Code repository already configured
 
-- **GIVEN** `/etc/zypp/repos.d/vscodium.repo` exists or repo alias `vscodium` is present
-- **WHEN** `add_opensuse_vscodium_repo` is called
+- **GIVEN** `/etc/zypp/repos.d/vscode.repo` exists or repo alias `vscode` / `code` is present
+- **WHEN** `add_opensuse_vscode_repo` is called
 - **THEN** it SHALL skip repository creation and return 0
 
-#### Scenario: Adding VSCodium repository
+#### Scenario: Adding Visual Studio Code repository
 
-- **GIVEN** VSCodium repository is not present
-- **WHEN** `add_opensuse_vscodium_repo` is called
-- **THEN** it SHALL import the VSCodium GPG key and add the repository via `zypper ar`
+- **GIVEN** Visual Studio Code repository is not present
+- **WHEN** `add_opensuse_vscode_repo` is called
+- **THEN** it SHALL import Microsoft's GPG key and add the repository via `zypper addrepo`
 
 ---
 

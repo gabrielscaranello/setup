@@ -97,7 +97,7 @@ The desktop detection utility (`scripts/utils/_desktop.sh`) SHALL identify **Cin
 Third-party repositories and developer tooling for Linux Mint SHALL align with Mint's package architecture:
 
 - Docker CE repository SHALL use the upstream Ubuntu suite (`noble` on Mint 22.x).
-- Visual Studio Code / VSCodium SHALL be configured via official repository or `.deb` packages.
+- Visual Studio Code SHALL be configured via Microsoft's official APT repository.
 - Papirus icon theme and `papirus-folders` SHALL be provisioned natively via APT or upstream script.
 - The system update step (`upgrade_system`) SHALL refresh `apt update -qq` and perform `apt upgrade -y`.
 

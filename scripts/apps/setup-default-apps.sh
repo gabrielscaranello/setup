@@ -9,7 +9,7 @@
 # - Papers / Evince (GNOME) / Okular (KDE Plasma) for PDF documents
 # - Loupe (GNOME) / Gwenview (KDE Plasma) for images
 # - GNOME Text Editor (GNOME) / Ghostwriter (KDE Plasma) for text and markdown files
-# - Secondary application handlers under [Added Associations] (Google Chrome, GIMP, VSCodium)
+# - Secondary application handlers under [Added Associations] (Google Chrome, GIMP, VS Code)
 
 set -euo pipefail
 
@@ -273,7 +273,7 @@ _set_added_associations() {
   firefox_desktop="$(resolve_desktop_app "firefox.desktop" "org.mozilla.firefox.desktop")"
   chrome_desktop="$(resolve_desktop_app "google-chrome.desktop" "com.google.Chrome.desktop")"
   gimp_desktop="$(resolve_desktop_app "gimp.desktop" "org.gimp.GIMP.desktop")"
-  editor_desktop="$(resolve_desktop_app "com.visualstudio.CodeOSS.desktop" "code-oss.desktop" "codium.desktop")"
+  editor_desktop="$(resolve_desktop_app "code.desktop" "visual-studio-code.desktop")"
 
   local browser_combo="${firefox_desktop};${chrome_desktop};"
   local browser_mimes=(

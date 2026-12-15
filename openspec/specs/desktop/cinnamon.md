@@ -139,7 +139,7 @@ The script SHALL configure Cinnamon panel pinned applications (`grouped-window-l
 
 1. Nemo file manager (`nemo.desktop`)
 2. Kitty terminal (`kitty.desktop`)
-3. Code editor (`codium.desktop`)
+3. Visual Studio Code (`code.desktop`)
 4. Firefox (`firefox.desktop`)
 5. Google Chrome (`google-chrome.desktop`)
 6. DBeaver (`io.dbeaver.DBeaverCommunity.desktop:flatpak`)

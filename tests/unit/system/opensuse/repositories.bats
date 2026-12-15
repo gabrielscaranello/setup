@@ -79,20 +79,20 @@ setup() {
   [[ "$output" =~ "Ensuring openSUSE Non-OSS repository is enabled" ]]
 }
 
-@test "add_opensuse_vscodium_repo skips when repository file exists" {
+@test "add_opensuse_vscode_repo skips when repository file exists" {
   zypper() {
-    if [ "$1" = "lr" ] && [ "$2" = "vscodium" ]; then
+    if [ "$1" = "lr" ] && [ "$2" = "vscode" ]; then
       return 0
     fi
     return 1
   }
 
-  run add_opensuse_vscodium_repo
+  run add_opensuse_vscode_repo
   [ "$status" -eq 0 ]
   [[ "$output" =~ "already configured" ]]
 }
 
-@test "add_opensuse_vscodium_repo configures repository when missing" {
+@test "add_opensuse_vscode_repo configures repository when missing" {
   zypper() {
     if [ "$1" = "lr" ]; then
       return 1
@@ -103,9 +103,11 @@ setup() {
     echo "sudo $*"
   }
 
-  run add_opensuse_vscodium_repo
+  run add_opensuse_vscode_repo
   [ "$status" -eq 0 ]
-  [[ "$output" =~ "Configuring VSCodium repository for Zypper" ]]
+  [[ "$output" =~ "Configuring Visual Studio Code repository for Zypper" ]]
+  [[ "$output" =~ "sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc" ]]
+  [[ "$output" =~ "sudo zypper --non-interactive addrepo -cfp 90 https://packages.microsoft.com/yumrepos/vscode vscode" ]]
 }
 
 @test "add_opensuse_chrome_repo skips when repository already exists" {

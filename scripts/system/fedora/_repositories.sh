@@ -19,24 +19,27 @@ add_fedora_docker_repo() {
   sudo dnf config-manager addrepo --from-repofile https://download.docker.com/linux/fedora/docker-ce.repo
 }
 
-add_fedora_vscodium_repo() {
-  local repo_path="${FEDORA_ETC_REPOS_DIR:-/etc/yum.repos.d}/vscodium.repo"
+add_fedora_vscode_repo() {
+  local etc_dir="${FEDORA_ETC_REPOS_DIR:-/etc/yum.repos.d}"
+  local repo_path="${etc_dir}/vscode.repo"
 
-  if _fedora_repo_exists "vscodium.repo"; then
-    echo "VSCodium repository already configured on Fedora, skipping."
+  if _fedora_repo_exists "vscode.repo"; then
+    echo "Visual Studio Code repository already configured on Fedora, skipping."
     return 0
   fi
 
-  echo "Configuring VSCodium repository for DNF..."
+  echo "Configuring Visual Studio Code repository for DNF..."
+  sudo install -d -m 0755 "$etc_dir"
+  sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc 2> /dev/null || true
   cat << 'EOF_REPO' | sudo tee "$repo_path" > /dev/null
-[gitlab.com_paulcarroty_vscodium_repo]
-name=gitlab.com_paulcarroty_vscodium_repo
-baseurl=https://paulcarroty.gitlab.io/vscodium-deb-rpm-repo/rpms/
+[code]
+name=Visual Studio Code
+baseurl=https://packages.microsoft.com/yumrepos/vscode
 enabled=1
+autorefresh=1
+type=rpm-md
 gpgcheck=1
-repo_gpgcheck=1
-gpgkey=https://gitlab.com/paulcarroty/vscodium-deb-rpm-repo/raw/master/pub.gpg
-metadata_expire=1h
+gpgkey=https://packages.microsoft.com/keys/microsoft.asc
 EOF_REPO
 }
 

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Provides helper functions to idempotently configure third-party upstream repositories on Fedora (such as Docker CE and VSCodium).
+Provides helper functions to idempotently configure third-party upstream repositories on Fedora (such as Docker CE, Visual Studio Code, RPM Fusion, and Google Chrome).
 
 ---
 
@@ -24,21 +24,21 @@ The function `add_fedora_docker_repo` SHALL configure the official Docker CE rep
 - **WHEN** `add_fedora_docker_repo` is called
 - **THEN** it SHALL execute `sudo dnf config-manager addrepo --from-repofile https://download.docker.com/linux/fedora/docker-ce.repo`
 
-### Requirement: Idempotent VSCodium DNF Repository Configuration
+### Requirement: Idempotent Visual Studio Code DNF Repository Configuration
 
-The function `add_fedora_vscodium_repo` SHALL configure the official VSCodium repository at `/etc/yum.repos.d/vscodium.repo` if `vscodium.repo` is not present in `/etc/yum.repos.d/` or `/usr/share/dnf5/repos.d/`.
+The function `add_fedora_vscode_repo` SHALL configure Microsoft's official Visual Studio Code repository at `/etc/yum.repos.d/vscode.repo` if `vscode.repo` is not present in `/etc/yum.repos.d/` or `/usr/share/dnf5/repos.d/`.
 
-#### Scenario: VSCodium repository already configured
+#### Scenario: Visual Studio Code repository already configured
 
-- **GIVEN** `vscodium.repo` exists in `/etc/yum.repos.d/` or `/usr/share/dnf5/repos.d/`
-- **WHEN** `add_fedora_vscodium_repo` is called
+- **GIVEN** `vscode.repo` exists in `/etc/yum.repos.d/` or `/usr/share/dnf5/repos.d/`
+- **WHEN** `add_fedora_vscode_repo` is called
 - **THEN** it SHALL skip repository creation and return 0
 
-#### Scenario: Adding VSCodium repository
+#### Scenario: Adding Visual Studio Code repository
 
-- **GIVEN** `vscodium.repo` does not exist in `/etc/yum.repos.d/` or `/usr/share/dnf5/repos.d/`
-- **WHEN** `add_fedora_vscodium_repo` is called
-- **THEN** it SHALL write `/etc/yum.repos.d/vscodium.repo` with GPG verification enabled
+- **GIVEN** `vscode.repo` does not exist in `/etc/yum.repos.d/` or `/usr/share/dnf5/repos.d/`
+- **WHEN** `add_fedora_vscode_repo` is called
+- **THEN** it SHALL import Microsoft's signing key and write `/etc/yum.repos.d/vscode.repo` with GPG verification enabled
 
 ### Requirement: Idempotent RPM Fusion Repositories Configuration
 

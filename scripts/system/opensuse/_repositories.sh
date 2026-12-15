@@ -48,17 +48,17 @@ add_opensuse_nonfree_repo() {
   fi
 }
 
-add_opensuse_vscodium_repo() {
-  local repo_file="/etc/zypp/repos.d/vscodium.repo"
-  if [ -f "$repo_file" ] || zypper lr vscodium > /dev/null 2>&1; then
-    echo "VSCodium repository already configured on openSUSE, skipping."
+add_opensuse_vscode_repo() {
+  local repo_file="/etc/zypp/repos.d/vscode.repo"
+  if [ -f "$repo_file" ] || zypper lr vscode > /dev/null 2>&1 || zypper lr code > /dev/null 2>&1; then
+    echo "Visual Studio Code repository already configured on openSUSE, skipping."
     return 0
   fi
 
-  echo "Configuring VSCodium repository for Zypper..."
-  sudo rpm --import https://gitlab.com/paulcarroty/vscodium-deb-rpm-repo/raw/master/pub.gpg 2> /dev/null || true
-  sudo zypper --non-interactive addrepo -cfp 90 https://paulcarroty.gitlab.io/vscodium-deb-rpm-repo/rpms/ vscodium 2> /dev/null || true
-  sudo zypper --non-interactive --gpg-auto-import-keys refresh vscodium 2> /dev/null || true
+  echo "Configuring Visual Studio Code repository for Zypper..."
+  sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc 2> /dev/null || true
+  sudo zypper --non-interactive addrepo -cfp 90 https://packages.microsoft.com/yumrepos/vscode vscode 2> /dev/null || true
+  sudo zypper --non-interactive --gpg-auto-import-keys refresh vscode 2> /dev/null || true
 }
 
 add_opensuse_chrome_repo() {

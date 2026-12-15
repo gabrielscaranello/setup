@@ -29,16 +29,16 @@
   [ -f "/etc/apt/sources.list.d/backports.list" ]
 }
 
-@test "add_debian_vscodium_repo configures vscodium repository on Debian" {
+@test "add_debian_vscode_repo configures vscode repository on Debian" {
   source /setup/scripts/_utils.sh
   if [ "$(get_distro_id 2> /dev/null || true)" != "debian" ]; then
     skip "Test only runs on Debian"
   fi
 
   source /setup/scripts/system/debian/_repositories.sh
-  run add_debian_vscodium_repo
+  run add_debian_vscode_repo
   [ "$status" -eq 0 ]
-  [ -f "/etc/apt/sources.list.d/vscodium.sources" ]
+  [ -f "/etc/apt/sources.list.d/vscode.sources" ]
 }
 
 @test "add_debian_mozilla_repo configures mozilla repository on Debian" {
