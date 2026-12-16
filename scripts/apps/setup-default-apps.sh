@@ -273,7 +273,7 @@ _set_added_associations() {
   firefox_desktop="$(resolve_desktop_app "firefox.desktop" "org.mozilla.firefox.desktop")"
   chrome_desktop="$(resolve_desktop_app "google-chrome.desktop" "com.google.Chrome.desktop")"
   gimp_desktop="$(resolve_desktop_app "gimp.desktop" "org.gimp.GIMP.desktop")"
-  editor_desktop="$(resolve_desktop_app "code.desktop" "visual-studio-code.desktop")"
+  editor_desktop="$(resolve_desktop_app "com.microsoft.VSCode.desktop" "code.desktop" "visual-studio-code.desktop")"
 
   local browser_combo="${firefox_desktop};${chrome_desktop};"
   local browser_mimes=(

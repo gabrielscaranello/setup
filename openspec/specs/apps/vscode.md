@@ -20,7 +20,7 @@ The script SHALL validate the system distribution via `require_supported_distro`
 
 ### Requirement: Desktop Integration
 
-The installer SHALL refresh the system desktop database via `update-desktop-database` when available so `code.desktop` is immediately discoverable by desktop launchers.
+The installer SHALL refresh the system desktop database via `update-desktop-database` when available so `com.microsoft.VSCode.desktop` is immediately discoverable by desktop launchers.
 
 ---
 

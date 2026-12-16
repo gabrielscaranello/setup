@@ -38,7 +38,7 @@ teardown() {
   run dconf_exec read /org/gnome/shell/favorite-apps
   [ "$status" -eq 0 ]
   [[ "$output" =~ "org.gnome.Nautilus.desktop" ]]
-  [[ "$output" =~ "code.desktop" || "$output" =~ "visual-studio-code.desktop" ]]
+  [[ "$output" =~ "com.microsoft.VSCode.desktop" || "$output" =~ "code.desktop" || "$output" =~ "visual-studio-code.desktop" ]]
   [[ "$output" =~ "steam.desktop" || "$output" =~ "com.valvesoftware.Steam.desktop" ]]
   [[ "$output" =~ "com.discordapp.Discord.desktop" || "$output" =~ "discord.desktop" ]]
 

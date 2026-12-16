@@ -116,7 +116,7 @@ get_favorite_apps() {
   esac
 
   local editor browser telegram
-  editor="$(_resolve_desktop_app "code.desktop" "visual-studio-code.desktop")"
+  editor="$(_resolve_desktop_app "com.microsoft.VSCode.desktop" "code.desktop" "visual-studio-code.desktop")"
   browser="$(_resolve_desktop_app "google-chrome.desktop" "com.google.Chrome.desktop")"
   telegram="$(_resolve_desktop_app "org.telegram.desktop.desktop" "org.telegram.desktop.*.desktop" "telegramdesktop.desktop")"
 

@@ -24,6 +24,8 @@ setup_file() {
     [ -f /etc/zypp/repos.d/vscode.repo ]
     command -v code > /dev/null 2>&1
   fi
+
+  [ -f /usr/share/applications/com.microsoft.VSCode.desktop ] || [ -f /usr/share/applications/code.desktop ]
 }
 
 @test "setup-vscode.sh is idempotent (second run succeeds)" {

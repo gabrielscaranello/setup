@@ -167,7 +167,7 @@ teardown() {
   local shell_section
   shell_section="$(awk '/^\[org\/gnome\/shell\]/ { in_sec = 1; next } /^\[/ { in_sec = 0 } in_sec { print }' "$shell_dconf")"
 
-  [[ "$shell_section" =~ "code.desktop" ]]
+  [[ "$shell_section" =~ "com.microsoft.VSCode.desktop" ]]
   [[ "$shell_section" =~ "org.telegram.desktop.desktop" ]]
   [[ ! "$shell_section" =~ "codium.desktop" ]]
   [[ ! "$shell_section" =~ "org.telegram.desktop._" ]]

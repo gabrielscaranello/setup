@@ -340,7 +340,7 @@
     "value": [
       "nemo.desktop",
       "kitty.desktop",
-      "code.desktop",
+      "com.microsoft.VSCode.desktop",
       "firefox.desktop",
       "google-chrome.desktop",
       "io.dbeaver.DBeaverCommunity.desktop:flatpak",
