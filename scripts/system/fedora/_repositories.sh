@@ -52,9 +52,10 @@ add_fedora_rpmfusion_repo() {
   echo "Configuring RPM Fusion repositories for Fedora..."
   local fedora_version
   fedora_version="$(rpm -E %fedora 2> /dev/null || echo "rawhide")"
-  sudo dnf install -y --nogpgcheck \
+  # Release packages are verified with the RPM Fusion GPG keys shipped by Fedora (distro-gpg-keys)
+  sudo dnf install -y \
     "https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-${fedora_version}.noarch.rpm" \
-    "https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-${fedora_version}.noarch.rpm" 2> /dev/null || true
+    "https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-${fedora_version}.noarch.rpm"
 }
 
 add_fedora_chrome_repo() {
