@@ -101,7 +101,9 @@ add_debian_vscode_repo() {
     install_packages gnupg 2> /dev/null || true
   fi
 
-  fetch_url "$gpg_key_url" | gpg --dearmor | sudo tee "$keyring_path" > /dev/null
+  local gpg_key
+  gpg_key="$(fetch_url_required "$gpg_key_url")" || return 1
+  echo "$gpg_key" | gpg --dearmor | sudo tee "$keyring_path" > /dev/null
 
   cat << EOF_SOURCES | sudo tee "$sources_path" > /dev/null
 Types: deb
@@ -145,7 +147,9 @@ add_debian_chrome_repo() {
     install_packages gnupg 2> /dev/null || true
   fi
 
-  fetch_url "$gpg_key_url" | gpg --dearmor | sudo tee "$keyring_path" > /dev/null
+  local gpg_key
+  gpg_key="$(fetch_url_required "$gpg_key_url")" || return 1
+  echo "$gpg_key" | gpg --dearmor | sudo tee "$keyring_path" > /dev/null
 
   cat << EOF_SOURCES | sudo tee "$sources_path" > /dev/null
 Types: deb
@@ -188,7 +192,9 @@ add_debian_mozilla_repo() {
   echo "Configuring Mozilla repository for APT..."
   sudo install -d -m 0755 "$(dirname "$keyring_path")" "$(dirname "$sources_path")"
 
-  fetch_url "${repo_url}/repo-signing-key.gpg" | sudo tee "$keyring_path" > /dev/null
+  local signing_key
+  signing_key="$(fetch_url_required "${repo_url}/repo-signing-key.gpg")" || return 1
+  echo "$signing_key" | sudo tee "$keyring_path" > /dev/null
 
   cat << EOF_SOURCES | sudo tee "$sources_path" > /dev/null
 Types: deb
@@ -221,12 +227,18 @@ add_debian_nonfree_repo() {
   echo "Ensuring Debian contrib, non-free, and non-free-firmware components are accessible..."
   if [ -f "$debian_sources" ]; then
     if ! grep -Eq "^Components:.*contrib" "$debian_sources" 2> /dev/null || ! grep -Eq "^Components:.*non-free-firmware" "$debian_sources" 2> /dev/null; then
-      sudo sed -i '/^Components:/ s/$/ contrib non-free non-free-firmware/' "$debian_sources" 2> /dev/null || true
+      local component
+      for component in contrib non-free non-free-firmware; do
+        sudo sed -i "/^Components:/ { /[[:space:]]${component}\([[:space:]]\|\$\)/! s/\$/ ${component}/ }" "$debian_sources" 2> /dev/null || true
+      done
       sudo apt update -qq 2> /dev/null || true
     fi
   elif [ -f "$sources_list" ]; then
     if ! grep -Eq "^deb[[:space:]]+.*contrib" "$sources_list" 2> /dev/null || ! grep -Eq "^deb[[:space:]]+.*non-free-firmware" "$sources_list" 2> /dev/null; then
-      sudo sed -i '/^deb[[:space:]]/ s/$/ contrib non-free non-free-firmware/' "$sources_list" 2> /dev/null || true
+      local component
+      for component in contrib non-free non-free-firmware; do
+        sudo sed -i "/^deb[[:space:]]/ { /[[:space:]]${component}\([[:space:]]\|\$\)/! s/\$/ ${component}/ }" "$sources_list" 2> /dev/null || true
+      done
       sudo apt update -qq 2> /dev/null || true
     fi
   fi
