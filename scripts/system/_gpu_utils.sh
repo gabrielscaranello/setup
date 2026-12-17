@@ -15,7 +15,7 @@ has_nvidia_gpu() {
 
   local pci_display
   pci_display="$(_list_pci_display_devices)" || return 1
-  [ -n "$pci_display" ] && echo "$pci_display" | grep -iqE '10de|nvidia'
+  [ -n "$pci_display" ] && echo "$pci_display" | grep -iqE '\[10de:|nvidia'
 }
 
 has_amd_gpu() {
@@ -25,7 +25,7 @@ has_amd_gpu() {
 
   local pci_display
   pci_display="$(_list_pci_display_devices)" || return 1
-  [ -n "$pci_display" ] && echo "$pci_display" | grep -iqE '1002|amd|advanced micro devices|radeon'
+  [ -n "$pci_display" ] && echo "$pci_display" | grep -iqE '\[1002:|amd|advanced micro devices|radeon'
 }
 
 has_intel_gpu() {
@@ -35,7 +35,7 @@ has_intel_gpu() {
 
   local pci_display
   pci_display="$(_list_pci_display_devices)" || return 1
-  [ -n "$pci_display" ] && echo "$pci_display" | grep -iqE '8086|intel'
+  [ -n "$pci_display" ] && echo "$pci_display" | grep -iqE '\[8086:|intel'
 }
 
 has_hybrid_gpu() {
@@ -45,7 +45,7 @@ has_hybrid_gpu() {
 
   local pci_display other_gpus
   pci_display="$(_list_pci_display_devices)" || return 1
-  other_gpus="$(echo "$pci_display" | grep -iv "10de" | grep -iE 'intel|amd|advanced micro devices' || true)"
+  other_gpus="$(echo "$pci_display" | grep -iv '\[10de:' | grep -iE 'intel|amd|advanced micro devices' || true)"
   [ -n "$other_gpus" ]
 }
 

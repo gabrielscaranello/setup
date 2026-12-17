@@ -118,6 +118,7 @@ EOF
   sudo() { "$@"; }
   akmods() { return 0; }
   get_debian_codename() { echo "trixie"; }
+  is_package_installed() { [ "$1" = "linux" ]; }
   apt() {
     echo "apt called: $*"
     return 0
@@ -129,7 +130,7 @@ EOF
 
   run _install_driver_packages "arch"
   [ "$status" -eq 0 ]
-  [[ "$output" =~ "installed: nvidia-open-dkms nvidia-utils nvidia-settings lib32-nvidia-utils" ]]
+  [[ "$output" =~ "installed: linux-headers nvidia-open-dkms nvidia-utils nvidia-settings lib32-nvidia-utils" ]]
 
   run _install_driver_packages "debian"
   [ "$status" -eq 0 ]
@@ -167,6 +168,7 @@ EOF
   export MODPROBE_D_DIR="/tmp/test_modprobe_$$.d"
   export UDEV_RULES_DIR="/tmp/test_udev_$$.d"
   export MKINITCPIO_CONF="/tmp/test_mkinitcpio_$$.conf"
+  has_hybrid_gpu() { return 0; }
 
   cat << 'EOF' > "$MKINITCPIO_CONF"
 MODULES=(btrfs)
@@ -194,6 +196,7 @@ EOF
 
 @test "_configure_power_management_modprobe writes modprobe conf files" {
   export MODPROBE_D_DIR="/tmp/test_modprobe_srp_$$.d"
+  has_hybrid_gpu() { return 0; }
   sudo() { "$@"; }
   run _configure_power_management_modprobe
   [ "$status" -eq 0 ]
@@ -202,8 +205,40 @@ EOF
   rm -rf "$MODPROBE_D_DIR"
 }
 
+@test "_configure_power_management_modprobe skips dynamic power management on single-GPU systems" {
+  export MODPROBE_D_DIR="/tmp/test_modprobe_single_$$.d"
+  has_hybrid_gpu() { return 1; }
+  sudo() { "$@"; }
+  run _configure_power_management_modprobe
+  [ "$status" -eq 0 ]
+  [ -f "$MODPROBE_D_DIR/nvidia-power-management.conf" ]
+  [ ! -f "$MODPROBE_D_DIR/nvidia-pm.conf" ]
+  rm -rf "$MODPROBE_D_DIR"
+}
+
+@test "_configure_power_management_udev skips RTD3 rules on single-GPU systems" {
+  export UDEV_RULES_DIR="/tmp/test_udev_single_$$.d"
+  has_hybrid_gpu() { return 1; }
+  sudo() { "$@"; }
+  run _configure_power_management_udev
+  [ "$status" -eq 0 ]
+  [ ! -f "$UDEV_RULES_DIR/80-nvidia-pm.rules" ]
+  rm -rf "$UDEV_RULES_DIR"
+}
+
+@test "_get_arch_kernel_headers maps installed kernels to headers and defaults to linux-headers" {
+  is_package_installed() { [ "$1" = "linux-lts" ] || [ "$1" = "linux-zen" ]; }
+  run _get_arch_kernel_headers
+  [ "$output" = "$(printf 'linux-lts-headers\nlinux-zen-headers')" ]
+
+  is_package_installed() { return 1; }
+  run _get_arch_kernel_headers
+  [ "$output" = "linux-headers" ]
+}
+
 @test "_configure_power_management_udev creates 80-nvidia-pm.rules" {
   export UDEV_RULES_DIR="/tmp/test_udev_srp_$$.d"
+  has_hybrid_gpu() { return 0; }
   sudo() { "$@"; }
   run _configure_power_management_udev
   [ "$status" -eq 0 ]
@@ -275,6 +310,7 @@ EOF
 @test "_configure_power_management writes RTD3 rules and enables services" {
   export MODPROBE_D_DIR="/tmp/test_power_$$.d"
   export UDEV_RULES_DIR="/tmp/test_udev_$$.d"
+  has_hybrid_gpu() { return 0; }
   sudo() { "$@"; }
   systemctl() {
     echo "systemctl called: $*"

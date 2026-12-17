@@ -38,9 +38,26 @@ _install_fedora_driver() {
   sudo akmods --force 2> /dev/null || true
 }
 
+# Prints the kernel headers packages matching the Arch kernels installed (defaults to linux-headers)
+_get_arch_kernel_headers() {
+  local kernel found=0
+  for kernel in linux linux-lts linux-zen linux-hardened; do
+    if is_package_installed "$kernel"; then
+      echo "${kernel}-headers"
+      found=1
+    fi
+  done
+  [ "$found" -eq 1 ] || echo "linux-headers"
+}
+
 _install_arch_driver() {
-  echo "Installing NVIDIA driver and utilities on Arch Linux..."
-  install_packages nvidia-open-dkms nvidia-utils nvidia-settings lib32-nvidia-utils
+  echo "Installing kernel headers, NVIDIA driver and utilities on Arch Linux..."
+  local headers=()
+  local header
+  while IFS= read -r header; do
+    headers+=("$header")
+  done < <(_get_arch_kernel_headers)
+  install_packages "${headers[@]}" nvidia-open-dkms nvidia-utils nvidia-settings lib32-nvidia-utils
 }
 
 _install_opensuse_driver() {
@@ -88,12 +105,23 @@ _configure_power_management_modprobe() {
 
   echo "Configuring NVIDIA power management modprobe options..."
   echo "options nvidia NVreg_PreserveVideoMemoryAllocations=1" | sudo tee "$modprobe_dir/nvidia-power-management.conf" > /dev/null
-  echo 'options nvidia "NVreg_DynamicPowerManagement=0x02"' | sudo tee "$modprobe_dir/nvidia-pm.conf" > /dev/null
+
+  # Runtime D3 power management targets laptops (hybrid graphics); it is harmful on desktop GPUs
+  if has_hybrid_gpu; then
+    echo 'options nvidia "NVreg_DynamicPowerManagement=0x02"' | sudo tee "$modprobe_dir/nvidia-pm.conf" > /dev/null
+  else
+    sudo rm -f "$modprobe_dir/nvidia-pm.conf"
+  fi
 }
 
 _configure_power_management_udev() {
   local udev_dir="${UDEV_RULES_DIR:-/etc/udev/rules.d}"
   sudo mkdir -p "$udev_dir"
+
+  if ! has_hybrid_gpu; then
+    sudo rm -f "$udev_dir/80-nvidia-pm.rules"
+    return 0
+  fi
 
   echo "Configuring NVIDIA PCIe RTD3 dynamic power management udev rules..."
   cat << 'EOF' | sudo tee "$udev_dir/80-nvidia-pm.rules" > /dev/null
@@ -127,9 +155,13 @@ _configure_early_kms() {
 
   if [ -f "$mkinitcpio_file" ]; then
     echo "Configuring early KMS in mkinitcpio..."
-    if ! grep -Eq "MODULES=\(.*nvidia.*" "$mkinitcpio_file" 2> /dev/null; then
-      sudo sed -i 's/^MODULES=(\(.*\))/MODULES=(\1 nvidia nvidia_modeset nvidia_uvm nvidia_drm)/' "$mkinitcpio_file" 2> /dev/null || true
-      sudo sed -i 's/  */ /g' "$mkinitcpio_file" 2> /dev/null || true
+    if ! grep -Eq "^MODULES=\(.*nvidia.*" "$mkinitcpio_file" 2> /dev/null; then
+      # Append the modules and normalize spacing only inside the MODULES=(...) line
+      sudo sed -i -E '/^MODULES=\(/ { s/\)/ nvidia nvidia_modeset nvidia_uvm nvidia_drm)/; s/\([[:space:]]+/(/; s/[[:space:]]+/ /g }' "$mkinitcpio_file" 2> /dev/null || true
+      if command -v mkinitcpio > /dev/null 2>&1; then
+        echo "Regenerating initramfs..."
+        sudo mkinitcpio -P 2> /dev/null || true
+      fi
     fi
   fi
 }
