@@ -52,7 +52,6 @@ EOF
   if command -v systemctl > /dev/null 2>&1; then
     sudo systemctl daemon-reload 2> /dev/null || true
     sudo systemctl restart systemd-zram-setup@zram0.service 2> /dev/null || true
-    sudo systemctl start /dev/zram0 2> /dev/null || true
   fi
 }
 
@@ -97,7 +96,9 @@ _configure_zram() {
 
 _is_swapfile_active() {
   local swap_file="$1"
-  swapon --show=NAME 2> /dev/null | grep -qx "$swap_file"
+  local active_swaps
+  active_swaps="$(swapon --show=NAME 2> /dev/null || true)"
+  grep -qx "$swap_file" <<< "$active_swaps"
 }
 
 _cleanup_old_swapfile() {
@@ -138,7 +139,7 @@ _create_standard_swapfile() {
 
 _persist_swapfile_in_fstab() {
   local swap_file="$1"
-  if [ -f /etc/fstab ] && ! grep -q "^$swap_file" /etc/fstab; then
+  if [ -f /etc/fstab ] && ! grep -q "^${swap_file}[[:space:]]" /etc/fstab; then
     echo "$swap_file none swap sw 0 0" | sudo tee -a /etc/fstab > /dev/null
   fi
 }
@@ -149,6 +150,13 @@ _configure_swapfile() {
 
   if _is_swapfile_active "$swap_file"; then
     echo "Swapfile $swap_file is already active, skipping creation."
+    return 0
+  fi
+
+  # Reuse an existing valid swapfile instead of deleting and recreating it
+  if [ -f "$swap_file" ] && sudo swapon "$swap_file" 2> /dev/null; then
+    echo "Existing swapfile $swap_file reactivated, skipping creation."
+    _persist_swapfile_in_fstab "$swap_file"
     return 0
   fi
 
