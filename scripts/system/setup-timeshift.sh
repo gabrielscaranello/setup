@@ -119,20 +119,11 @@ _create_initial_snapshot() {
   sudo timeshift --create --comments "Initial setup snapshot" --tags D --scripted 2> /dev/null || true
 }
 
-_enable_cron_service() {
-  enable_cron_service
-}
-
 _setup_timeshift() {
-  if is_distro "opensuse"; then
-    _setup_opensuse_snapper
-    return 0
-  fi
-
   _install_timeshift_packages
   _deploy_timeshift_config
   _configure_grub_btrfsd
-  _enable_cron_service
+  enable_cron_service
   _create_initial_snapshot
 }
 

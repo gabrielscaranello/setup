@@ -279,45 +279,6 @@ CONF
   rm -f "$mock_grub_script"
 }
 
-@test "_enable_cron_service enables cron on debian" {
-  is_distro() { [ "$1" = "debian" ]; }
-  command() { if [ "${2:-}" = "systemctl" ]; then return 0; fi; builtin command "$@"; }
-  systemctl() { return 0; }
-  sudo() { "$@"; }
-
-  run _enable_cron_service
-  [ "$status" -eq 0 ]
-  [[ "$output" =~ "Enabling cron scheduler service" ]]
-}
-
-@test "_enable_cron_service enables cronie on arch" {
-  is_distro() { [ "$1" = "arch" ]; }
-  command() { if [ "${2:-}" = "systemctl" ]; then return 0; fi; builtin command "$@"; }
-  systemctl() { return 0; }
-  sudo() { "$@"; }
-
-  run _enable_cron_service
-  [ "$status" -eq 0 ]
-  [[ "$output" =~ "Enabling cron scheduler service" ]]
-}
-
-@test "_enable_cron_service enables crond on fedora" {
-  is_distro() { [ "$1" = "fedora" ]; }
-  command() { if [ "${2:-}" = "systemctl" ]; then return 0; fi; builtin command "$@"; }
-  systemctl() { return 0; }
-  sudo() { "$@"; }
-
-  run _enable_cron_service
-  [ "$status" -eq 0 ]
-  [[ "$output" =~ "Enabling cron scheduler service" ]]
-}
-
-@test "_enable_cron_service skips cleanly when systemctl is missing" {
-  command() { if [ "${2:-}" = "systemctl" ]; then return 1; fi; builtin command "$@"; }
-  run _enable_cron_service
-  [ "$status" -eq 0 ]
-}
-
 @test "_install_opensuse_snapper_packages calls install_packages with snapper and plugins" {
   install_packages() {
     echo "installed: $*"
@@ -389,14 +350,3 @@ CONF
   [[ "$output" =~ "Creating initial baseline Snapper snapshot" ]]
 }
 
-@test "_setup_timeshift delegates to _setup_opensuse_snapper on openSUSE" {
-  is_distro() { [ "$1" = "opensuse" ]; }
-  _setup_opensuse_snapper() {
-    echo "delegated to opensuse snapper"
-    return 0
-  }
-
-  run _setup_timeshift
-  [ "$status" -eq 0 ]
-  [ "$output" = "delegated to opensuse snapper" ]
-}
