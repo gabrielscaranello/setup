@@ -13,7 +13,7 @@ get_os_release_field() {
     os_release_file="/usr/lib/os-release"
   fi
   [ -f "$os_release_file" ] || return 0
-  grep "^${field}=" "$os_release_file" 2> /dev/null | head -n 1 | cut -d= -f2 | tr -d '"'\'' ' || true
+  grep "^${field}=" "$os_release_file" 2> /dev/null | head -n 1 | cut -d= -f2 | tr -d '"'\''' || true
 }
 
 # Regenerates the GRUB configuration with whichever tool the distribution provides.
