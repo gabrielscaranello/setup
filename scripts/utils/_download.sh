@@ -28,6 +28,20 @@ fetch_url() {
   fi
 }
 
+# Like fetch_url, but fails (non-zero, message on stderr) when the response is empty.
+# Use it when the content feeds a pipe (GPG keys, installer scripts) so failures are not hidden.
+# Usage: content="$(fetch_url_required <url>)" || return 1
+fetch_url_required() {
+  local url="$1"
+  local content
+  content="$(fetch_url "$url")"
+  if [ -z "$content" ]; then
+    echo "Error: failed to download $url" >&2
+    return 1
+  fi
+  printf '%s\n' "$content"
+}
+
 # Returns the latest release tag from a GitHub repository.
 # Usage: fetch_github_latest_version <owner/repo>
 # Returns: tag name (e.g. "v2.3.1") or empty string on failure

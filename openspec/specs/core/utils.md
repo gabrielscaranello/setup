@@ -167,6 +167,13 @@ The utility functions `download_file` and `fetch_url` SHALL handle remote HTTP/H
 - **THEN** it SHALL successfully save the file using `curl` if available, or `wget` as fallback
 - **AND** verify that the destination file was created with non-zero size
 
+#### Scenario: Fetching content that feeds a pipe
+
+- **GIVEN** content such as a GPG key or installer script that is piped into another command
+- **WHEN** `fetch_url_required <url>` is called and the response is empty or the download fails
+- **THEN** it SHALL print an error to stderr and return non-zero
+- **AND** callers SHALL NOT create keyrings, sources or run installers from an empty response
+
 ---
 
 ### Requirement: GitHub Release Version Resolution

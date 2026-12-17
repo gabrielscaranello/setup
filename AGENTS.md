@@ -58,7 +58,8 @@ Common operations must reuse helper functions from `scripts/_utils.sh` (which so
 - `ensure_xdg_terminal_exec`: Deploys `xdg-terminal-exec`, symlinks `x-terminal-emulator` / `gnome-terminal`, and configures environment PATH.
 - `install_flatpak_app <app_id> [app_name]`: Idempotently configures Flatpak and installs Flathub applications.
 - `download_file <url> <dest>`: Downloads file with transparent `curl` / `wget` fallback.
-- `fetch_url <url>`: Fetches remote content directly with `curl` / `wget` fallback.
+- `fetch_url <url>`: Fetches remote content directly with `curl` / `wget` fallback (never fails; returns empty output on error).
+- `fetch_url_required <url>`: Like `fetch_url`, but prints an error and returns non-zero on empty/failed downloads. Use it when content feeds a pipe (GPG keys, installer scripts).
 - `fetch_github_latest_version <owner/repo>`: Resolves latest release tag from GitHub with resilient fallback against API rate limits.
 - `is_version_up_to_date <local_ver> <remote_ver>`: Compares local and remote version strings idempotently.
 - `install_github_binary <name> <repo> <version> <file_name> <bin_name>`: Downloads, extracts, and installs a GitHub tarball binary to `/usr/local/bin`.

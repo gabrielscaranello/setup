@@ -24,10 +24,19 @@
     builtin command "$@"
   }
   wget() {
-    return 0
+    echo "echo nvm-installer-ran"
   }
   run _install_nvm_script
   [ "$status" -eq 0 ]
+  [[ "$output" =~ "nvm-installer-ran" ]]
+}
+
+@test "_install_nvm_script fails when the installer cannot be downloaded" {
+  source /setup/scripts/toolchain/setup-nvm.sh
+  fetch_url() { return 0; }
+  run _install_nvm_script
+  [ "$status" -eq 1 ]
+  [[ "$output" =~ "failed to download" ]]
 }
 
 @test "_source_nvm returns error when nvm is not found" {

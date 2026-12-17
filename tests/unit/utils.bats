@@ -373,6 +373,18 @@ EOF
   [ "$output" = "mocked content" ]
 }
 
+@test "fetch_url_required returns content and fails on empty responses" {
+  fetch_url() { echo "key-data"; }
+  run fetch_url_required "https://example.com/key"
+  [ "$status" -eq 0 ]
+  [ "$output" = "key-data" ]
+
+  fetch_url() { return 0; }
+  run fetch_url_required "https://example.com/key"
+  [ "$status" -eq 1 ]
+  [[ "$output" =~ "failed to download" ]]
+}
+
 @test "get_desktop_environment detects gnome and plasma correctly" {
   source /setup/scripts/_utils.sh
 

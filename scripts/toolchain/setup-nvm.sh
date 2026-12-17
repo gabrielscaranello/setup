@@ -61,7 +61,9 @@ _install_nvm_script() {
 
   # PROFILE=/dev/null (and NVM_PROFILE=/dev/null) prevents the installer from auto-modifying shell profile
   # files — we handle that ourselves idempotently in _setup_shell_profile
-  fetch_url "$NVM_INSTALL_URL" | PROFILE=/dev/null NVM_PROFILE=/dev/null bash
+  local installer
+  installer="$(fetch_url_required "$NVM_INSTALL_URL")" || return 1
+  echo "$installer" | PROFILE=/dev/null NVM_PROFILE=/dev/null bash
 }
 
 _setup_shell_profile() {
@@ -174,7 +176,7 @@ _install_npm_packages() {
   local installed_list
   installed_list="$(nvm exec "${NODE_VERSION}" npm list -g --depth=0 2> /dev/null || true)"
   for pkg in "${NPM_PACKAGES[@]}"; do
-    if echo "$installed_list" | grep -qF " ${pkg}@"; then
+    if grep -qF " ${pkg}@" <<< "$installed_list"; then
       echo "$pkg already installed, skipping"
     else
       missing_pkgs+=("$pkg")
@@ -188,7 +190,9 @@ _install_npm_packages() {
 }
 
 _install_node() {
-  if nvm ls "${NODE_VERSION}" 2> /dev/null | grep -q "v${NODE_VERSION}\."; then
+  local installed_nodes
+  installed_nodes="$(nvm ls "${NODE_VERSION}" 2> /dev/null || true)"
+  if grep -q "v${NODE_VERSION}\." <<< "$installed_nodes"; then
     echo "Node ${NODE_VERSION} is already installed via nvm, ensuring default alias"
     nvm alias default "${NODE_VERSION}"
     return 0

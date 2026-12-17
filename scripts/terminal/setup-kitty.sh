@@ -105,7 +105,9 @@ _install_kitty_binary() {
 
   local installer_url="https://sw.kovidgoyal.net/kitty/installer.sh"
 
-  fetch_url "$installer_url" | sh /dev/stdin launch=n
+  local installer
+  installer="$(fetch_url_required "$installer_url")" || return 1
+  echo "$installer" | sh /dev/stdin launch=n
 
   _setup_desktop_integration
 
