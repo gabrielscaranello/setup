@@ -29,7 +29,7 @@ _is_go_installed_from_binary() {
   if [ -x "/usr/local/go/bin/go" ]; then
     local current_version
     current_version="$(/usr/local/go/bin/go version 2> /dev/null || true)"
-    if [[ "$current_version" =~ go$GO_VERSION ]]; then
+    if [[ "$current_version" == *"go${GO_VERSION} "* || "$current_version" == *"go${GO_VERSION}" ]]; then
       return 0
     fi
   fi
@@ -74,12 +74,16 @@ _install_go_from_binary() {
 
   echo "Installing Golang ($GO_VERSION) from upstream binary archive..."
 
+  echo "Downloading Golang binary..."
+  if ! download_file "$download_url" "$archive_path"; then
+    sudo rm -rf "$work_dir"
+    return 1
+  fi
+
+  # Only remove the previous installation once the new archive is safely downloaded
   echo "Removing previous installation..."
   sudo rm -rf "$install_dir"
-
-  echo "Downloading Golang binary..."
-  if ! download_file "$download_url" "$archive_path" \
-    || ! _extract_go_archive "$archive_path" "$target_dir"; then
+  if ! _extract_go_archive "$archive_path" "$target_dir"; then
     sudo rm -rf "$work_dir"
     return 1
   fi

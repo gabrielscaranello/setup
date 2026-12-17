@@ -122,9 +122,6 @@ _install_telegram_binary() {
 
   echo "Installing Telegram ($latest_version)..."
 
-  echo "Removing old files if they exist..."
-  rm -rf "$target_dir"
-
   echo "Downloading Telegram..."
   if ! (download_file "$download_url" "$output_file" || download_file "$legacy_url" "$output_file" || download_file "https://telegram.org/dl/desktop/linux" "$output_file"); then
     rm -rf "$work_dir"
@@ -137,6 +134,8 @@ _install_telegram_binary() {
     rm -rf "$work_dir"
     return 1
   fi
+  # Replace the previous installation only after the new archive was downloaded and extracted
+  rm -rf "$target_dir"
   mv "$extract_dir" "$target_dir"
 
   rm -rf "$work_dir"

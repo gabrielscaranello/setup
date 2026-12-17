@@ -12,7 +12,7 @@ _is_gitflow_installed() {
   if command -v git-flow > /dev/null 2>&1; then
     local current_version
     current_version="$(git flow version 2> /dev/null || true)"
-    if [[ "$current_version" =~ $GITFLOW_VERSION ]]; then
+    if [[ "$current_version" == *"$GITFLOW_VERSION"* ]]; then
       return 0
     fi
   fi
