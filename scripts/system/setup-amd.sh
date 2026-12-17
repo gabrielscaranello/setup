@@ -93,7 +93,7 @@ _install_debian_backports_stack() {
 _install_debian_32bit_packages() {
   local codename
   codename="$(get_debian_codename)"
-  if command -v dpkg > /dev/null 2>&1 && dpkg --print-foreign-architectures 2> /dev/null | grep -q "i386"; then
+  if command -v dpkg > /dev/null 2>&1 && grep -q "i386" <<< "$(dpkg --print-foreign-architectures 2> /dev/null)"; then
     echo "Configuring 32-bit AMD graphics libraries on Debian..."
     if is_debian_testing "$codename"; then
       install_packages mesa-vulkan-drivers:i386 libgl1-mesa-dri:i386 2> /dev/null || true
@@ -114,7 +114,7 @@ _install_debian_amd_packages() {
 _install_linuxmint_amd_packages() {
   echo "Installing diagnostic and utility tools for AMD GPU on Linux Mint..."
   install_packages mesa-vulkan-drivers libvulkan1 vainfo vulkan-tools 2> /dev/null || true
-  if command -v dpkg > /dev/null 2>&1 && dpkg --print-foreign-architectures 2> /dev/null | grep -q "i386"; then
+  if command -v dpkg > /dev/null 2>&1 && grep -q "i386" <<< "$(dpkg --print-foreign-architectures 2> /dev/null)"; then
     echo "Configuring 32-bit AMD graphics libraries on Linux Mint..."
     install_packages mesa-vulkan-drivers:i386 2> /dev/null || true
   fi

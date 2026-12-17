@@ -163,7 +163,7 @@ _enable_cinnamon_applet() {
 
   local current
   current="$(gsettings_exec get org.cinnamon enabled-applets 2> /dev/null || echo "")"
-  if echo "$current" | grep -q "$uuid"; then
+  if grep -q "$uuid" <<< "$current"; then
     echo "Applet '$uuid' is already enabled."
     return 0
   fi
@@ -193,7 +193,7 @@ _enable_cinnamon_extension() {
 
   local current
   current="$(gsettings_exec get org.cinnamon enabled-extensions 2> /dev/null || echo "")"
-  if echo "$current" | grep -q "$uuid"; then
+  if grep -q "$uuid" <<< "$current"; then
     echo "Extension '$uuid' is already enabled."
     return 0
   fi
@@ -213,7 +213,7 @@ _copy_cinnamon_spices_config() {
   if [ -d "$source_spices" ]; then
     echo "Copying Cinnamon spices configuration templates to $target_spices..."
     mkdir -p "$target_spices"
-    cp -r "$source_spices"/* "$target_spices"/ 2> /dev/null || true
+    cp -R "$source_spices"/* "$target_spices"/ 2> /dev/null || true
   fi
 }
 

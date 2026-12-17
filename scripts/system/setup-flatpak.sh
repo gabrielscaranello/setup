@@ -9,7 +9,7 @@ _add_flathub_remote() {
   echo "Configuring Flathub remote repository..."
   local flathub_url="https://dl.flathub.org/repo/flathub.flatpakrepo"
 
-  if flatpak remotes --columns=name 2> /dev/null | grep -qx "flathub"; then
+  if grep -qx "flathub" <<< "$(flatpak remotes --columns=name 2> /dev/null)"; then
     echo "Flathub remote is already configured, skipping."
     return 0
   fi

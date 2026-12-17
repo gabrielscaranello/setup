@@ -62,7 +62,7 @@ _install_cargo_packages() {
 
   echo "Installing cargo packages: ${CARGO_PACKAGES[*]}"
   for pkg in "${CARGO_PACKAGES[@]}"; do
-    if cargo install --list 2> /dev/null | grep -q "^${pkg} "; then
+    if grep -q "^${pkg} " <<< "$(cargo install --list 2> /dev/null)"; then
       echo "$pkg already installed, skipping"
     else
       echo "Installing $pkg via cargo..."

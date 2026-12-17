@@ -16,7 +16,7 @@ _is_font_installed() {
     fi
   fi
   if command -v fc-list > /dev/null 2>&1; then
-    if fc-list : family | grep -qi "JetBrainsMono Nerd Font"; then
+    if grep -qi "JetBrainsMono Nerd Font" <<< "$(fc-list : family)"; then
       return 0
     fi
   fi

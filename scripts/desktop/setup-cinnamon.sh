@@ -79,7 +79,7 @@ _copy_cinnamon_config() {
       [ -e "$item" ] || continue
       case "$(basename "$item")" in
         *.dconf) continue ;;
-        *) cp -r "$item" "$target_dir"/ 2> /dev/null || true ;;
+        *) cp -R "$item" "$target_dir"/ 2> /dev/null || true ;;
       esac
     done
 

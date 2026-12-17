@@ -26,7 +26,7 @@ _filter_installed_debian() {
           fi
         done <<< "$matching"
       fi
-    elif dpkg -s "$pkg" 2> /dev/null | grep -q "Status: install ok installed"; then
+    elif grep -q "Status: install ok installed" <<< "$(dpkg -s "$pkg" 2> /dev/null)"; then
       local pkg_pat=" ${pkg} "
       if [[ ! " ${installed[*]:-} " =~ $pkg_pat ]]; then
         installed+=("$pkg")

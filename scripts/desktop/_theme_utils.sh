@@ -62,14 +62,14 @@ deploy_theme_directory() {
 
   mkdir -p "$user_dir" "$legacy_dir"
   rm -rf "${user_dir:?}/${theme_name:?}"
-  cp -r "$source_dir" "$user_dir/$theme_name"
+  cp -R "$source_dir" "$user_dir/$theme_name"
   ln -sfn "$user_dir/$theme_name" "$legacy_dir/$theme_name"
 
   if [ -w "$system_dir" ]; then
     rm -rf "${system_dir:?}/${theme_name:?}"
-    cp -r "$source_dir" "$system_dir/$theme_name"
+    cp -R "$source_dir" "$system_dir/$theme_name"
   elif command -v sudo > /dev/null 2>&1 && sudo -n true 2> /dev/null; then
     sudo rm -rf "${system_dir:?}/${theme_name:?}" 2> /dev/null || true
-    sudo cp -r "$source_dir" "$system_dir/$theme_name" 2> /dev/null || true
+    sudo cp -R "$source_dir" "$system_dir/$theme_name" 2> /dev/null || true
   fi
 }
