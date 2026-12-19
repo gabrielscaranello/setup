@@ -220,3 +220,25 @@ teardown() {
   [[ "$output" =~ "kwriteconfig5 called: --file kcminputrc --group Mouse --key cursorTheme Bibata-Modern-Ice" ]]
   rm -rf "$mock_home"
 }
+
+@test "_configure_cinnamon_cursor propagates cursor to Cinnamon, GNOME, and XDG default" {
+  local mock_home
+  mock_home="$(mktemp -d)"
+  HOME="$mock_home"
+
+  gsettings_exec() {
+    echo "gsettings called: $*"
+  }
+  command() {
+    if [ "${1:-}" = "-v" ] && [ "${2:-}" = "gsettings" ]; then return 0; fi
+    builtin command "$@"
+  }
+
+  run _configure_cinnamon_cursor
+  [ "$status" -eq 0 ]
+  [[ "$output" =~ "gsettings called: set org.cinnamon.desktop.interface cursor-theme Bibata-Modern-Ice" ]]
+  [[ "$output" =~ "gsettings called: set org.gnome.desktop.interface cursor-theme Bibata-Modern-Ice" ]]
+  [ -f "$mock_home/.icons/default/index.theme" ]
+  grep -q "Inherits=Bibata-Modern-Ice" "$mock_home/.icons/default/index.theme"
+  rm -rf "$mock_home"
+}

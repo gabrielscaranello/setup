@@ -35,6 +35,13 @@ prompt_desktop_environment() {
   fi
 
   if [ -t 0 ]; then
+    local default_num="1"
+    case "$default_de" in
+      gnome) default_num="2" ;;
+      cinnamon) default_num="3" ;;
+      *) default_num="1" ;;
+    esac
+
     echo "" >&2
     echo "Nenhum ambiente gráfico ativo detectado." >&2
     echo "$prompt_label" >&2
@@ -43,11 +50,12 @@ prompt_desktop_environment() {
     echo "  3) Cinnamon" >&2
     echo "" >&2
     local choice=""
-    read -r -p "Opção [1-3, padrão: 1]: " choice || true
+    read -r -p "Opção [1-3, padrão: ${default_num}]: " choice || true
     case "$choice" in
+      1 | [pPkK]*) echo "plasma" ;;
       2 | [gG]*) echo "gnome" ;;
       3 | [cC]*) echo "cinnamon" ;;
-      *) echo "plasma" ;;
+      *) echo "$default_de" ;;
     esac
   else
     echo "$default_de"

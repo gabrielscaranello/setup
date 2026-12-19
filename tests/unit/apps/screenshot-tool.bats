@@ -37,7 +37,7 @@ setup() {
   }
   run _install_screenshot_tool
   [ "$status" -eq 0 ]
-  [[ "$output" =~ "installed packages: flameshot" ]]
+  [[ "$output" =~ "installed packages: flameshot qt6-wayland" ]]
   [[ "$output" =~ "mocked _configure_flameshot_portal_permission" ]]
 }
 
@@ -55,7 +55,7 @@ setup() {
   run _install_screenshot_tool
   [ "$status" -eq 0 ]
   [[ "$output" =~ "Installing Flameshot for Cinnamon..." ]]
-  [[ "$output" =~ "installed packages: flameshot" ]]
+  [[ "$output" =~ "installed packages: flameshot qt6-wayland" ]]
   [[ "$output" =~ "mocked _configure_flameshot_portal_permission" ]]
 }
 

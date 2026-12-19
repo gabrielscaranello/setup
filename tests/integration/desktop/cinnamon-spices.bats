@@ -34,6 +34,7 @@ teardown() {
 
   [ -f "$HOME/.local/share/cinnamon/applets/color-picker@fmete/metadata.json" ]
   [ -f "$HOME/.local/share/cinnamon/extensions/transparent-panels-reloaded@marcelovbcfilho/metadata.json" ]
+  grep -q '"6.8"' "$HOME/.local/share/cinnamon/extensions/transparent-panels-reloaded@marcelovbcfilho/metadata.json"
 
   [ -f "$HOME/.config/cinnamon/spices/color-picker@fmete/color-picker@fmete.json" ]
   grep -q "HEX-Color: #xxxxxx" "$HOME/.config/cinnamon/spices/color-picker@fmete/color-picker@fmete.json"

@@ -26,13 +26,22 @@ teardown() {
 
 @test "setup-cinnamon.sh applies templates, dconf settings, and favorite apps idempotently" {
   export XDG_CURRENT_DESKTOP="X-Cinnamon"
+  source /setup/scripts/desktop/_dconf.sh
+  source /setup/scripts/_utils.sh
+
+  # Pre-seed enabled-extensions to verify shell.dconf does not clobber Cinnamon Spices
+  ensure_dconf
+  dconf_exec write /org/cinnamon/enabled-extensions "['transparent-panels-reloaded@marcelovbcfilho']"
 
   run bash /setup/scripts/desktop/setup-cinnamon.sh
   [ "$status" -eq 0 ]
   [[ "$output" =~ "Starting Cinnamon desktop preferences configuration..." ]]
   [[ "$output" =~ "setup-cinnamon complete" ]]
 
-  source /setup/scripts/desktop/_dconf.sh
+  run dconf_exec read /org/cinnamon/enabled-extensions
+  [ "$status" -eq 0 ]
+  [[ "$output" =~ "transparent-panels-reloaded@marcelovbcfilho" ]]
+
   run dconf_exec read /org/cinnamon/alttab-switcher-style
   [ "$status" -eq 0 ]
   [[ "$output" =~ "coverflow" ]]
@@ -47,7 +56,17 @@ teardown() {
 
   run dconf_exec read /org/cinnamon/desktop/keybindings/custom-keybindings/custom0/command
   [ "$status" -eq 0 ]
-  [[ "$output" =~ "QT_QPA_PLATFORM=wayland flameshot gui" ]]
+  [[ "$output" =~ "QT_QPA_PLATFORM" ]]
+  [[ "$output" =~ "wayland;xcb" ]]
+  [[ "$output" =~ "flameshot gui" ]]
+
+  run dconf_exec read /org/cinnamon/gestures/swipe-left-3
+  [ "$status" -eq 0 ]
+  if [ "$(get_distro_id)" = "linuxmint" ]; then
+    [[ "$output" =~ "WORKSPACE_NEXT::follow" ]]
+  else
+    [[ "$output" =~ "WORKSPACE_NEXT::end" ]]
+  fi
 
   run dconf_exec read /org/nemo/preferences/default-folder-viewer
   [ "$status" -eq 0 ]
@@ -64,11 +83,13 @@ teardown() {
   [ -f "$HOME/.config/cinnamon/backgrounds/user-folders.lst" ]
   grep -q "$HOME" "$HOME/.config/cinnamon/backgrounds/user-folders.lst"
 
+  [ -f "$HOME/.config/cinnamon/spices/color-picker@fmete/color-picker@fmete.json" ]
+  grep -q "<Primary><Alt>p::" "$HOME/.config/cinnamon/spices/color-picker@fmete/color-picker@fmete.json"
+
   [ -f "$HOME/.config/cinnamon/spices/grouped-window-list@cinnamon.org/19.json" ]
   grep -q "nemo.desktop" "$HOME/.config/cinnamon/spices/grouped-window-list@cinnamon.org/19.json"
   grep -q "kitty.desktop" "$HOME/.config/cinnamon/spices/grouped-window-list@cinnamon.org/19.json"
 
-  source /setup/scripts/_utils.sh
   grep -q "google-chrome.desktop" "$HOME/.config/cinnamon/spices/grouped-window-list@cinnamon.org/19.json"
   case "$(get_distro_id)" in
     debian | linuxmint | lmde)

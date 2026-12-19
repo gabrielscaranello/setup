@@ -55,29 +55,40 @@ teardown() {
   [[ "$output" =~ "gsettings: set org.cinnamon.desktop.interface gtk-enable-primary-paste false" ]]
 }
 
-@test "_configure_cinnamon_terminal configures kitty when available" {
+@test "_configure_cinnamon_terminal configures kitty with -- exec-arg when available" {
+  dconf_exec() {
+    echo "dconf: $*"
+    return 0
+  }
   gsettings_exec() {
     echo "gsettings: $*"
     return 0
   }
   command() {
-    if [ "${1:-}" = "-v" ] && ([ "${2:-}" = "gsettings" ] || [ "${2:-}" = "kitty" ]); then return 0; fi
+    if [ "${1:-}" = "-v" ] && { [ "${2:-}" = "gsettings" ] || [ "${2:-}" = "dconf" ] || [ "${2:-}" = "kitty" ]; }; then return 0; fi
     builtin command "$@"
   }
 
   run _configure_cinnamon_terminal
   [ "$status" -eq 0 ]
+  [[ "$output" =~ "dconf: write /org/cinnamon/desktop/applications/terminal/exec 'kitty'" ]]
+  [[ "$output" =~ "dconf: write /org/cinnamon/desktop/applications/terminal/exec-arg '--'" ]]
   [[ "$output" =~ "gsettings: set org.cinnamon.desktop.default-applications.terminal exec kitty" ]]
+  [[ "$output" =~ "gsettings: set org.cinnamon.desktop.default-applications.terminal exec-arg --" ]]
 }
 
-@test "_configure_cinnamon_terminal falls back to x-terminal-emulator when kitty missing" {
+@test "_configure_cinnamon_terminal falls back to x-terminal-emulator with -e when kitty missing" {
+  dconf_exec() {
+    echo "dconf: $*"
+    return 0
+  }
   gsettings_exec() {
     echo "gsettings: $*"
     return 0
   }
   command() {
     if [ "${1:-}" = "-v" ]; then
-      if [ "${2:-}" = "gsettings" ]; then return 0; fi
+      if [ "${2:-}" = "gsettings" ] || [ "${2:-}" = "dconf" ]; then return 0; fi
       if [ "${2:-}" = "kitty" ]; then return 1; fi
     fi
     builtin command "$@"
@@ -86,6 +97,7 @@ teardown() {
   run _configure_cinnamon_terminal
   [ "$status" -eq 0 ]
   [[ "$output" =~ "gsettings: set org.cinnamon.desktop.default-applications.terminal exec x-terminal-emulator" ]]
+  [[ "$output" =~ "gsettings: set org.cinnamon.desktop.default-applications.terminal exec-arg -e" ]]
 }
 
 @test "_configure_cinnamon_keybindings sets session-aware flameshot custom shortcuts" {
@@ -100,25 +112,35 @@ teardown() {
 
   run _configure_cinnamon_keybindings
   [ "$status" -eq 0 ]
+  [[ "$output" =~ "media-keys screenshot []" ]]
   [[ "$output" =~ "custom-list ['__dummy__', 'custom0']" ]]
   [[ "$output" =~ "flameshot" ]]
-  [[ "$output" =~ "QT_QPA_PLATFORM=wayland flameshot gui" ]]
-  [[ "$output" =~ "flameshot gui" ]]
+  [[ "$output" == *'case ${XDG_SESSION_TYPE:-} in wayland)'* ]]
+  [[ "$output" == *'QT_QPA_PLATFORM="wayland;xcb" flameshot gui'* ]]
+  [[ "$output" == *'*) exec flameshot gui;;'* ]]
 }
 
 @test "_configure_cinnamon_gestures enables ::follow one-to-one gestures on linuxmint" {
-  is_distro() { [ "${1:-}" = "linuxmint" ]; }
+  get_distro_id() { echo "linuxmint"; }
+  dconf_exec() {
+    echo "dconf: $*"
+    return 0
+  }
   gsettings_exec() {
     echo "gsettings: $*"
     return 0
   }
   command() {
-    if [ "${1:-}" = "-v" ] && [ "${2:-}" = "gsettings" ]; then return 0; fi
+    if [ "${1:-}" = "-v" ] && { [ "${2:-}" = "gsettings" ] || [ "${2:-}" = "dconf" ]; }; then return 0; fi
     builtin command "$@"
   }
 
   run _configure_cinnamon_gestures
   [ "$status" -eq 0 ]
+  [[ "$output" =~ "dconf: write /org/cinnamon/gestures/swipe-left-3 'WORKSPACE_NEXT::follow'" ]]
+  [[ "$output" =~ "dconf: write /org/cinnamon/gestures/swipe-right-3 'WORKSPACE_PREVIOUS::follow'" ]]
+  [[ "$output" =~ "dconf: write /org/cinnamon/gestures/swipe-down-3 'TOGGLE_OVERVIEW::follow'" ]]
+  [[ "$output" =~ "dconf: write /org/cinnamon/gestures/swipe-up-3 'TOGGLE_EXPO::follow'" ]]
   [[ "$output" =~ "gsettings: set org.cinnamon.gestures swipe-left-3 WORKSPACE_NEXT::follow" ]]
   [[ "$output" =~ "gsettings: set org.cinnamon.gestures swipe-right-3 WORKSPACE_PREVIOUS::follow" ]]
   [[ "$output" =~ "gsettings: set org.cinnamon.gestures swipe-down-3 TOGGLE_OVERVIEW::follow" ]]
@@ -126,14 +148,23 @@ teardown() {
 }
 
 @test "_configure_cinnamon_gestures skips on non-linuxmint distros such as lmde" {
-  is_distro() { return 1; }
+  get_distro_id() { echo "lmde"; }
+  dconf_exec() {
+    echo "dconf: $*"
+    return 0
+  }
   gsettings_exec() {
     echo "gsettings: $*"
     return 0
   }
+  command() {
+    if [ "${1:-}" = "-v" ] && { [ "${2:-}" = "gsettings" ] || [ "${2:-}" = "dconf" ]; }; then return 0; fi
+    builtin command "$@"
+  }
 
   run _configure_cinnamon_gestures
   [ "$status" -eq 0 ]
+  [[ ! "$output" =~ "dconf:" ]]
   [[ ! "$output" =~ "gsettings:" ]]
 }
 
@@ -219,6 +250,8 @@ teardown() {
   _configure_nemo() { echo "configured nemo"; }
   _copy_cinnamon_config() { echo "copied config"; }
   _load_cinnamon_dconf() { echo "loaded dconf"; }
+  configure_cinnamon_favorite_apps() { echo "configured favorite apps"; }
+  _setup_cinnamon_workspace_env() { echo "configured workspace env"; }
 
   run main
   [ "$status" -eq 0 ]
@@ -230,5 +263,7 @@ teardown() {
   [[ "$output" =~ "configured keybindings" ]]
   [[ "$output" =~ "configured gestures" ]]
   [[ "$output" =~ "configured nemo" ]]
+  [[ "$output" =~ "configured favorite apps" ]]
+  [[ "$output" =~ "configured workspace env" ]]
   [[ "$output" =~ "setup-cinnamon complete" ]]
 }

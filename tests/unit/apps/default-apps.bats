@@ -70,7 +70,7 @@
   }
 
   _set_default_terminal_cinnamon
-  [ "$gsettings_called" -eq 1 ]
+  [ "$gsettings_called" -eq 2 ]
 }
 
 @test "_set_default_terminal_plasma uses kwriteconfig6 when available" {

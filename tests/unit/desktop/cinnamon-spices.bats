@@ -202,3 +202,23 @@ teardown() {
   [ "$status" -eq 0 ]
   [ -f "$HOME/.config/cinnamon/spices/sample@spice/sample.json" ]
 }
+
+@test "_ensure_spice_cinnamon_version appends 6.8 to metadata.json idempotently" {
+  local ext_dir="$HOME/.local/share/cinnamon/extensions/transparent-panels-reloaded@marcelovbcfilho"
+  mkdir -p "$ext_dir"
+  cat << 'EOF' > "$ext_dir/metadata.json"
+{
+  "uuid": "transparent-panels-reloaded@marcelovbcfilho",
+  "cinnamon-version": ["4.4", "4.6"]
+}
+EOF
+
+  run _ensure_spice_cinnamon_version "transparent-panels-reloaded@marcelovbcfilho" "extensions" "6.8"
+  [ "$status" -eq 0 ]
+  grep -q '"6.8"' "$ext_dir/metadata.json"
+
+  # Idempotent second run does not duplicate 6.8
+  run _ensure_spice_cinnamon_version "transparent-panels-reloaded@marcelovbcfilho" "extensions" "6.8"
+  [ "$status" -eq 0 ]
+  [ "$(grep -c '"6.8"' "$ext_dir/metadata.json")" -eq 1 ]
+}

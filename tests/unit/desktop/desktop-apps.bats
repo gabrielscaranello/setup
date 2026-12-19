@@ -31,6 +31,7 @@ setup() {
 }
 
 @test "_install_gnome_apps calls install_packages with GNOME suite" {
+  get_distro_id() { echo "arch"; }
   install_packages() {
     echo "installed: $*"
     return 0
@@ -77,6 +78,7 @@ setup() {
 
 @test "main runs KDE Plasma application setup when DE is plasma" {
   get_desktop_environment() { echo "plasma"; }
+  save_desktop_environment() { :; }
   _install_plasma_apps() { echo "mock plasma apps installed"; return 0; }
 
   run main
@@ -88,6 +90,7 @@ setup() {
 
 @test "main runs GNOME application setup when DE is gnome" {
   get_desktop_environment() { echo "gnome"; }
+  save_desktop_environment() { :; }
   _install_gnome_apps() { echo "mock gnome apps installed"; return 0; }
 
   run main
@@ -99,6 +102,7 @@ setup() {
 
 @test "main runs Cinnamon application setup when DE is cinnamon" {
   get_desktop_environment() { echo "cinnamon"; }
+  save_desktop_environment() { :; }
   _install_cinnamon_apps() { echo "mock cinnamon apps installed"; return 0; }
 
   run main

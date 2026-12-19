@@ -52,17 +52,20 @@ _install_cinnamon_apps() {
   local distro
   distro="$(get_distro_id 2> /dev/null || echo "unknown")"
 
-  if [ "$distro" = "linuxmint" ]; then
-    # Linux Mint 27 ships native Unfold (archive manager) and Superlight (system/storage monitor)
-    install_packages \
-      gnome-calculator gnome-disk-utility \
-      vlc
-  else
-    install_packages \
-      file-roller nemo-fileroller \
-      gnome-calculator gnome-disk-utility baobab \
-      vlc
-  fi
+  case "$distro" in
+    linuxmint)
+      # Linux Mint 27 ships native Unfold (archive manager) and Superlight (system/storage monitor)
+      install_packages \
+        gnome-calculator gnome-disk-utility \
+        vlc
+      ;;
+    *)
+      install_packages \
+        file-roller nemo-fileroller \
+        gnome-calculator gnome-disk-utility baobab \
+        vlc
+      ;;
+  esac
 }
 
 main() {

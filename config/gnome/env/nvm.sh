@@ -4,7 +4,11 @@
 
 # Init NVM on Login in GNOME
 
-export NVM_DIR="$HOME/.nvm"
+if [ -s "$HOME/.config/nvm/nvm.sh" ]; then
+  export NVM_DIR="$HOME/.config/nvm"
+else
+  export NVM_DIR="$HOME/.nvm"
+fi
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
 [ -f /usr/share/nvm/init-nvm.sh ] && \. /usr/share/nvm/init-nvm.sh

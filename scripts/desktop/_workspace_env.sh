@@ -1,7 +1,31 @@
 #!/bin/bash
 
 # Desktop Workspace Environment & Session Initialization
-# Configures NVM and early session PATH injection for GNOME and KDE Plasma.
+# Configures NVM and early session PATH injection for GNOME, KDE Plasma, and Cinnamon.
+
+_write_nvm_systemd_generator() {
+  local generators_dir="${1:-$HOME/.config/systemd/user-environment-generators}"
+  mkdir -p "$generators_dir"
+
+  # Systemd user environment generator for early session PATH injection
+  cat << 'EOF' > "${generators_dir}/10-nvm.sh"
+#!/bin/sh
+if [ -s "$HOME/.config/nvm/nvm.sh" ]; then
+  export NVM_DIR="$HOME/.config/nvm"
+else
+  export NVM_DIR="$HOME/.nvm"
+fi
+[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh" > /dev/null 2>&1
+[ -f /usr/share/nvm/init-nvm.sh ] && . /usr/share/nvm/init-nvm.sh > /dev/null 2>&1
+
+if [ -n "${NVM_BIN:-}" ]; then
+  echo "NVM_DIR=$NVM_DIR"
+  echo "NVM_BIN=$NVM_BIN"
+  echo "PATH=$NVM_BIN:$PATH"
+fi
+EOF
+  chmod +x "${generators_dir}/10-nvm.sh"
+}
 
 _setup_gnome_workspace_env() {
   local config_dir="$HOME/.config"
@@ -15,7 +39,7 @@ _setup_gnome_workspace_env() {
 
   if [ -f "$template_env" ]; then
     echo "Configuring GNOME workspace startup environment script for NVM..."
-    mkdir -p "$env_dir" "$autostart_dir" "$generators_dir"
+    mkdir -p "$env_dir" "$autostart_dir"
     cp "$template_env" "${env_dir}/nvm.sh"
     chmod +x "${env_dir}/nvm.sh"
 
@@ -23,21 +47,14 @@ _setup_gnome_workspace_env() {
       cp "$template_desktop" "${autostart_dir}/nvm-env.desktop"
     fi
 
-    # Systemd user environment generator for early session PATH injection
-    cat << 'EOF' > "${generators_dir}/10-nvm.sh"
-#!/bin/sh
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh" > /dev/null 2>&1
-[ -f /usr/share/nvm/init-nvm.sh ] && . /usr/share/nvm/init-nvm.sh > /dev/null 2>&1
-
-if [ -n "${NVM_BIN:-}" ]; then
-  echo "NVM_DIR=$NVM_DIR"
-  echo "NVM_BIN=$NVM_BIN"
-  echo "PATH=$NVM_BIN:$PATH"
-fi
-EOF
-    chmod +x "${generators_dir}/10-nvm.sh"
+    _write_nvm_systemd_generator "$generators_dir"
   fi
+}
+
+_setup_cinnamon_workspace_env() {
+  local generators_dir="$HOME/.config/systemd/user-environment-generators"
+  echo "Configuring Cinnamon systemd user environment generator for NVM..."
+  _write_nvm_systemd_generator "$generators_dir"
 }
 
 _setup_plasma_workspace_env() {

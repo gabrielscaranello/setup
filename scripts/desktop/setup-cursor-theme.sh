@@ -87,12 +87,7 @@ _configure_gnome_cursor() {
   fi
 }
 
-_configure_plasma_cursor() {
-  echo "Configuring KDE Plasma cursor theme..."
-  plasma_write_config "kcminputrc" "Mouse" "cursorTheme" "$CURSOR_NAME"
-  plasma_write_config "kcminputrc" "Mouse" "cursorSize" "$CURSOR_SIZE"
-
-  # Configure XDG default cursor theme
+_configure_xdg_default_cursor() {
   local default_icon_dir="$HOME/.icons/default"
   mkdir -p "$default_icon_dir"
   cat << EOF > "$default_icon_dir/index.theme"
@@ -100,6 +95,14 @@ _configure_plasma_cursor() {
 Inherits=$CURSOR_NAME
 EOF
   ln -sf "$HOME/.icons/$CURSOR_NAME/cursors" "$default_icon_dir/cursors" 2> /dev/null || true
+}
+
+_configure_plasma_cursor() {
+  echo "Configuring KDE Plasma cursor theme..."
+  plasma_write_config "kcminputrc" "Mouse" "cursorTheme" "$CURSOR_NAME"
+  plasma_write_config "kcminputrc" "Mouse" "cursorSize" "$CURSOR_SIZE"
+
+  _configure_xdg_default_cursor
 
   if command -v kapplymousetheme > /dev/null 2>&1; then
     kapplymousetheme "$CURSOR_NAME" 2> /dev/null || true
@@ -111,7 +114,11 @@ _configure_cinnamon_cursor() {
   if command -v gsettings > /dev/null 2>&1; then
     gsettings_exec set org.cinnamon.desktop.interface cursor-theme "$CURSOR_NAME" 2> /dev/null || true
     gsettings_exec set org.cinnamon.desktop.interface cursor-size "$CURSOR_SIZE" 2> /dev/null || true
+    # Propagate to GTK4 / libadwaita / Flatpak apps under Cinnamon 6.8 Wayland
+    gsettings_exec set org.gnome.desktop.interface cursor-theme "$CURSOR_NAME" 2> /dev/null || true
+    gsettings_exec set org.gnome.desktop.interface cursor-size "$CURSOR_SIZE" 2> /dev/null || true
   fi
+  _configure_xdg_default_cursor
 }
 
 _configure_cursor_theme() {

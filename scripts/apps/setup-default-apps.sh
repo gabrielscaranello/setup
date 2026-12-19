@@ -15,6 +15,7 @@ set -euo pipefail
 
 # Follow project conventions: source utility helpers and use private functions
 source "scripts/_utils.sh" 2> /dev/null || true
+source "scripts/desktop/_dconf.sh" 2> /dev/null || true
 source "scripts/desktop/_plasma.sh" 2> /dev/null || true
 
 _set_mime_default() {
@@ -70,7 +71,13 @@ _set_default_terminal_plasma() {
 
 _set_default_terminal_cinnamon() {
   if command -v gsettings > /dev/null 2>&1; then
-    gsettings set org.cinnamon.desktop.default-applications.terminal exec 'kitty' 2> /dev/null || true
+    if declare -F gsettings_exec > /dev/null 2>&1; then
+      gsettings_exec set org.cinnamon.desktop.default-applications.terminal exec 'kitty' 2> /dev/null || true
+      gsettings_exec set org.cinnamon.desktop.default-applications.terminal exec-arg '--' 2> /dev/null || true
+    else
+      gsettings set org.cinnamon.desktop.default-applications.terminal exec 'kitty' 2> /dev/null || true
+      gsettings set org.cinnamon.desktop.default-applications.terminal exec-arg '--' 2> /dev/null || true
+    fi
   fi
 }
 

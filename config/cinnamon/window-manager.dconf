@@ -13,7 +13,7 @@ looking-glass-keybinding=@as []
 
 [org/cinnamon/desktop/keybindings/custom-keybindings/custom0]
 binding=['<Primary><Super>s', '<Shift><Super>s', 'Print']
-command="sh -c 'case $XDG_SESSION_TYPE in wayland) exec env QT_QPA_PLATFORM=wayland flameshot gui;; *) exec flameshot gui;; esac'"
+command="sh -c 'case ${XDG_SESSION_TYPE:-} in wayland) exec env QT_QPA_PLATFORM=\"wayland;xcb\" flameshot gui;; *) exec flameshot gui;; esac'"
 name='flameshot'
 
 [org/cinnamon/desktop/keybindings/media-keys]

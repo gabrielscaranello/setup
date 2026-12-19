@@ -20,6 +20,13 @@
   [[ "$output" =~ "setup-desktop-apps complete" ]]
 }
 
+@test "setup-desktop-apps.sh executes cleanly under Cinnamon environment" {
+  XDG_CURRENT_DESKTOP="X-Cinnamon" DESKTOP_APPS_SKIP_PACKAGE_INSTALL=1 run bash /setup/scripts/desktop/setup-desktop-apps.sh
+  [ "$status" -eq 0 ]
+  [[ "$output" =~ "Configuring applications for Cinnamon" ]]
+  [[ "$output" =~ "setup-desktop-apps complete" ]]
+}
+
 @test "desktop application packages resolve correctly across package managers" {
   source /setup/scripts/_utils.sh 2>/dev/null
 

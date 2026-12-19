@@ -4,15 +4,23 @@ set -euo pipefail
 
 # Follow project conventions: source utility helpers and use private functions
 source "scripts/_utils.sh" 2> /dev/null || true
+source "scripts/desktop/_dconf.sh" 2> /dev/null || true
 
 _configure_flameshot_portal_permission() {
   if command -v dbus-send > /dev/null 2>&1; then
-    dbus-send --session \
-      --dest=org.freedesktop.impl.portal.PermissionStore \
-      /org/freedesktop/impl/portal/PermissionStore \
-      org.freedesktop.impl.portal.PermissionStore.SetPermission \
-      string:'screenshot' boolean:true string:'screenshot' \
-      string:'org.flameshot.Flameshot' array:string:'yes' 2> /dev/null || true
+    local -a args=(
+      --session
+      --dest=org.freedesktop.impl.portal.PermissionStore
+      /org/freedesktop/impl/portal/PermissionStore
+      org.freedesktop.impl.portal.PermissionStore.SetPermission
+      string:'screenshot' boolean:true string:'screenshot'
+      string:'org.flameshot.Flameshot' array:string:'yes'
+    )
+    if declare -F _dbus_session_exec > /dev/null 2>&1; then
+      _dbus_session_exec dbus-send "${args[@]}" 2> /dev/null || true
+    else
+      dbus-send "${args[@]}" 2> /dev/null || true
+    fi
   fi
 }
 
@@ -25,13 +33,13 @@ _install_screenshot_tool() {
   case "$de" in
     gnome)
       echo "Installing Flameshot for GNOME..."
-      install_packages flameshot
+      install_packages flameshot qt6-wayland 2> /dev/null || install_packages flameshot
       echo "Configuring Flameshot portal permissions..."
       _configure_flameshot_portal_permission
       ;;
     cinnamon)
       echo "Installing Flameshot for Cinnamon..."
-      install_packages flameshot
+      install_packages flameshot qt6-wayland 2> /dev/null || install_packages flameshot
       echo "Configuring Flameshot portal permissions..."
       _configure_flameshot_portal_permission
       ;;
