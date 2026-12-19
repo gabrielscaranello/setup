@@ -104,7 +104,7 @@ setup() {
   [[ "$output" =~ "sudo apt purge -y dragonplayer juk konsole akregator kmail korganizer kontact" ]]
 }
 
-@test "_debloat_debian purges packages on Cinnamon including rhythmbox when installed" {
+@test "_debloat_debian purges packages on Cinnamon including velocitty and preserves Mint 27 XApps" {
   get_desktop_environment() { echo "cinnamon"; }
   _filter_installed_debian() {
     local args="$*"
@@ -113,8 +113,13 @@ setup() {
     [[ "$args" =~ "hypnotix" ]]
     [[ "$args" =~ "mintchat" ]]
     [[ "$args" =~ "gnome-terminal" ]]
+    [[ "$args" =~ "velocitty" ]]
     [[ "$args" =~ "neovim" ]]
-    echo "rhythmbox celluloid hypnotix mintchat"
+    [[ ! "$args" =~ "xepub" ]]
+    [[ ! "$args" =~ "clockenstein" ]]
+    [[ ! "$args" =~ "superlight" ]]
+    [[ ! "$args" =~ "unfold" ]]
+    echo "rhythmbox celluloid hypnotix mintchat velocitty"
   }
   sudo() {
     echo "sudo $*"
@@ -123,8 +128,8 @@ setup() {
 
   run _debloat_debian
   [ "$status" -eq 0 ]
-  [[ "$output" =~ "Purging unused Debian packages: rhythmbox celluloid hypnotix mintchat" ]]
-  [[ "$output" =~ "sudo apt purge -y rhythmbox celluloid hypnotix mintchat" ]]
+  [[ "$output" =~ "Purging unused Debian packages: rhythmbox celluloid hypnotix mintchat velocitty" ]]
+  [[ "$output" =~ "sudo apt purge -y rhythmbox celluloid hypnotix mintchat velocitty" ]]
   [[ "$output" =~ "sudo apt autoremove --purge -y" ]]
 }
 

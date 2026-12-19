@@ -93,6 +93,7 @@ COMMON_CINNAMON_DEBLOAT_PACKAGES=(
   sticky
   thingy
   "thunderbird*"
+  velocitty
 )
 
 OPEN_SUSE_COMMON_DEBLOAT_PACKAGES=(

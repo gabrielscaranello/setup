@@ -66,12 +66,12 @@ Preparar a base Ubuntu 26.04 (`resolute`) e o repositório oficial `adrien` para
 
 Adaptar remoção de pacotes e instalação de aplicativos desktop às mudanças do Mint 27 sem quebrar o LMDE 7:
 
-- [ ] **`scripts/system/_debloat_packages.sh`**:
+- [x] **`scripts/system/_debloat_packages.sh`**:
   - Adicionar `velocitty` em `COMMON_CINNAMON_DEBLOAT_PACKAGES` (mantendo `gnome-terminal` para LMDE 7).
   - Garantir que `xepub`, `clockenstein`, `superlight` e `unfold` **não** estejam na lista de remoção.
-- [ ] **`scripts/utils/_terminal.sh`**:
-  - Avaliar se `ensure_xdg_terminal_exec` precisa de algum symlink adicional ou ajuste de fallback quando `velocitty` é removido (além de `xdg-terminal-exec`, `x-terminal-emulator` e `gnome-terminal`).
-- [ ] **`scripts/desktop/setup-desktop-apps.sh`**:
+- [x] **`scripts/utils/_terminal.sh`**:
+  - Avaliado: o Cinnamon/Nemo usa `org.cinnamon.desktop.default-applications.terminal exec` (já configurado para `kitty`), e o GLib usa `xdg-terminal-exec` / `x-terminal-emulator` / `gnome-terminal`. Nenhum symlink extra para `velocitty` é necessário.
+- [x] **`scripts/desktop/setup-desktop-apps.sh`**:
   - Atualizar `_install_cinnamon_apps`:
     - Quando `get_distro_id` for `linuxmint`: instalar apenas `gnome-calculator`, `gnome-disk-utility` e `vlc` (evitando instalar `file-roller`, `nemo-fileroller` e `baobab` em duplicidade com **Unfold** e **Superlight**).
     - Para `lmde` e demais distros com Cinnamon: manter `file-roller`, `nemo-fileroller`, `gnome-calculator`, `gnome-disk-utility`, `baobab` e `vlc`.
@@ -104,9 +104,9 @@ Atualizar e expandir a cobertura de testes Bats para validar o comportamento esp
   - Atualizar/adicionar testes para Linux Mint 27 (`VERSION="27 (Adrien)"`, `VERSION_CODENAME=adrien`, `UBUNTU_CODENAME=resolute`) e novo fallback `resolute`.
 - [x] **`tests/integration/system/linuxmint/repositories.bats`**:
   - Atualizar asserção de `get_linuxmint_base_codename` para esperar `resolute` no container Linux Mint 27.
-- [ ] **`tests/unit/system/debloat.bats`**:
+- [x] **`tests/unit/system/debloat.bats`**:
   - Adicionar teste garantindo que `velocitty` é incluído no debloat do Cinnamon e que `xepub`, `clockenstein`, `superlight` e `unfold` não são removidos.
-- [ ] **`tests/unit/desktop/desktop-apps.bats`**:
+- [x] **`tests/unit/desktop/desktop-apps.bats`**:
   - Adicionar testes verificando que `_install_cinnamon_apps` pula `file-roller`, `nemo-fileroller` e `baobab` em `linuxmint`, mas continua instalando-os em `lmde`.
 - [ ] **`tests/unit/desktop/cinnamon.bats` e `tests/integration/desktop/cinnamon.bats`**:
   - Atualizar asserções do atalho do Flameshot caso o comando seja adaptado para detecção de Wayland/X11.

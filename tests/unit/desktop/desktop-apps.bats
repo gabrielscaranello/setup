@@ -108,7 +108,8 @@ setup() {
   [[ "$output" =~ "setup-desktop-apps complete" ]]
 }
 
-@test "_install_cinnamon_apps installs Cinnamon packages" {
+@test "_install_cinnamon_apps skips file-roller, nemo-fileroller, and baobab on Linux Mint 27" {
+  get_distro_id() { echo "linuxmint"; }
   install_packages() {
     echo "installed: $*"
     return 0
@@ -116,7 +117,22 @@ setup() {
 
   run _install_cinnamon_apps
   [ "$status" -eq 0 ]
-  [[ "$output" =~ "file-roller" ]]
+  [[ "$output" =~ "gnome-calculator gnome-disk-utility vlc" ]]
+  [[ ! "$output" =~ "file-roller" ]]
+  [[ ! "$output" =~ "nemo-fileroller" ]]
+  [[ ! "$output" =~ "baobab" ]]
+}
+
+@test "_install_cinnamon_apps installs full Cinnamon suite including file-roller and baobab on LMDE" {
+  get_distro_id() { echo "lmde"; }
+  install_packages() {
+    echo "installed: $*"
+    return 0
+  }
+
+  run _install_cinnamon_apps
+  [ "$status" -eq 0 ]
+  [[ "$output" =~ "file-roller nemo-fileroller" ]]
   [[ "$output" =~ "gnome-calculator gnome-disk-utility baobab" ]]
   [[ "$output" =~ "vlc" ]]
 }
