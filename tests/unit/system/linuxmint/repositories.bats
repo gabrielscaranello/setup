@@ -43,6 +43,21 @@ EOF
   [ "$output" = "resolute" ]
 }
 
+@test "get_linuxmint_base_codename falls back to VERSION_CODENAME when UBUNTU_CODENAME is missing" {
+  local os_release_file
+  os_release_file="$(mktemp)"
+  cat << 'EOF' > "$os_release_file"
+NAME="Linux Mint"
+ID=linuxmint
+VERSION_CODENAME=adrien
+EOF
+
+  OS_RELEASE_PATH="$os_release_file" run get_linuxmint_base_codename
+  rm -f "$os_release_file"
+  [ "$status" -eq 0 ]
+  [ "$output" = "adrien" ]
+}
+
 @test "get_linuxmint_base_codename falls back to resolute when codename is missing" {
   local os_release_file
   os_release_file="$(mktemp)"

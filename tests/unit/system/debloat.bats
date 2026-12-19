@@ -114,7 +114,7 @@ setup() {
     [[ "$args" =~ "mintchat" ]]
     [[ "$args" =~ "gnome-terminal" ]]
     [[ "$args" =~ "velocitty" ]]
-    [[ "$args" =~ "neovim" ]]
+    [[ ! "$args" =~ "neovim" ]]
     [[ ! "$args" =~ "xepub" ]]
     [[ ! "$args" =~ "clockenstein" ]]
     [[ ! "$args" =~ "superlight" ]]

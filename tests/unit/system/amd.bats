@@ -133,6 +133,18 @@ setup() {
   [[ "$output" =~ "called _install_debian_amd_packages" ]]
 }
 
+@test "_install_linuxmint_amd_packages installs mesa vulkan and va-api packages" {
+  install_packages() {
+    echo "installed: $*"
+    return 0
+  }
+  dpkg() { echo ""; }
+
+  run _install_linuxmint_amd_packages
+  [ "$status" -eq 0 ]
+  [[ "$output" =~ "installed: mesa-vulkan-drivers mesa-va-drivers libvulkan1 vainfo vulkan-tools" ]]
+}
+
 @test "_install_arch_32bit_packages installs 32-bit graphics packages" {
   install_packages() {
     echo "installed: $*"

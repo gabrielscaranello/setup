@@ -87,7 +87,6 @@ COMMON_CINNAMON_DEBLOAT_PACKAGES=(
   gnome-terminal
   "hypnotix*"
   mintchat
-  "neovim*"
   rhythmbox
   simple-scan
   sticky

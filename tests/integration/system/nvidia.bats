@@ -20,11 +20,15 @@ setup_file() {
 
   case "$pm" in
   apt)
-    # In Debian, ensure contrib/non-free is present then check package availability
     source /setup/scripts/system/setup-nvidia.sh
     configure_gpu_repositories "apt"
-    apt-cache show nvidia-driver >/dev/null 2>&1 || apt-cache search nvidia-driver | grep "nvidia-driver" >/dev/null
-    apt-cache show firmware-misc-nonfree >/dev/null 2>&1 || apt-cache search firmware-misc-nonfree | grep "firmware-misc-nonfree" >/dev/null
+    if [ "$(get_distro_id)" = "linuxmint" ]; then
+      apt-cache show ubuntu-drivers-common >/dev/null 2>&1
+      apt-cache search nvidia-driver | grep "nvidia-driver" >/dev/null
+    else
+      apt-cache show nvidia-driver >/dev/null 2>&1 || apt-cache search nvidia-driver | grep "nvidia-driver" >/dev/null
+      apt-cache show firmware-misc-nonfree >/dev/null 2>&1 || apt-cache search firmware-misc-nonfree | grep "firmware-misc-nonfree" >/dev/null
+    fi
     ;;
   dnf)
     # In Fedora, configure RPM Fusion repository then verify akmod-nvidia

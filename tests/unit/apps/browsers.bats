@@ -72,8 +72,9 @@
   [[ "$output" =~ "installing packages: firefox firefox-i18n-pt-br" ]]
 }
 
-@test "_install_firefox_repo installs firefox and firefox-i18n-pt-br" {
+@test "_install_firefox_repo installs firefox and firefox-i18n-pt-br on non-mint distros" {
   source /setup/scripts/apps/setup-browsers.sh
+  get_distro_id() { echo "lmde"; }
   install_packages() {
     echo "installing packages: $*"
     return 0
@@ -81,6 +82,18 @@
   run _install_firefox_repo
   [ "$status" -eq 0 ]
   [[ "$output" =~ "installing packages: firefox firefox-i18n-pt-br" ]]
+}
+
+@test "_install_firefox_repo installs firefox and firefox-locale-pt on Linux Mint" {
+  source /setup/scripts/apps/setup-browsers.sh
+  get_distro_id() { echo "linuxmint"; }
+  install_packages() {
+    echo "installing packages: $*"
+    return 0
+  }
+  run _install_firefox_repo
+  [ "$status" -eq 0 ]
+  [[ "$output" =~ "installing packages: firefox firefox-locale-pt" ]]
 }
 
 @test "_install_firefox skips on openSUSE Tumbleweed" {

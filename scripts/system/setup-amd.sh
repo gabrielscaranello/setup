@@ -112,11 +112,11 @@ _install_debian_amd_packages() {
 }
 
 _install_linuxmint_amd_packages() {
-  echo "Installing diagnostic and utility tools for AMD GPU on Linux Mint..."
-  install_packages mesa-vulkan-drivers libvulkan1 vainfo vulkan-tools 2> /dev/null || true
+  echo "Installing Mesa Vulkan, VA-API, and diagnostic tools for AMD GPU on Linux Mint..."
+  install_packages mesa-vulkan-drivers mesa-va-drivers libvulkan1 vainfo vulkan-tools
   if command -v dpkg > /dev/null 2>&1 && grep -q "i386" <<< "$(dpkg --print-foreign-architectures 2> /dev/null)"; then
     echo "Configuring 32-bit AMD graphics libraries on Linux Mint..."
-    install_packages mesa-vulkan-drivers:i386 2> /dev/null || true
+    install_packages mesa-vulkan-drivers:i386 mesa-va-drivers:i386 2> /dev/null || true
   fi
 }
 

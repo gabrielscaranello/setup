@@ -60,9 +60,9 @@ _configure_zram_tools() {
   echo "Configuring zram-tools in $default_file..."
 
   if [ -f "$default_file" ]; then
-    sudo sed -i 's/^#\?ALGO=.*/ALGO=zstd/' "$default_file" 2> /dev/null || true
-    sudo sed -i 's/^#\?PERCENT=.*/PERCENT=50/' "$default_file" 2> /dev/null || true
-    sudo sed -i 's/^#\?PRIORITY=.*/PRIORITY=100/' "$default_file" 2> /dev/null || true
+    sudo sed -i 's/^\(#[[:space:]]*\)\?ALGO=.*/ALGO=zstd/' "$default_file" 2> /dev/null || true
+    sudo sed -i 's/^\(#[[:space:]]*\)\?PERCENT=.*/PERCENT=50/' "$default_file" 2> /dev/null || true
+    sudo sed -i 's/^\(#[[:space:]]*\)\?PRIORITY=.*/PRIORITY=100/' "$default_file" 2> /dev/null || true
   else
     sudo mkdir -p /etc/default
     sudo tee "$default_file" > /dev/null << 'EOF'

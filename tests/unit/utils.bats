@@ -77,7 +77,7 @@ setup() {
   [ "$(_get_package_name "docker-compose" "dnf")" = "docker-compose-plugin" ]
   [ "$(_get_package_name "docker-compose" "pacman")" = "docker-compose" ]
 
-  [ "$(_get_package_name "docker-buildx" "apt")" = "" ]
+  [ "$(_get_package_name "docker-buildx" "apt")" = "docker-buildx" ]
   [ "$(_get_package_name "docker-buildx" "dnf")" = "docker-buildx-plugin" ]
   [ "$(_get_package_name "docker-buildx" "pacman")" = "docker-buildx" ]
 

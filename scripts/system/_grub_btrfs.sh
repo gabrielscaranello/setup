@@ -6,8 +6,8 @@
 GRUB_BTRFS_REPO_URL="https://github.com/Antynea/grub-btrfs.git"
 
 _install_grub_btrfs_dependencies() {
-  echo "Installing grub-btrfs dependencies (btrfs-progs, gawk, inotify-tools)..."
-  install_packages btrfs-progs gawk inotify-tools || true
+  echo "Installing grub-btrfs dependencies (btrfs-progs, gawk, inotify-tools, git, make)..."
+  install_packages btrfs-progs gawk inotify-tools git make || true
 }
 
 _install_grub_btrfs_arch() {

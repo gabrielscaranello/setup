@@ -136,10 +136,16 @@ EOF
   [ "$status" -eq 0 ]
   [[ "$output" =~ "apt called: install -y -t trixie-backports nvidia-driver firmware-misc-nonfree linux-headers-amd64 nvidia-smi nvidia-settings" ]]
 
+  ubuntu-drivers() {
+    echo "ubuntu-drivers called: $*"
+    return 0
+  }
   run _install_driver_packages "linuxmint"
   [ "$status" -eq 0 ]
   [[ "$output" =~ "Installing NVIDIA driver and utilities on Linux Mint..." ]]
-  [[ "$output" =~ "installed: nvidia-driver nvidia-smi nvidia-settings" ]]
+  [[ "$output" =~ "installed: ubuntu-drivers-common" ]]
+  [[ "$output" =~ "ubuntu-drivers called: install" ]]
+  [[ "$output" =~ "installed: nvidia-settings" ]]
 
   run _install_driver_packages "lmde"
   [ "$status" -eq 0 ]

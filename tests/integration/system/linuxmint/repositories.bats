@@ -36,5 +36,6 @@
   [ "$output" = "cinnamon" ]
 
   [ -f "/etc/apt/preferences.d/official-package-repositories.pref" ]
+  [ -f "/etc/apt/preferences.d/nosnap.pref" ]
   ! command -v snap > /dev/null 2>&1
 }

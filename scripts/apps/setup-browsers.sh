@@ -31,7 +31,11 @@ _install_firefox_opensuse_leap() {
 
 _install_firefox_repo() {
   echo "Installing Firefox from distribution repository..."
-  install_packages firefox firefox-i18n-pt-br 2> /dev/null || install_packages firefox
+  if is_distro "linuxmint"; then
+    install_packages firefox firefox-locale-pt 2> /dev/null || install_packages firefox
+  else
+    install_packages firefox firefox-i18n-pt-br 2> /dev/null || install_packages firefox
+  fi
 }
 
 _install_firefox() {

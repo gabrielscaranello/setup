@@ -27,8 +27,11 @@ _install_debian_driver() {
 
 _install_linuxmint_driver() {
   echo "Installing NVIDIA driver and utilities on Linux Mint..."
-  install_packages nvidia-driver nvidia-smi nvidia-settings 2> /dev/null \
-    || install_packages nvidia-driver 2> /dev/null || true
+  install_packages ubuntu-drivers-common
+  if command -v ubuntu-drivers > /dev/null 2>&1; then
+    sudo ubuntu-drivers install 2> /dev/null || sudo ubuntu-drivers autoinstall
+  fi
+  install_packages nvidia-settings || true
 }
 
 _install_fedora_driver() {
@@ -163,6 +166,9 @@ _configure_early_kms() {
         sudo mkinitcpio -P 2> /dev/null || true
       fi
     fi
+  elif [ "${MODPROBE_D_DIR:-/etc/modprobe.d}" = "/etc/modprobe.d" ] && command -v update-initramfs > /dev/null 2>&1; then
+    echo "Regenerating initramfs via update-initramfs..."
+    sudo update-initramfs -u 2> /dev/null || true
   fi
 }
 
