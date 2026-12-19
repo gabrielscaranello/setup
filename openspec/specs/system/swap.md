@@ -8,6 +8,27 @@ Optimizes Linux memory management for interactive desktop performance by tuning 
 
 ## Requirements
 
+### Requirement: Linux Mint Existing Swapfile Skip
+
+Linux Mint 27's installer natively provisions a swapfile during OS installation (and supports built-in Hibernation / Sleep Modes). To avoid redundant swap/ZRAM configuration or interfering with Mint's native setup:
+
+- On **Linux Mint (`linuxmint`)**: when an existing swapfile is detected (`_has_existing_swapfile` finds `/swapfile`, `/swap/swapfile`, or an active `file`-type swap via `swapon --show=TYPE --noheadings`), `_setup_swap` SHALL log a skip message and exit cleanly with code `0` without installing `zram-tools`, modifying sysctl, or creating another swapfile.
+- On **Linux Mint (`linuxmint`)** without an existing swapfile, or on any other supported distribution: `_setup_swap` SHALL proceed with normal sysctl, ZRAM, and swapfile provisioning.
+
+#### Scenario: Skipping swap setup on Linux Mint when a swapfile already exists
+
+- **GIVEN** current distribution is `linuxmint` and a swapfile already exists (`/swapfile`, `/swap/swapfile`, or active `file` swap)
+- **WHEN** `scripts/system/setup-swap.sh` executes
+- **THEN** it SHALL skip sysctl, ZRAM, and swapfile creation and exit with code `0`
+
+#### Scenario: Running swap setup on Linux Mint when no swapfile exists
+
+- **GIVEN** current distribution is `linuxmint` and no swapfile exists
+- **WHEN** `scripts/system/setup-swap.sh` executes
+- **THEN** it SHALL proceed with sysctl, ZRAM, and swapfile provisioning
+
+---
+
 ### Requirement: Sysctl Virtual Memory Tuning
 
 The script SHALL create `/etc/sysctl.d/00-custom.conf` and apply VM parameters immediately:
@@ -29,7 +50,7 @@ The script SHALL create `/etc/sysctl.d/00-custom.conf` and apply VM parameters i
 
 The script SHALL install the appropriate `zram` package and configure compressed RAM swap equal to half of total RAM (`RAM / 2`, compression `zstd`, priority `100`) based on `get_distro_id`:
 
-- **Debian (`debian`)**: SHALL configure `/etc/default/zramswap` with `ALGO=zstd`, `PERCENT=50`, `PRIORITY=100`, and restart `zramswap.service`.
+- **Debian (`debian`), Linux Mint (`linuxmint`), & LMDE (`lmde`)**: SHALL configure `/etc/default/zramswap` with `ALGO=zstd`, `PERCENT=50`, `PRIORITY=100`, and restart `zramswap.service`.
 - **Fedora (`fedora`), Arch Linux (`arch`) & openSUSE (`opensuse-leap`, `opensuse-tumbleweed`)**: SHALL configure `/etc/systemd/zram-generator.conf` under `[zram0]` (`zram-size = ram / 2`, `compression-algorithm = zstd`, `swap-priority = 100`), reload systemd daemon, and restart `systemd-zram-setup@zram0.service` / start `/dev/zram0`.
 
 #### Scenario: Running on Debian

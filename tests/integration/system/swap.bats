@@ -26,3 +26,17 @@ setup_file() {
   run bash /setup/scripts/system/setup-swap.sh
   [ "$status" -eq 0 ] || true
 }
+
+@test "setup-swap.sh skips cleanly on Linux Mint when a swapfile already exists" {
+  source /setup/scripts/_utils.sh
+  if ! is_distro linuxmint; then
+    skip "Test only runs on Linux Mint"
+  fi
+
+  local mock_swap
+  mock_swap="$(mktemp)"
+  SWAP_FILE="$mock_swap" run bash /setup/scripts/system/setup-swap.sh
+  rm -f "$mock_swap"
+  [ "$status" -eq 0 ]
+  [[ "$output" =~ "Skipping swap setup." ]]
+}

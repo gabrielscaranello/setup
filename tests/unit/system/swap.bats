@@ -252,3 +252,82 @@ CONF
   [ "$status" -eq 0 ]
   [[ "$output" =~ "generator-zram" ]]
 }
+
+@test "_has_existing_swapfile detects file on disk or active file-type swap" {
+  local tmp_swap
+  tmp_swap="$(mktemp)"
+  SWAP_FILE="$tmp_swap" run _has_existing_swapfile
+  rm -f "$tmp_swap"
+  [ "$status" -eq 0 ]
+
+  local active_swap
+  active_swap="$(mktemp)"
+  swapon() {
+    if [ "${1:-}" = "--show=NAME,TYPE" ]; then
+      echo "$active_swap file"
+      return 0
+    fi
+    return 1
+  }
+  SWAP_FILE="/nonexistent-swapfile" run _has_existing_swapfile
+  rm -f "$active_swap"
+  [ "$status" -eq 0 ]
+
+  swapon() {
+    if [ "${1:-}" = "--show=NAME,TYPE" ]; then
+      echo "/dev/sda2 partition"
+      return 0
+    fi
+    return 1
+  }
+  SWAP_FILE="/nonexistent-swapfile" run _has_existing_swapfile
+  [ "$status" -eq 1 ]
+
+  # Host-leaked swapfile path not present in container rootfs returns false
+  swapon() {
+    if [ "${1:-}" = "--show=NAME,TYPE" ]; then
+      echo "/nonexistent-host-swapfile file"
+      return 0
+    fi
+    return 1
+  }
+  SWAP_FILE="/nonexistent-swapfile" run _has_existing_swapfile
+  [ "$status" -eq 1 ]
+}
+
+@test "_setup_swap skips on linuxmint when a swapfile already exists" {
+  get_distro_id() { echo "linuxmint"; }
+  _has_existing_swapfile() { return 0; }
+  _configure_sysctl_vm_tuning() { echo "called sysctl"; }
+  _configure_zram() { echo "called zram"; }
+  _configure_swapfile() { echo "called swapfile"; }
+
+  run _setup_swap
+  [ "$status" -eq 0 ]
+  [[ "$output" =~ "Skipping swap setup." ]]
+  [[ ! "$output" =~ "called sysctl" ]]
+  [[ ! "$output" =~ "called zram" ]]
+  [[ ! "$output" =~ "called swapfile" ]]
+}
+
+@test "_setup_swap runs normally on linuxmint when no swapfile exists and on other distros" {
+  _configure_sysctl_vm_tuning() { echo "called sysctl"; }
+  _configure_zram() { echo "called zram"; }
+  _configure_swapfile() { echo "called swapfile"; }
+
+  get_distro_id() { echo "linuxmint"; }
+  _has_existing_swapfile() { return 1; }
+  run _setup_swap
+  [ "$status" -eq 0 ]
+  [[ "$output" =~ "called sysctl" ]]
+  [[ "$output" =~ "called zram" ]]
+  [[ "$output" =~ "called swapfile" ]]
+
+  get_distro_id() { echo "debian"; }
+  _has_existing_swapfile() { return 0; }
+  run _setup_swap
+  [ "$status" -eq 0 ]
+  [[ "$output" =~ "called sysctl" ]]
+  [[ "$output" =~ "called zram" ]]
+  [[ "$output" =~ "called swapfile" ]]
+}

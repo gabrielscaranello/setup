@@ -178,7 +178,28 @@ _configure_swapfile() {
   echo "Swapfile $swap_file configured successfully."
 }
 
+_has_existing_swapfile() {
+  local swap_file="${SWAP_FILE:-/swapfile}"
+  if [ -f "$swap_file" ] || [ -f "/swap/swapfile" ]; then
+    return 0
+  fi
+
+  local name type
+  while read -r name type; do
+    if [ "$type" = "file" ] && [ -n "$name" ] && [ -f "$name" ]; then
+      return 0
+    fi
+  done < <(swapon --show=NAME,TYPE --noheadings 2> /dev/null || true)
+
+  return 1
+}
+
 _setup_swap() {
+  if is_distro "linuxmint" && _has_existing_swapfile; then
+    echo "Linux Mint already has an existing swapfile configured. Skipping swap setup."
+    return 0
+  fi
+
   _configure_sysctl_vm_tuning
   _configure_zram
   _configure_swapfile
