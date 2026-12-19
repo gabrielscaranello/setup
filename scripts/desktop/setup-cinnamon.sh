@@ -48,10 +48,26 @@ _configure_cinnamon_terminal() {
 _configure_cinnamon_keybindings() {
   echo "Configuring Cinnamon keyboard shortcuts..."
   if command -v gsettings > /dev/null 2>&1; then
+    local flameshot_cmd="sh -c 'case \$XDG_SESSION_TYPE in wayland) exec env QT_QPA_PLATFORM=wayland flameshot gui;; *) exec flameshot gui;; esac'"
     gsettings_exec set org.cinnamon.desktop.keybindings custom-list "['__dummy__', 'custom0']" 2> /dev/null || true
     gsettings_exec set org.cinnamon.desktop.keybindings.custom-keybinding:/org/cinnamon/desktop/keybindings/custom-keybindings/custom0/ name "flameshot" 2> /dev/null || true
-    gsettings_exec set org.cinnamon.desktop.keybindings.custom-keybinding:/org/cinnamon/desktop/keybindings/custom-keybindings/custom0/ command "flameshot gui" 2> /dev/null || true
+    gsettings_exec set org.cinnamon.desktop.keybindings.custom-keybinding:/org/cinnamon/desktop/keybindings/custom-keybindings/custom0/ command "$flameshot_cmd" 2> /dev/null || true
     gsettings_exec set org.cinnamon.desktop.keybindings.custom-keybinding:/org/cinnamon/desktop/keybindings/custom-keybindings/custom0/ binding "['<Primary><Super>s', '<Shift><Super>s', 'Print']" 2> /dev/null || true
+  fi
+}
+
+_configure_cinnamon_gestures() {
+  if ! is_distro "linuxmint"; then
+    return 0
+  fi
+
+  # Cinnamon 6.8 (Linux Mint 27) uses ::follow for one-to-one animated gestures
+  if command -v gsettings > /dev/null 2>&1; then
+    echo "Enabling Cinnamon 6.8 one-to-one animated gestures..."
+    gsettings_exec set org.cinnamon.gestures swipe-left-3 'WORKSPACE_NEXT::follow' 2> /dev/null || true
+    gsettings_exec set org.cinnamon.gestures swipe-right-3 'WORKSPACE_PREVIOUS::follow' 2> /dev/null || true
+    gsettings_exec set org.cinnamon.gestures swipe-down-3 'TOGGLE_OVERVIEW::follow' 2> /dev/null || true
+    gsettings_exec set org.cinnamon.gestures swipe-up-3 'TOGGLE_EXPO::follow' 2> /dev/null || true
   fi
 }
 
@@ -118,6 +134,7 @@ main() {
   _configure_cinnamon_interface
   _configure_cinnamon_terminal
   _configure_cinnamon_keybindings
+  _configure_cinnamon_gestures
   _configure_nemo
   configure_cinnamon_favorite_apps
 

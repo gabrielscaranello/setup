@@ -88,7 +88,7 @@ teardown() {
   [[ "$output" =~ "gsettings: set org.cinnamon.desktop.default-applications.terminal exec x-terminal-emulator" ]]
 }
 
-@test "_configure_cinnamon_keybindings sets flameshot custom shortcuts" {
+@test "_configure_cinnamon_keybindings sets session-aware flameshot custom shortcuts" {
   gsettings_exec() {
     echo "gsettings: $*"
     return 0
@@ -102,7 +102,39 @@ teardown() {
   [ "$status" -eq 0 ]
   [[ "$output" =~ "custom-list ['__dummy__', 'custom0']" ]]
   [[ "$output" =~ "flameshot" ]]
+  [[ "$output" =~ "QT_QPA_PLATFORM=wayland flameshot gui" ]]
   [[ "$output" =~ "flameshot gui" ]]
+}
+
+@test "_configure_cinnamon_gestures enables ::follow one-to-one gestures on linuxmint" {
+  is_distro() { [ "${1:-}" = "linuxmint" ]; }
+  gsettings_exec() {
+    echo "gsettings: $*"
+    return 0
+  }
+  command() {
+    if [ "${1:-}" = "-v" ] && [ "${2:-}" = "gsettings" ]; then return 0; fi
+    builtin command "$@"
+  }
+
+  run _configure_cinnamon_gestures
+  [ "$status" -eq 0 ]
+  [[ "$output" =~ "gsettings: set org.cinnamon.gestures swipe-left-3 WORKSPACE_NEXT::follow" ]]
+  [[ "$output" =~ "gsettings: set org.cinnamon.gestures swipe-right-3 WORKSPACE_PREVIOUS::follow" ]]
+  [[ "$output" =~ "gsettings: set org.cinnamon.gestures swipe-down-3 TOGGLE_OVERVIEW::follow" ]]
+  [[ "$output" =~ "gsettings: set org.cinnamon.gestures swipe-up-3 TOGGLE_EXPO::follow" ]]
+}
+
+@test "_configure_cinnamon_gestures skips on non-linuxmint distros such as lmde" {
+  is_distro() { return 1; }
+  gsettings_exec() {
+    echo "gsettings: $*"
+    return 0
+  }
+
+  run _configure_cinnamon_gestures
+  [ "$status" -eq 0 ]
+  [[ ! "$output" =~ "gsettings:" ]]
 }
 
 @test "_configure_nemo sets icon-view, show-hidden-files, iso date and hides desktop volumes" {
@@ -183,6 +215,7 @@ teardown() {
   _configure_cinnamon_interface() { echo "configured interface"; }
   _configure_cinnamon_terminal() { echo "configured terminal"; }
   _configure_cinnamon_keybindings() { echo "configured keybindings"; }
+  _configure_cinnamon_gestures() { echo "configured gestures"; }
   _configure_nemo() { echo "configured nemo"; }
   _copy_cinnamon_config() { echo "copied config"; }
   _load_cinnamon_dconf() { echo "loaded dconf"; }
@@ -195,6 +228,7 @@ teardown() {
   [[ "$output" =~ "configured interface" ]]
   [[ "$output" =~ "configured terminal" ]]
   [[ "$output" =~ "configured keybindings" ]]
+  [[ "$output" =~ "configured gestures" ]]
   [[ "$output" =~ "configured nemo" ]]
   [[ "$output" =~ "setup-cinnamon complete" ]]
 }

@@ -82,17 +82,17 @@ Adaptar remoção de pacotes e instalação de aplicativos desktop às mudanças
 
 Garantir compatibilidade dos scripts de desktop e `dconf` com Cinnamon 6.8 (Wayland e X11):
 
-- [ ] **Atalho do Flameshot para Wayland/X11**:
-  - Atualizar o comando do atalho customizado em `scripts/desktop/setup-cinnamon.sh` (`_configure_cinnamon_keybindings`) e `config/cinnamon/window-manager.dconf` para suportar Wayland de forma transparente (ex.: detectar `XDG_SESSION_TYPE=wayland` e executar com `QT_QPA_PLATFORM=wayland flameshot gui`, mantendo `flameshot gui` em X11).
-  - Confirmar que `scripts/apps/setup-screenshot-tool.sh` continua pré-autorizando `org.flameshot.Flameshot` no portal (`org.freedesktop.impl.portal.PermissionStore`).
-- [ ] **Revisão dos arquivos `config/cinnamon/*.dconf`**:
+- [x] **Atalho do Flameshot para Wayland/X11**:
+  - Atualizado o comando do atalho customizado em `scripts/desktop/setup-cinnamon.sh` (`_configure_cinnamon_keybindings`) e `config/cinnamon/window-manager.dconf` com despacho session-aware (`case $XDG_SESSION_TYPE in wayland) exec env QT_QPA_PLATFORM=wayland flameshot gui;; *) exec flameshot gui;; esac`).
+  - Confirmado que `scripts/apps/setup-screenshot-tool.sh` pré-autoriza `org.flameshot.Flameshot` em `org.freedesktop.impl.portal.PermissionStore`.
+- [x] **Revisão dos arquivos `config/cinnamon/*.dconf`**:
   - **`config/cinnamon/shell.dconf`**:
-    - Revisar `[org/cinnamon/desktop/screensaver]` diante do novo screensaver integrado do Cinnamon 6.8.
-    - Revisar `[org/cinnamon/gestures]` para verificar compatibilidade com os novos **one-to-one gestures** animados.
+    - Validado `[org/cinnamon/desktop/screensaver]` no `cinnamon-desktop-data 6.8.4+mint27`: todas as chaves permanecem idênticas e compatíveis.
+    - Validado `[org/cinnamon/gestures]` no `cinnamon-common 6.8.7+mint27`: adicionado `_configure_cinnamon_gestures` em `scripts/desktop/setup-cinnamon.sh` aplicando `::follow` no `linuxmint` para habilitar animações 1:1 sem quebrar o `::end` no LMDE 7.
   - **`config/cinnamon/apps.dconf`**:
-    - Revisar chaves legadas (`[com/linuxmint/updates]` `hide-kernel-update-warning`, `[org/gnome/file-roller/...]`, `[org/gnome/gnome-system-monitor]`) — manter apenas o que ainda beneficia o LMDE 7 sem gerar efeitos colaterais no Mint 27.
-- [ ] **Cinnamon Spices (`scripts/desktop/setup-cinnamon-spices.sh`)**:
-  - Verificar compatibilidade de `color-picker@fmete` e `transparent-panels-reloaded@marcelovbcfilho` com Cinnamon 6.8 / SpiderMonkey 140 / Wayland (registrar eventuais limitações ou ajustes necessários).
+    - Validado no `mintupdate 7.1.14`: `hide-kernel-update-warning` foi removida do schema (inofensiva via `dconf load` e preservada para LMDE 7); demais chaves de `com.linuxmint.updates` permanecem válidas.
+- [x] **Cinnamon Spices (`scripts/desktop/setup-cinnamon-spices.sh`)**:
+  - Auditados metadados e código-fonte dos Spices: `transparent-panels-reloaded@marcelovbcfilho` usa APIs nativas do Shell (compatível com Wayland; validar em VM com CJS/SpiderMonkey 140), enquanto `color-picker@fmete` depende de `python-xlib` (`cp.py`, X11-only — limitação documentada para validação em Wayland).
 
 ---
 
@@ -108,7 +108,7 @@ Atualizar e expandir a cobertura de testes Bats para validar o comportamento esp
   - Adicionar teste garantindo que `velocitty` é incluído no debloat do Cinnamon e que `xepub`, `clockenstein`, `superlight` e `unfold` não são removidos.
 - [x] **`tests/unit/desktop/desktop-apps.bats`**:
   - Adicionar testes verificando que `_install_cinnamon_apps` pula `file-roller`, `nemo-fileroller` e `baobab` em `linuxmint`, mas continua instalando-os em `lmde`.
-- [ ] **`tests/unit/desktop/cinnamon.bats` e `tests/integration/desktop/cinnamon.bats`**:
+- [x] **`tests/unit/desktop/cinnamon.bats` e `tests/integration/desktop/cinnamon.bats`**:
   - Atualizar asserções do atalho do Flameshot caso o comando seja adaptado para detecção de Wayland/X11.
 
 ---

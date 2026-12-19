@@ -45,6 +45,10 @@ teardown() {
   [ "$status" -eq 0 ]
   [[ "$output" =~ "true" ]]
 
+  run dconf_exec read /org/cinnamon/desktop/keybindings/custom-keybindings/custom0/command
+  [ "$status" -eq 0 ]
+  [[ "$output" =~ "QT_QPA_PLATFORM=wayland flameshot gui" ]]
+
   run dconf_exec read /org/nemo/preferences/default-folder-viewer
   [ "$status" -eq 0 ]
   [[ "$output" =~ "icon-view" ]]
