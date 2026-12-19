@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Removes unused default packages, redundant applications, legacy utilities, and distro bloatware on **Debian 13**, **Fedora 45**, **openSUSE Leap 16.1 / Tumbleweed**, and **Linux Mint**, tailored specifically to the active Desktop Environment (**GNOME**, **KDE Plasma**, or **Cinnamon**).
+Removes unused default packages, redundant applications, legacy utilities, and distro bloatware on **Debian 13**, **Fedora 45**, **openSUSE Leap 16.1 / Tumbleweed**, **Linux Mint 27 ("Adrien")**, and **LMDE 7**, tailored specifically to the active Desktop Environment (**GNOME**, **KDE Plasma**, or **Cinnamon**).
 
 On **Arch Linux**, this module gracefully bypasses package removal because Arch installations are user-composed and inherently minimal.
 
@@ -131,14 +131,17 @@ When the detected Desktop Environment is `plasma`, the script SHALL remove redun
 When the detected Desktop Environment is `cinnamon`, the script SHALL remove redundant Cinnamon and Linux Mint pre-installed software:
 
 - **Audio & Video**: `celluloid`, `hypnotix`, `rhythmbox` (replaced by VLC).
+- **Terminals**: `velocitty` (Linux Mint 27 default terminal), `gnome-terminal` (LMDE 7 / legacy Mint) — replaced by Kitty.
 - **Communication & Chat**: `mintchat`, `thunderbird` (replaced by Telegram / Discord).
-- **Redundant Utilities**: `sticky`, `thingy`, `simple-scan`.
+- **Redundant Utilities**: `sticky`, `thingy`, `simple-scan`, `neovim*` (replaced by source-built Neovim).
+- **Preservation Guard (Linux Mint 27 XApps)**: `xepub`, `clockenstein`, `superlight`, and `unfold` SHALL be preserved and NOT removed.
 
 #### Scenario: Running debloat under Cinnamon
 
 - **GIVEN** active desktop environment is `cinnamon`
 - **WHEN** `scripts/system/setup-debloat.sh` executes
-- **THEN** Celluloid, Hypnotix, Mintchat, Rhythmbox, Sticky, Thingy, Thunderbird, and Simple Scan SHALL be removed
+- **THEN** Celluloid, Velocitty, GNOME Terminal, Hypnotix, Mintchat, Rhythmbox, Sticky, Thingy, Thunderbird, and Simple Scan SHALL be removed
+- **AND** `xepub`, `clockenstein`, `superlight`, and `unfold` SHALL remain untouched
 
 ---
 

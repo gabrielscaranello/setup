@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Configures desktop preferences, theme integration, keyboard shortcuts, and file manager settings for the **Cinnamon** desktop environment (primarily on Linux Mint and LMDE), ensuring a cohesive dark-mode developer experience.
+Configures desktop preferences, theme integration, keyboard shortcuts, and file manager settings for the **Cinnamon** desktop environment (Cinnamon 6.8+ with Wayland and X11 support on **Linux Mint 27** and **LMDE 7**), ensuring a cohesive dark-mode developer experience.
 
 ---
 
@@ -69,13 +69,13 @@ The script SHALL configure the default terminal emulator for Cinnamon:
 
 The script SHALL register custom keybindings for developer productivity:
 
-- Configure custom shortcut for Flameshot GUI screenshot tool (`<Primary><Super>s`, `<Shift><Super>s`, `Print`).
+- Configure custom shortcut for Flameshot GUI screenshot tool (`<Primary><Super>s`, `<Shift><Super>s`, `Print`) using a session-aware command that works on both **Wayland** (`QT_QPA_PLATFORM=wayland flameshot gui` when `XDG_SESSION_TYPE=wayland`) and **X11** (`flameshot gui`).
 
 #### Scenario: Configuring Flameshot keybinding
 
-- **GIVEN** Cinnamon environment
+- **GIVEN** Cinnamon environment (Wayland or X11)
 - **WHEN** `_configure_cinnamon_keybindings` executes
-- **THEN** custom shortcut for `flameshot gui` SHALL be registered in `org.cinnamon.desktop.keybindings`
+- **THEN** custom shortcut for `flameshot` SHALL be registered in `org.cinnamon.desktop.keybindings` with session-aware Wayland/X11 invocation for `flameshot gui`
 
 ---
 
@@ -118,12 +118,12 @@ The script SHALL load Cinnamon desktop dconf preferences from modular configurat
 - `interface.dconf`: Configures interface fonts, clock settings, accessibility, and portal preferences.
 - `gtk.dconf`: Configures GTK file-chooser sorting, path-bar location mode, and menu icons.
 - `peripherals.dconf`: Configures mouse/touchpad flat acceleration profile, keyboard repeat rate/delay, accessibility, and Bluetooth power manager.
-- `window-manager.dconf`: Configures titlebar buttons (`:close`), middle-click minimization, Flameshot shortcut (`<Primary><Super>s`, `<Shift><Super>s`, `Print`), workspace switching, and Muffin window placement/tiling.
+- `window-manager.dconf`: Configures titlebar buttons (`:close`), middle-click minimization, session-aware Flameshot shortcut for Wayland/X11 (`<Primary><Super>s`, `<Shift><Super>s`, `Print`), workspace switching, and Muffin window placement/tiling.
 - `night-light.dconf`: Configures night light schedule (`4700K`) and power management/sleep timeouts.
 - `privacy.dconf`: Configures privacy settings (disabling recent files history).
 - `nemo.dconf`: Configures Nemo file manager (icon-view, show hidden files, ISO dates, hiding desktop volume icons).
-- `shell.dconf`: Configures Cinnamon panels (height `36px`), zone icon sizes, applet layout, coverflow alt-tab switcher, hot corners, gestures, notifications, screensaver, and silent sound theme.
-- `apps.dconf`: Configures Linux Mint update manager, default calculator, Xed editor plugins, and system monitor.
+- `shell.dconf`: Configures Cinnamon panels (height `36px`), zone icon sizes, applet layout, coverflow alt-tab switcher, hot corners, gestures (compatible with Cinnamon 6.8 one-to-one gestures), notifications, built-in screensaver preferences, and silent sound theme.
+- `apps.dconf`: Configures Linux Mint update manager, default calculator, Xed editor plugins, Warpinator, and legacy LMDE utilities.
 
 #### Scenario: Loading Cinnamon modular dconf preferences
 

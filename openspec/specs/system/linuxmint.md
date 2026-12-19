@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Defines distribution identification, package manager abstraction, system repository integration, no-snap preservation, desktop environment discovery (Cinnamon), and core system provisioning for **Linux Mint** (Ubuntu LTS base).
+Defines distribution identification, package manager abstraction, system repository integration, no-snap preservation, desktop environment discovery (Cinnamon 6.8+ on Wayland and X11), and core system provisioning for **Linux Mint 27 ("Adrien")** (Ubuntu 26.04 LTS `resolute` base).
 
 This specification establishes Linux Mint as a first-class supported distribution in the setup catalog, following the project's modular conventions, SOLID design principles, and idempotent execution requirements.
 
@@ -96,10 +96,23 @@ The desktop detection utility (`scripts/utils/_desktop.sh`) SHALL identify **Cin
 
 Third-party repositories and developer tooling for Linux Mint SHALL align with Mint's package architecture:
 
-- Docker CE repository SHALL use the upstream Ubuntu suite (`noble` on Mint 22.x).
+- `get_linuxmint_base_codename` in `scripts/system/linuxmint/_repositories.sh` SHALL resolve `UBUNTU_CODENAME` from `os-release` (`resolute` on Linux Mint 27 "Adrien"), falling back to `VERSION_CODENAME` and ultimately `resolute` when unset.
+- Upstream Ubuntu-suite repositories SHALL use the resolved Ubuntu codename (`resolute` on Linux Mint 27).
 - Visual Studio Code SHALL be configured via Microsoft's official APT repository.
 - Papirus icon theme and `papirus-folders` SHALL be provisioned natively via APT or upstream script.
 - The system update step (`upgrade_system`) SHALL refresh `apt update -qq` and perform `apt upgrade -y`.
+
+#### Scenario: Resolving upstream Ubuntu codename on Linux Mint 27 ("Adrien")
+
+- **GIVEN** `/etc/os-release` with `ID=linuxmint`, `VERSION_CODENAME=adrien`, and `UBUNTU_CODENAME=resolute`
+- **WHEN** `get_linuxmint_base_codename` is executed
+- **THEN** it SHALL output `resolute` and return `0`
+
+#### Scenario: Fallback codename when os-release lacks codename fields
+
+- **GIVEN** `/etc/os-release` with `ID=linuxmint` and no `UBUNTU_CODENAME` or `VERSION_CODENAME`
+- **WHEN** `get_linuxmint_base_codename` is executed
+- **THEN** it SHALL fall back to `resolute` and return `0`
 
 #### Scenario: System upgrade on Linux Mint
 

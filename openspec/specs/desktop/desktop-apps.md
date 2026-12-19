@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Installs the canonical, native desktop applications corresponding to the active Desktop Environment (**KDE Plasma** or **GNOME**) across supported distributions (**Debian 13**, **Fedora 45**, **Arch Linux**, and **openSUSE Leap 16.1 / Tumbleweed**). The suite provides file management, quick-look previewing, archive management, document/image viewing, text editing, calculator, system diagnostics, and disk management tailored to the visual toolkit of the active session.
+Installs the canonical, native desktop applications corresponding to the active Desktop Environment (**KDE Plasma**, **GNOME**, or **Cinnamon**) across supported distributions (**Debian 13**, **Linux Mint 27**, **LMDE 7**, **Fedora 45**, **Arch Linux**, and **openSUSE Leap 16.1 / Tumbleweed**). The suite provides file management, quick-look previewing, archive management, document/image viewing, text editing, calculator, system diagnostics, and disk management tailored to the visual toolkit of the active session.
 
 ---
 
@@ -14,7 +14,8 @@ The script SHALL inspect the current desktop environment using `get_desktop_envi
 
 - When `plasma`: SHALL install the curated KDE Plasma application suite via `_install_plasma_apps`.
 - When `gnome`: SHALL install the curated GNOME application suite via `_install_gnome_apps`.
-- When `unknown` and interactive (`[ -t 0 ]`): SHALL prompt the user to select between KDE Plasma and GNOME, persist the choice via `save_desktop_environment`, and proceed with installation.
+- When `cinnamon`: SHALL install the curated Cinnamon application suite via `_install_cinnamon_apps`.
+- When `unknown` and interactive (`[ -t 0 ]`): SHALL prompt the user to select between KDE Plasma, GNOME, and Cinnamon, persist the choice via `save_desktop_environment`, and proceed with installation.
 - When `unknown` and non-interactive: SHALL report an informative message and exit cleanly with code 0 without attempting desktop-specific package installation.
 - When desktop environment is resolved: SHALL persist the environment via `save_desktop_environment`.
 
@@ -102,6 +103,28 @@ When the detected environment is `gnome`, the script SHALL install the following
 
 ---
 
+### Requirement: Cinnamon Application Suite Installation
+
+When the detected environment is `cinnamon`, the script SHALL adapt the installed utilities to the distribution via `_install_cinnamon_apps`:
+
+- On **Linux Mint (`linuxmint`)**: Linux Mint 27 ("Adrien") ships native **Unfold** (archive manager) and **Superlight** (system monitor with storage disk-usage view). Therefore, the script SHALL install `gnome-calculator`, `gnome-disk-utility`, and `vlc` via `install_packages`, and SHALL NOT install `file-roller`, `nemo-fileroller`, or `baobab`.
+- On **LMDE (`lmde`) and other Cinnamon distributions**: The script SHALL install `file-roller`, `nemo-fileroller`, `gnome-calculator`, `gnome-disk-utility`, `baobab`, and `vlc` via `install_packages`.
+
+#### Scenario: Installing Cinnamon suite on Linux Mint 27
+
+- **GIVEN** `cinnamon` environment active on `linuxmint`
+- **WHEN** `_install_cinnamon_apps` executes
+- **THEN** `gnome-calculator`, `gnome-disk-utility`, and `vlc` SHALL be installed via `install_packages`
+- **AND** `file-roller`, `nemo-fileroller`, and `baobab` SHALL NOT be installed (preserving native Unfold and Superlight)
+
+#### Scenario: Installing Cinnamon suite on LMDE
+
+- **GIVEN** `cinnamon` environment active on `lmde`
+- **WHEN** `_install_cinnamon_apps` executes
+- **THEN** `file-roller`, `nemo-fileroller`, `gnome-calculator`, `gnome-disk-utility`, `baobab`, and `vlc` SHALL be installed via `install_packages`
+
+---
+
 ### Requirement: Idempotency and Script Structure Contract
 
 The script SHALL adhere to the project coding standard:
@@ -111,6 +134,7 @@ The script SHALL adhere to the project coding standard:
 - Separates concerns into private functions:
   - `_install_plasma_apps`
   - `_install_gnome_apps`
+  - `_install_cinnamon_apps`
 - Exposes an execution guard (`if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then main "$@"; fi`) to permit sourcing in Bats unit tests without automatic execution.
 
 #### Scenario: Re-executing setup

@@ -17,7 +17,7 @@ The test harness SHALL provide containerized test environments for all supported
 - Fedora 45 (`tests/docker/fedora.Dockerfile`)
 - openSUSE Leap 16.1 (`tests/docker/opensuse.Dockerfile`)
 - openSUSE Tumbleweed (`tests/docker/tumbleweed.Dockerfile`)
-- Linux Mint 22.x (`tests/docker/linuxmint.Dockerfile`)
+- Linux Mint 27 Adrien (`tests/docker/linuxmint.Dockerfile`)
 - LMDE 7 Gigi (`tests/docker/lmde.Dockerfile`)
 
 #### Scenario: Running full integration test suite across all supported distributions
