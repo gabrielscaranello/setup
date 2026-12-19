@@ -49,18 +49,27 @@ The script SHALL determine the installation mechanism for Google Chrome based on
 
 ### Requirement: Firefox Distribution Packaging Strategy
 
-The script SHALL install modern Firefox using distribution-native packaging on Arch Linux and Fedora, official Mozilla APT repository on Debian, and Mozilla OBS repository on openSUSE Leap, while skipping Firefox installation on openSUSE Tumbleweed where it is already the default browser:
+The script SHALL install modern Firefox using distribution-native packaging on Arch Linux, Fedora, Linux Mint, and LMDE (without adding external Mozilla repositories), official Mozilla APT repository on Debian, and Mozilla OBS repository on openSUSE Leap, while skipping Firefox installation on openSUSE Tumbleweed where it is already the default browser:
 
-- **Arch Linux (`arch`) & Fedora (`fedora`)**: SHALL install `firefox` and `firefox-i18n-pt-br` directly from repositories.
+- **Arch Linux (`arch`), Fedora (`fedora`), & LMDE (`lmde`)**: SHALL install `firefox` and `firefox-i18n-pt-br` directly from distribution repositories.
+- **Linux Mint (`linuxmint`)**: SHALL install `firefox` and `firefox-locale-pt` directly from Linux Mint's native repository (`packages.linuxmint.com`, with fallback to `firefox`) without configuring an external Mozilla repository.
 - **Debian (`debian`)**: SHALL purge `firefox-esr`, configure the official `packages.mozilla.org` APT repository with keyring and pinning priority 1000, and install `firefox` and `firefox-i18n-pt-br`.
 - **openSUSE Tumbleweed (`opensuse-tumbleweed`)**: SHALL skip Firefox installation with an informational message because Firefox is default.
 - **openSUSE Leap (`opensuse-leap`, `opensuse`)**: SHALL remove `firefox-esr` / `MozillaFirefox-esr` if present, configure the official openSUSE Mozilla repository (`add_opensuse_mozilla_repo`), and install `firefox` and `firefox-i18n-pt-br` (`MozillaFirefox` and `MozillaFirefox-translations-common`).
 
-#### Scenario: Running on Fedora or Arch Linux
+#### Scenario: Running on Linux Mint
 
-- **GIVEN** a Fedora or Arch Linux system (`get_distro_id` returns `fedora` or `arch`)
+- **GIVEN** a Linux Mint system (`get_distro_id` returns `linuxmint`)
+- **WHEN** `scripts/apps/setup-browsers.sh` runs
+- **THEN** `firefox` and `firefox-locale-pt` SHALL be installed directly from Linux Mint's native repository via `install_packages`
+- **AND** `add_debian_mozilla_repo` SHALL NOT be invoked
+
+#### Scenario: Running on Fedora, Arch Linux, or LMDE
+
+- **GIVEN** a Fedora, Arch Linux, or LMDE system (`get_distro_id` returns `fedora`, `arch`, or `lmde`)
 - **WHEN** `scripts/apps/setup-browsers.sh` runs
 - **THEN** `firefox` and `firefox-i18n-pt-br` SHALL be installed directly via `install_packages`
+- **AND** `add_debian_mozilla_repo` SHALL NOT be invoked
 
 #### Scenario: Running on openSUSE Tumbleweed
 
