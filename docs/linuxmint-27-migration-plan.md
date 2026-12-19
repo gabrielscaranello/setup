@@ -117,11 +117,11 @@ Atualizar e expandir a cobertura de testes Bats para validar o comportamento esp
 
 Sincronizar toda a documentação do repositório (incluindo arquivos protegidos previamente aprovados):
 
-- [ ] **`README.md` e `README-pt-br.md`**:
+- [x] **`README.md` e `README-pt-br.md`**:
   - Atualizar a tabela de distribuições suportadas de `Linux Mint 22.x` para `Linux Mint 27 (Adrien)`.
-- [ ] **`AGENTS.md`** _(aprovado pelo mantenedor)_:
+- [x] **`AGENTS.md`** _(aprovado pelo mantenedor)_:
   - Atualizar versão suportada na lista inicial (`Linux Mint 27 (Adrien)`) e exemplo de `get_linuxmint_base_codename` (`resolute`, etc.).
-- [ ] **`CONTRIBUTING.md`** _(aprovado pelo mantenedor)_:
+- [x] **`CONTRIBUTING.md`** _(aprovado pelo mantenedor)_:
   - Atualizar versão suportada de `Linux Mint 22.x` para `Linux Mint 27 (Adrien)`.
 
 ---

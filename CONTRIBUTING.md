@@ -103,7 +103,7 @@ fi
 
 - Target distributions:
   - **Debian 13 (Trixie)** (`apt`)
-  - **Linux Mint 22.x** (`apt`)
+  - **Linux Mint 27 (Adrien)** (`apt`)
   - **LMDE 7 (Gigi)** (`apt`)
   - **Fedora 45** (`dnf`)
   - **Arch Linux** (`pacman` / Rolling)

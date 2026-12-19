@@ -12,7 +12,7 @@ For script conventions, repository layout, developer contribution guides, and in
 This repository provides automated, modular, and idempotent bash setup scripts for configuring a Linux desktop development environment across supported distributions:
 
 - **Debian 13 (Trixie)** (`apt`)
-- **Linux Mint 22.x** (`apt`)
+- **Linux Mint 27 (Adrien)** (`apt`)
 - **LMDE 7 (Gigi)** (`apt`)
 - **Fedora 45** (`dnf`)
 - **Arch Linux** (`pacman` / Rolling release)
@@ -86,7 +86,7 @@ Third-party repository configurations and hardware primitives must reside in the
   - `add_debian_mozilla_repo`: Idempotently imports Mozilla GPG key, adds source, and sets APT pinning priority.
   - `add_debian_nonfree_repo`: Idempotently enables contrib, non-free, and non-free-firmware components.
 - **Linux Mint (`scripts/system/linuxmint/_repositories.sh`)**:
-  - `get_linuxmint_base_codename`: Resolves upstream Ubuntu base codename (`noble`, etc.) from os-release.
+  - `get_linuxmint_base_codename`: Resolves upstream Ubuntu base codename (`resolute`, etc.) from os-release.
 - **Fedora (`scripts/system/fedora/_repositories.sh`)**:
   - `add_fedora_docker_repo`: Idempotently adds Docker CE DNF repository.
   - `add_fedora_vscode_repo`: Idempotently adds Microsoft Visual Studio Code DNF repository.

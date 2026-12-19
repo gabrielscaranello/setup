@@ -46,7 +46,7 @@ Este projeto nasceu para unificar e centralizar diversos repositórios isolados 
 | Distribuição                 | Gerenciador de Pacotes | Ambientes Gráficos (DE) | Runner Dedicado                                                              |
 | :--------------------------- | :--------------------- | :---------------------- | :--------------------------------------------------------------------------- |
 | **Debian 13 (Trixie)**       | `apt`                  | GNOME, KDE Plasma       | `runners/debian.sh` (`./main.sh debian`)                                     |
-| **Linux Mint 22.x**          | `apt`                  | Cinnamon                | `runners/linuxmint.sh` (`./main.sh linuxmint`)                               |
+| **Linux Mint 27 (Adrien)**   | `apt`                  | Cinnamon                | `runners/linuxmint.sh` (`./main.sh linuxmint`)                               |
 | **LMDE 7 (Gigi)**            | `apt`                  | Cinnamon                | `runners/lmde.sh` (`./main.sh lmde`)                                         |
 | **Fedora 45**                | `dnf`                  | GNOME, KDE Plasma       | `runners/fedora.sh` (`./main.sh fedora`)                                     |
 | **Arch Linux**               | `pacman`               | GNOME, KDE Plasma       | `runners/arch.sh` (`./main.sh arch`)                                         |
