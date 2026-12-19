@@ -33,11 +33,18 @@ The script SHALL inspect the current desktop environment using `get_desktop_envi
 - **THEN** GNOME application suite SHALL be installed
 - **AND** desktop environment SHALL be persisted via `save_desktop_environment`
 
+#### Scenario: Running under Cinnamon
+
+- **GIVEN** active desktop environment is `cinnamon` (`get_desktop_environment` returns `cinnamon`)
+- **WHEN** `scripts/desktop/setup-desktop-apps.sh` executes
+- **THEN** Cinnamon application suite SHALL be installed via `_install_cinnamon_apps`
+- **AND** desktop environment SHALL be persisted via `save_desktop_environment`
+
 #### Scenario: Running under unknown environment interactively
 
 - **GIVEN** desktop environment is `unknown` and running in an interactive terminal
 - **WHEN** `scripts/desktop/setup-desktop-apps.sh` executes
-- **THEN** an interactive prompt SHALL prompt the user to choose Plasma or GNOME
+- **THEN** an interactive prompt SHALL prompt the user to choose KDE Plasma, GNOME, or Cinnamon
 - **AND** the selection SHALL be saved via `save_desktop_environment` and the chosen application suite installed
 
 #### Scenario: Running under unknown or headless environment non-interactively

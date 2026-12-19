@@ -4,8 +4,8 @@
 
 Installs and configures the appropriate desktop screenshot utility based on the active desktop environment across all supported distributions (**Debian 13**, **Fedora 45**, **Arch Linux**, **openSUSE Leap 16.1 / Tumbleweed**, **Linux Mint 27**, and **LMDE 7**):
 
-- **GNOME**: Installs **Flameshot** (`flameshot`) via `install_packages flameshot`.
-- **Cinnamon**: Installs **Flameshot** (`flameshot`) via `install_packages flameshot`.
+- **GNOME**: Installs **Flameshot** (`flameshot`) and `qt6-wayland` via `install_packages flameshot qt6-wayland` (with fallback to `install_packages flameshot`).
+- **Cinnamon**: Installs **Flameshot** (`flameshot`) and `qt6-wayland` via `install_packages flameshot qt6-wayland` (with fallback to `install_packages flameshot`).
 - **KDE Plasma**: Installs **Spectacle** (`spectacle` / `kde-spectacle`) via `install_packages spectacle`.
 - **Unknown Desktop Environment**: Does nothing, adhering strictly to the repository's DE handling policy.
 
@@ -17,8 +17,8 @@ Installs and configures the appropriate desktop screenshot utility based on the 
 
 The script SHALL detect the active desktop environment via `get_desktop_environment`:
 
-- **GNOME (`gnome`)**: SHALL install `flameshot` using `install_packages flameshot` and pre-authorize Flameshot in `org.freedesktop.impl.portal.PermissionStore` via D-Bus when available.
-- **Cinnamon (`cinnamon`)**: SHALL install `flameshot` using `install_packages flameshot` and pre-authorize Flameshot in `org.freedesktop.impl.portal.PermissionStore` via D-Bus when available.
+- **GNOME (`gnome`)**: SHALL install `flameshot` and `qt6-wayland` (with fallback to `flameshot`) and pre-authorize Flameshot in `org.freedesktop.impl.portal.PermissionStore` via D-Bus (`_dbus_session_exec` when available).
+- **Cinnamon (`cinnamon`)**: SHALL install `flameshot` and `qt6-wayland` (with fallback to `flameshot`) and pre-authorize Flameshot in `org.freedesktop.impl.portal.PermissionStore` via D-Bus (`_dbus_session_exec` when available).
 - **KDE Plasma (`plasma`)**: SHALL install `spectacle` using `install_packages spectacle`.
 - **Unknown / Headless / Unsupported DE (`unknown`)**: SHALL output a skip notice, do nothing, and exit cleanly with code 0.
 

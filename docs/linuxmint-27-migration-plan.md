@@ -130,16 +130,16 @@ Sincronizar toda a documentação do repositório (incluindo arquivos protegidos
 
 Executar todas as validações obrigatórias (nunca rodar scripts de setup diretamente no host):
 
-- [ ] **Lint e formatação**:
-  - `make format`
-  - `make lint` (`yarn lint:sh` e `yarn lint:bats`)
-- [ ] **Testes unitários**:
-  - `make test-unit`
-- [ ] **Rebuild e testes de integração no Docker**:
-  - Remover imagem antiga `setup-test-linuxmint` (se existir) para forçar rebuild com `ubuntu:26.04` / `adrien`.
-  - `./tests/run-tests.sh --integration --distro=linuxmint`
-  - `./tests/run-tests.sh --integration --distro=lmde` (garantir zero regressão no LMDE 7)
+- [x] **Lint e formatação**:
+  - `make format` (`exit 0`)
+  - `make lint` (`yarn lint:sh` e `yarn lint:bats`, `exit 0`)
+- [x] **Testes unitários**:
+  - `make test-unit` (**826/826** passaram)
+- [x] **Rebuild e testes de integração no Docker**:
+  - Imagem `setup-test-linuxmint` reconstruída com `ubuntu:26.04` / `adrien`.
+  - `./tests/run-tests.sh --integration --distro=linuxmint` (**149/149** passaram)
+  - `./tests/run-tests.sh --integration --distro=lmde` (**149/149** passaram — zero regressão no LMDE 7)
 - [ ] **Validação pós-migração em VM / Bare-Metal (manual, fora do Docker)**:
-  - Testar sessão **Cinnamon 6.8 Wayland** (e X11): atalhos do Flameshot, portal de screenshot, `color-picker@fmete`, `transparent-panels-reloaded`, novo screensaver, gestos 1:1 e aplicativos nativos (**Unfold**, **Superlight**, **Xepub**, **Clockenstein**).
+  - Testar sessão **Cinnamon 6.8 Wayland** (e X11): atalhos do Flameshot, portal de screenshot, `color-picker@fmete` (lembrar que depende de `python-xlib` / X11), `transparent-panels-reloaded`, novo screensaver, gestos 1:1 (`::follow`) e aplicativos nativos (**Unfold**, **Superlight**, **Xepub**, **Clockenstein**).
   - Em testes via VMware, lembrar da nota de lançamento: remover `xserver-xorg-video-vmware` para habilitar Wayland.
   - Caso deseje usar **Hibernação / Sleep Modes** no _System Administration_, avaliar posteriormente em `scripts/system/setup-swap.sh` se o tamanho do `/swapfile` (atualmente `RAM / 2`) precisa ser ajustado.

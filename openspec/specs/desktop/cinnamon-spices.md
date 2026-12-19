@@ -75,6 +75,12 @@ The script SHALL deploy developer preferences for installed spices:
 - Color Picker: `$HOME/.config/cinnamon/spices/color-picker@fmete/color-picker@fmete.json` with hex format and `<Primary><Alt>p` keybinding.
 - Transparent Panels: `$HOME/.config/cinnamon/spices/transparent-panels-reloaded@marcelovbcfilho/transparent-panels-reloaded@marcelovbcfilho.json` with `panel-transparent-with-shadow` and `panel-bottom: true`.
 
+### Requirement: Cinnamon 6.8 & Wayland Compatibility
+
+- For `transparent-panels-reloaded@marcelovbcfilho`, `_ensure_spice_cinnamon_version` SHALL ensure `"6.8"` is listed in `cinnamon-version` inside `metadata.json` when that array is present, preventing Cinnamon 6.8 from rejecting the extension.
+- `_enable_cinnamon_applet` and `_enable_cinnamon_extension` SHALL persist changes via both `dconf` and `gsettings` so enablement succeeds even without loaded schemas.
+- `color-picker@fmete` uses `python-xlib` (`cp.py`) and is X11-only under Wayland sessions; its default keybinding (`<Primary><Alt>p::`) SHALL NOT collide with Cinnamon's Lock Screen shortcut (`<Control><Alt>l`).
+
 #### Scenario: Deploying spice configuration files
 
 - **GIVEN** destination directories exist under `$HOME/.config/cinnamon/spices/`

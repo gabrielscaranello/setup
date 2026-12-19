@@ -96,11 +96,10 @@ The desktop detection utility (`scripts/utils/_desktop.sh`) SHALL identify **Cin
 
 Third-party repositories and developer tooling for Linux Mint SHALL align with Mint's package architecture:
 
-- `get_linuxmint_base_codename` in `scripts/system/linuxmint/_repositories.sh` SHALL resolve `UBUNTU_CODENAME` from `os-release` (`resolute` on Linux Mint 27 "Adrien"), falling back to `VERSION_CODENAME` and ultimately `resolute` when unset.
-- Upstream Ubuntu-suite repositories SHALL use the resolved Ubuntu codename (`resolute` on Linux Mint 27).
+- `get_linuxmint_base_codename` in `scripts/system/linuxmint/_repositories.sh` SHALL resolve `UBUNTU_CODENAME` from `os-release` (`resolute` on Linux Mint 27 "Adrien"), falling back to `VERSION_CODENAME` and ultimately `resolute` when unset, providing the canonical Ubuntu suite for third-party Ubuntu repositories (while Docker and Firefox use native distribution repositories).
 - Visual Studio Code SHALL be configured via Microsoft's official APT repository.
 - Papirus icon theme and `papirus-folders` SHALL be provisioned natively via APT or upstream script.
-- The system update step (`upgrade_system`) SHALL refresh `apt update -qq` and perform `apt upgrade -y`.
+- The system update step (`upgrade_system`) SHALL refresh `apt update` and perform `apt upgrade -y`.
 
 #### Scenario: Resolving upstream Ubuntu codename on Linux Mint 27 ("Adrien")
 
@@ -118,7 +117,7 @@ Third-party repositories and developer tooling for Linux Mint SHALL align with M
 
 - **GIVEN** Linux Mint distribution
 - **WHEN** `upgrade_system` is called
-- **THEN** it SHALL execute `sudo apt update -qq` followed by `sudo apt upgrade -y`
+- **THEN** it SHALL execute `sudo apt update` followed by `sudo apt upgrade -y`
 
 ---
 

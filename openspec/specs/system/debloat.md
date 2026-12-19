@@ -14,7 +14,7 @@ On **Arch Linux**, this module gracefully bypasses package removal because Arch 
 
 The script SHALL detect the current distribution using `get_distro_id`:
 
-- On **Debian**: SHALL execute APT-tailored debloat operations using `apt purge -y` and `apt autoremove --purge -y`.
+- On **Debian, Linux Mint (`linuxmint`), and LMDE (`lmde`)**: SHALL execute APT-tailored debloat operations using `apt purge -y` and `apt autoremove --purge -y`.
 - On **Fedora**: SHALL execute Fedora-tailored debloat operations using `dnf remove -y` and `dnf autoremove -y`.
 - On **openSUSE** (`opensuse-leap`, `opensuse-tumbleweed`, `opensuse`): SHALL execute Zypper-tailored debloat operations using `zypper --non-interactive remove -u`, and SHALL lock removed packages using `zypper --non-interactive addlock` to prevent them from being reinstalled during `zypper install-new-recommends` or pattern updates.
 - On **Arch Linux**: SHALL print an informational message indicating debloat is unnecessary on minimal Arch systems and exit cleanly with code 0.
@@ -30,7 +30,7 @@ The script SHALL detect the current distribution using `get_distro_id`:
 
 ### Requirement: Common Unused Packages Removal
 
-The script SHALL remove cross-desktop unused packages on supported distros (Debian, Fedora, openSUSE):
+The script SHALL remove cross-desktop unused packages on supported distros (Debian, Linux Mint, LMDE, Fedora, openSUSE):
 
 - **Office**: `libreoffice-core` (Debian & Fedora), `libreoffice-common` (Debian), `libreoffice` (openSUSE).
 - **Terminal Fallback**: `xterm` (replaced by Kitty).
@@ -49,7 +49,7 @@ The script SHALL remove cross-desktop unused packages on supported distros (Debi
 
 ### Requirement: Distribution-Specific Removals
 
-- **Debian**: SHALL purge `gimp` from APT to prevent conflicts with the newer Flatpak build installed via `setup-gimp.sh`.
+- **Debian / Linux Mint / LMDE**: SHALL purge `gimp` from APT to prevent conflicts with the newer Flatpak build installed via `setup-gimp.sh`.
 - **Fedora**: SHALL remove `mediawriter` across all desktop environments, `gnome-shell-extension-background-logo` (Fedora desktop watermark) on GNOME, and Fedora-specific KDE Plasma package names (`dragon`, `elisa-player`, `kwalletmanager5`, `qrca`) on Plasma.
 - **openSUSE**: SHALL remove distro-specific bloat and patterns:
   - Common: `opensuse-welcome`, `opensuse-welcome-launcher`, `patterns-desktop-multimedia`, `patterns-office-office`, `vim`, `lftp`, and `gimp` (on Leap, to prevent duplicate launchers alongside Flatpak).
@@ -130,18 +130,18 @@ When the detected Desktop Environment is `plasma`, the script SHALL remove redun
 
 When the detected Desktop Environment is `cinnamon`, the script SHALL remove redundant Cinnamon and Linux Mint pre-installed software:
 
-- **Audio & Video**: `celluloid`, `hypnotix`, `rhythmbox` (replaced by VLC).
+- **Audio & Video**: `celluloid`, `hypnotix*`, `rhythmbox` (replaced by VLC).
 - **Terminals**: `velocitty` (Linux Mint 27 default terminal), `gnome-terminal` (LMDE 7 / legacy Mint) — replaced by Kitty.
-- **Communication & Chat**: `mintchat`, `thunderbird` (replaced by Telegram / Discord).
-- **Redundant Utilities**: `sticky`, `thingy`, `simple-scan`, `neovim*` (replaced by source-built Neovim).
-- **Preservation Guard (Linux Mint 27 XApps)**: `xepub`, `clockenstein`, `superlight`, and `unfold` SHALL be preserved and NOT removed.
+- **Communication & Chat**: `mintchat`, `thunderbird*` (replaced by Telegram / Discord).
+- **Redundant Utilities**: `sticky`, `thingy`, `simple-scan`. (Self-built `neovim` SHALL NOT be purged so re-runs remain idempotent.)
+- **Preservation Guard (Linux Mint 27 XApps)**: `xepub`, `clockenstein-*`, `superlight`, and `unfold` SHALL be preserved and NOT removed.
 
 #### Scenario: Running debloat under Cinnamon
 
 - **GIVEN** active desktop environment is `cinnamon`
 - **WHEN** `scripts/system/setup-debloat.sh` executes
 - **THEN** Celluloid, Velocitty, GNOME Terminal, Hypnotix, Mintchat, Rhythmbox, Sticky, Thingy, Thunderbird, and Simple Scan SHALL be removed
-- **AND** `xepub`, `clockenstein`, `superlight`, and `unfold` SHALL remain untouched
+- **AND** `xepub`, `clockenstein-*`, `superlight`, `unfold`, and self-built `neovim` SHALL remain untouched
 
 ---
 

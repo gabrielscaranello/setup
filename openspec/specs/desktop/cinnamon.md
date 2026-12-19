@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Configures desktop preferences, theme integration, keyboard shortcuts, and file manager settings for the **Cinnamon** desktop environment (Cinnamon 6.8+ with Wayland and X11 support on **Linux Mint 27** and **LMDE 7**), ensuring a cohesive dark-mode developer experience.
+Configures desktop preferences, theme integration, keyboard shortcuts, gestures, and file manager settings for the **Cinnamon** desktop environment (Cinnamon 6.8+ with Wayland and X11 support on **Linux Mint 27**, and Cinnamon 6.x on **LMDE 7**), ensuring a cohesive dark-mode developer experience.
 
 ---
 
@@ -25,7 +25,7 @@ The script SHALL detect the current desktop environment using `get_desktop_envir
 
 - **GIVEN** desktop environment is `cinnamon`
 - **WHEN** `scripts/desktop/setup-cinnamon.sh` executes
-- **THEN** it SHALL apply Cinnamon interface, keybinding, terminal, and Nemo preferences
+- **THEN** it SHALL apply Cinnamon interface, keybinding, gesture, terminal, Nemo, favorite apps, and workspace environment preferences
 
 ---
 
@@ -54,14 +54,14 @@ The script SHALL configure dark mode and interface parameters through `gsettings
 
 The script SHALL configure the default terminal emulator for Cinnamon:
 
-- When `kitty` is installed and available in PATH, `org.cinnamon.desktop.default-applications.terminal exec` SHALL be set to `'kitty'`.
-- Otherwise, it SHALL fall back to `'x-terminal-emulator'`.
+- When `kitty` is installed and available in PATH, `org.cinnamon.desktop.default-applications.terminal exec` SHALL be set to `'kitty'` and `exec-arg` SHALL be set to `'--'` (via both `dconf` and `gsettings`).
+- Otherwise, it SHALL fall back to `exec='x-terminal-emulator'` and `exec-arg='-e'`.
 
 #### Scenario: Configuring Kitty as default terminal
 
 - **GIVEN** `kitty` is available in PATH
 - **WHEN** `_configure_cinnamon_terminal` executes
-- **THEN** `org.cinnamon.desktop.default-applications.terminal exec` SHALL be set to `'kitty'`
+- **THEN** `org.cinnamon.desktop.default-applications.terminal exec` SHALL be set to `'kitty'` and `exec-arg` SHALL be set to `'--'`
 
 ---
 
@@ -69,13 +69,35 @@ The script SHALL configure the default terminal emulator for Cinnamon:
 
 The script SHALL register custom keybindings for developer productivity:
 
-- Configure custom shortcut for Flameshot GUI screenshot tool (`<Primary><Super>s`, `<Shift><Super>s`, `Print`) using a session-aware command that works on both **Wayland** (`QT_QPA_PLATFORM=wayland flameshot gui` when `XDG_SESSION_TYPE=wayland`) and **X11** (`flameshot gui`).
+- Configure custom shortcut for Flameshot GUI screenshot tool (`<Primary><Super>s`, `<Shift><Super>s`, `Print`) using a session-aware command that works on both **Wayland** (`QT_QPA_PLATFORM="wayland;xcb" flameshot gui` when `XDG_SESSION_TYPE=wayland`) and **X11** (`flameshot gui`), and clear the default `org.cinnamon.desktop.keybindings.media-keys screenshot` binding.
 
 #### Scenario: Configuring Flameshot keybinding
 
 - **GIVEN** Cinnamon environment (Wayland or X11)
 - **WHEN** `_configure_cinnamon_keybindings` executes
 - **THEN** custom shortcut for `flameshot` SHALL be registered in `org.cinnamon.desktop.keybindings` with session-aware Wayland/X11 invocation for `flameshot gui`
+- **AND** `org.cinnamon.desktop.keybindings.media-keys screenshot` SHALL be cleared (`[]`)
+
+---
+
+### Requirement: Cinnamon 6.8 One-to-One Gestures Configuration
+
+The script SHALL enable Cinnamon 6.8 one-to-one animated gestures (`::follow`) on Linux Mint 27 while preserving `::end` gestures from `shell.dconf` on LMDE 7 and older Cinnamon releases:
+
+- On **Linux Mint (`linuxmint`)**: `_configure_cinnamon_gestures` SHALL set `swipe-left-3` (`WORKSPACE_NEXT::follow`), `swipe-right-3` (`WORKSPACE_PREVIOUS::follow`), `swipe-down-3` (`TOGGLE_OVERVIEW::follow`), and `swipe-up-3` (`TOGGLE_EXPO::follow`) via both `dconf` and `gsettings`.
+- On **non-Linux Mint distributions (e.g. `lmde`)**: `_configure_cinnamon_gestures` SHALL skip without overriding `shell.dconf`'s `::end` bindings.
+
+#### Scenario: Enabling one-to-one animated gestures on Linux Mint 27
+
+- **GIVEN** distribution is `linuxmint`
+- **WHEN** `_configure_cinnamon_gestures` executes
+- **THEN** `swipe-left-3`, `swipe-right-3`, `swipe-down-3`, and `swipe-up-3` under `/org/cinnamon/gestures/` SHALL be set with the `::follow` suffix via `dconf` and `gsettings`
+
+#### Scenario: Preserving legacy gesture bindings on LMDE 7
+
+- **GIVEN** distribution is `lmde`
+- **WHEN** `_configure_cinnamon_gestures` executes
+- **THEN** it SHALL skip cleanly and retain `::end` bindings from `shell.dconf`
 
 ---
 
@@ -84,6 +106,7 @@ The script SHALL register custom keybindings for developer productivity:
 The script SHALL configure user preferences for the Nemo file manager:
 
 - Desktop volumes: `org.nemo.desktop volumes-visible` set to `false`.
+- Orphaned icons: `org.nemo.desktop show-orphaned-desktop-icons` set to `false`.
 - View mode: `org.nemo.preferences default-folder-viewer` set to `'icon-view'`.
 - Hidden files: `org.nemo.preferences show-hidden-files` set to `true`.
 - Date format: `org.nemo.preferences date-format` set to `'iso'`.
@@ -122,7 +145,7 @@ The script SHALL load Cinnamon desktop dconf preferences from modular configurat
 - `night-light.dconf`: Configures night light schedule (`4700K`) and power management/sleep timeouts.
 - `privacy.dconf`: Configures privacy settings (disabling recent files history).
 - `nemo.dconf`: Configures Nemo file manager (icon-view, show hidden files, ISO dates, hiding desktop volume icons).
-- `shell.dconf`: Configures Cinnamon panels (height `36px`), zone icon sizes, applet layout, coverflow alt-tab switcher, hot corners, gestures (compatible with Cinnamon 6.8 one-to-one gestures), notifications, built-in screensaver preferences, and silent sound theme.
+- `shell.dconf`: Configures Cinnamon panels (height `36px`), zone icon sizes, applet layout (without clobbering `enabled-extensions`), coverflow alt-tab switcher, hot corners, baseline `::end` gestures (upgraded to `::follow` on Mint 27 by `_configure_cinnamon_gestures`), notifications, built-in screensaver preferences, and silent sound theme.
 - `apps.dconf`: Configures Linux Mint update manager, default calculator, Xed editor plugins, Warpinator, and legacy LMDE utilities.
 
 #### Scenario: Loading Cinnamon modular dconf preferences
