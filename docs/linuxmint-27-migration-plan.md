@@ -2,6 +2,7 @@
 
 > **Branch**: `feat/linuxmint-27`
 > **Referências oficiais**:
+>
 > - [New Features in Linux Mint 27 "Adrien"](https://www.linuxmint.com/rel_adrien_whatsnew.php)
 > - [Linux Mint 27 Release Notes](https://www.linuxmint.com/rel_adrien.php)
 >
@@ -44,7 +45,7 @@ Atualizar as especificações antes das mudanças em código, conforme a políti
 
 Preparar a base Ubuntu 26.04 (`resolute`) e o repositório oficial `adrien` para permitir validação real em container:
 
-- [ ] **`tests/docker/linuxmint.Dockerfile`**:
+- [x] **`tests/docker/linuxmint.Dockerfile`**:
   - Alterar imagem base `FROM ubuntu:24.04` → `FROM ubuntu:26.04`.
   - Atualizar `/etc/os-release` para:
     - `VERSION="27 (Adrien)"`
@@ -54,11 +55,10 @@ Preparar a base Ubuntu 26.04 (`resolute`) e o repositório oficial `adrien` para
     - `UBUNTU_CODENAME=resolute`
   - Atualizar o APT source oficial do Mint de `wilma` → `adrien` (`http://packages.linuxmint.com adrien main upstream import backport`).
   - Validar build da imagem (`setup-test-linuxmint`), instalação de `ubuntu-system-adjustments` e preservação de `/etc/apt/preferences.d/nosnap.pref`.
-- [ ] **`scripts/system/linuxmint/_repositories.sh`**:
+- [x] **`scripts/system/linuxmint/_repositories.sh`**:
   - Atualizar o fallback de `get_linuxmint_base_codename` de `noble` para `resolute` (Mint 27 base).
-- [ ] **Auditoria de pacotes no Ubuntu 26.04 (`scripts/packages.conf`)**:
-  - Verificar dentro do container `setup-test-linuxmint` se todos os pacotes da coluna `DEBIAN` resolvem corretamente no Ubuntu 26.04 (`resolute`), em especial `docker.io`, `docker-compose` (vs. `docker-compose-v2`), `zram-tools`, `gir1.2-gda-5.0`, `hunspell-*` e `nvidia-driver`.
-  - Ajustar `scripts/packages.conf` caso algum pacote tenha sido renomeado ou removido no `resolute`.
+- [x] **Auditoria de pacotes no Ubuntu 26.04 (`scripts/packages.conf`)**:
+  - Verificado no container `setup-test-linuxmint` (`ubuntu:26.04` + `adrien`): todos os pacotes da coluna `DEBIAN` resolvem normalmente (`docker-compose` resolve via pacote virtual para `docker-compose-v2`; `velocitty`, `unfold`, `superlight`, `xepub`, `clockenstein-*`, `flameshot` 13.3 e `firefox` nativo confirmados). Nenhuma alteração necessária em `scripts/packages.conf`.
 
 ---
 
@@ -100,9 +100,9 @@ Garantir compatibilidade dos scripts de desktop e `dconf` com Cinnamon 6.8 (Wayl
 
 Atualizar e expandir a cobertura de testes Bats para validar o comportamento específico do Mint 27 e preservar LMDE 7:
 
-- [ ] **`tests/unit/system/linuxmint/repositories.bats`**:
+- [x] **`tests/unit/system/linuxmint/repositories.bats`**:
   - Atualizar/adicionar testes para Linux Mint 27 (`VERSION="27 (Adrien)"`, `VERSION_CODENAME=adrien`, `UBUNTU_CODENAME=resolute`) e novo fallback `resolute`.
-- [ ] **`tests/integration/system/linuxmint/repositories.bats`**:
+- [x] **`tests/integration/system/linuxmint/repositories.bats`**:
   - Atualizar asserção de `get_linuxmint_base_codename` para esperar `resolute` no container Linux Mint 27.
 - [ ] **`tests/unit/system/debloat.bats`**:
   - Adicionar teste garantindo que `velocitty` é incluído no debloat do Cinnamon e que `xepub`, `clockenstein`, `superlight` e `unfold` não são removidos.
@@ -119,9 +119,9 @@ Sincronizar toda a documentação do repositório (incluindo arquivos protegidos
 
 - [ ] **`README.md` e `README-pt-br.md`**:
   - Atualizar a tabela de distribuições suportadas de `Linux Mint 22.x` para `Linux Mint 27 (Adrien)`.
-- [ ] **`AGENTS.md`** *(aprovado pelo mantenedor)*:
+- [ ] **`AGENTS.md`** _(aprovado pelo mantenedor)_:
   - Atualizar versão suportada na lista inicial (`Linux Mint 27 (Adrien)`) e exemplo de `get_linuxmint_base_codename` (`resolute`, etc.).
-- [ ] **`CONTRIBUTING.md`** *(aprovado pelo mantenedor)*:
+- [ ] **`CONTRIBUTING.md`** _(aprovado pelo mantenedor)_:
   - Atualizar versão suportada de `Linux Mint 22.x` para `Linux Mint 27 (Adrien)`.
 
 ---
@@ -142,4 +142,4 @@ Executar todas as validações obrigatórias (nunca rodar scripts de setup diret
 - [ ] **Validação pós-migração em VM / Bare-Metal (manual, fora do Docker)**:
   - Testar sessão **Cinnamon 6.8 Wayland** (e X11): atalhos do Flameshot, portal de screenshot, `color-picker@fmete`, `transparent-panels-reloaded`, novo screensaver, gestos 1:1 e aplicativos nativos (**Unfold**, **Superlight**, **Xepub**, **Clockenstein**).
   - Em testes via VMware, lembrar da nota de lançamento: remover `xserver-xorg-video-vmware` para habilitar Wayland.
-  - Caso deseje usar **Hibernação / Sleep Modes** no *System Administration*, avaliar posteriormente em `scripts/system/setup-swap.sh` se o tamanho do `/swapfile` (atualmente `RAM / 2`) precisa ser ajustado.
+  - Caso deseje usar **Hibernação / Sleep Modes** no _System Administration_, avaliar posteriormente em `scripts/system/setup-swap.sh` se o tamanho do `/swapfile` (atualmente `RAM / 2`) precisa ser ajustado.

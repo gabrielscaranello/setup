@@ -13,7 +13,7 @@
   [ "$output" = "linuxmint" ]
 }
 
-@test "get_linuxmint_base_codename resolves noble on Linux Mint 22.x" {
+@test "get_linuxmint_base_codename resolves resolute on Linux Mint 27" {
   source /setup/scripts/_utils.sh
   if [ "$(get_distro_id 2> /dev/null || true)" != "linuxmint" ]; then
     skip "Test only runs on Linux Mint"
@@ -22,7 +22,7 @@
   source /setup/scripts/system/linuxmint/_repositories.sh
   run get_linuxmint_base_codename
   [ "$status" -eq 0 ]
-  [ "$output" = "noble" ]
+  [ "$output" = "resolute" ]
 }
 
 @test "Linux Mint defaults to Cinnamon in non-interactive sessions and preserves no-snap" {

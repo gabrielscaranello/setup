@@ -14,6 +14,6 @@ get_linuxmint_base_codename() {
     return 0
   fi
 
-  # Fallback to noble (Mint 22 base) if detection fails
-  echo "noble"
+  # Fallback to resolute (Mint 27 base) if detection fails
+  echo "resolute"
 }

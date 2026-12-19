@@ -25,25 +25,25 @@ EOF
   [ "$output" = "noble" ]
 }
 
-@test "get_linuxmint_base_codename detects noble on Linux Mint 22.3 (Zena)" {
+@test "get_linuxmint_base_codename detects resolute on Linux Mint 27 (Adrien)" {
   local os_release_file
   os_release_file="$(mktemp)"
   cat << 'EOF' > "$os_release_file"
 NAME="Linux Mint"
-VERSION="22.3 (Zena)"
+VERSION="27 (Adrien)"
 ID=linuxmint
-VERSION_ID="22.3"
-VERSION_CODENAME=zena
-UBUNTU_CODENAME=noble
+VERSION_ID="27"
+VERSION_CODENAME=adrien
+UBUNTU_CODENAME=resolute
 EOF
 
   OS_RELEASE_PATH="$os_release_file" run get_linuxmint_base_codename
   rm -f "$os_release_file"
   [ "$status" -eq 0 ]
-  [ "$output" = "noble" ]
+  [ "$output" = "resolute" ]
 }
 
-@test "get_linuxmint_base_codename falls back to noble when codename is missing" {
+@test "get_linuxmint_base_codename falls back to resolute when codename is missing" {
   local os_release_file
   os_release_file="$(mktemp)"
   cat << 'EOF' > "$os_release_file"
@@ -54,5 +54,5 @@ EOF
   OS_RELEASE_PATH="$os_release_file" run get_linuxmint_base_codename
   rm -f "$os_release_file"
   [ "$status" -eq 0 ]
-  [ "$output" = "noble" ]
+  [ "$output" = "resolute" ]
 }
